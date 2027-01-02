@@ -1,0 +1,198 @@
+{
+ "titulo": "Ruptura de Nueva York en BTC y ETH: afuera no alcanza",
+ "fecha": "2027-01-02",
+ "campania": "RUPTURA_NY_CRIPTO_REP_HOLDOUT_20270102",
+ "familia": "RUPTURA_NY_CRIPTO",
+ "veredicto": "NO_CONCLUYE: en REP y HOLDOUT juntos deja {{NUEVOS/neto}} pb netos por operación (p {{NUEVOS/p}}); en DESC se había publicado {{DESC/neto}}. Con costo de 20 pb queda en {{NUEVOS/adverso}}. No se suma a la cuenta cripto.",
+ "gana": "No se puede afirmar: {{NUEVOS/ops}} operaciones, bruto {{NUEVOS/bruto}} pb, neto {{NUEVOS/neto}}, Sharpe {{NUEVOS/sharpe}}. HOLDOUT da {{HOLDOUT/neto}} y desde 2023 da {{desde_2023/neto}}.",
+ "de_donde": "En parte de la ruptura: {{NUEVOS/sobre_azar}} pb más que comprar a las mismas horas otro día del mismo año (p {{NUEVOS/p_azar}}, no llega a 0,05). Eso es justo lo que cuesta operar. Todo sale de ETH ({{ETH/neto}} pb); BTC pierde ({{BTC/neto}}).",
+ "tablas": [
+  {
+   "titulo": "Puntos básicos por operación",
+   "encabezado": [
+    "Corte",
+    "Operaciones",
+    "Bruto",
+    "Neto",
+    "p",
+    "Sharpe",
+    "Sobre el azar",
+    "p"
+   ],
+   "filas": [
+    [
+     "**REP y HOLDOUT (decide)**",
+     "{{NUEVOS/ops}}",
+     "{{NUEVOS/bruto}}",
+     "{{NUEVOS/neto}}",
+     "{{NUEVOS/p}}",
+     "{{NUEVOS/sharpe}}",
+     "{{NUEVOS/sobre_azar}}",
+     "{{NUEVOS/p_azar}}"
+    ],
+    [
+     "REP",
+     "{{REP/ops}}",
+     "{{REP/bruto}}",
+     "{{REP/neto}}",
+     "{{REP/p}}",
+     "{{REP/sharpe}}",
+     "{{REP/sobre_azar}}",
+     "{{REP/p_azar}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/ops}}",
+     "{{HOLDOUT/bruto}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/p}}",
+     "{{HOLDOUT/sharpe}}",
+     "{{HOLDOUT/sobre_azar}}",
+     "{{HOLDOUT/p_azar}}"
+    ],
+    [
+     "BTC",
+     "{{BTC/ops}}",
+     "{{BTC/bruto}}",
+     "{{BTC/neto}}",
+     "{{BTC/p}}",
+     "{{BTC/sharpe}}",
+     "{{BTC/sobre_azar}}",
+     "{{BTC/p_azar}}"
+    ],
+    [
+     "ETH",
+     "{{ETH/ops}}",
+     "{{ETH/bruto}}",
+     "{{ETH/neto}}",
+     "{{ETH/p}}",
+     "{{ETH/sharpe}}",
+     "{{ETH/sobre_azar}}",
+     "{{ETH/p_azar}}"
+    ],
+    [
+     "Nuevos hasta 2022",
+     "{{hasta_2022/ops}}",
+     "{{hasta_2022/bruto}}",
+     "{{hasta_2022/neto}}",
+     "{{hasta_2022/p}}",
+     "{{hasta_2022/sharpe}}",
+     "{{hasta_2022/sobre_azar}}",
+     "{{hasta_2022/p_azar}}"
+    ],
+    [
+     "Nuevos desde 2023",
+     "{{desde_2023/ops}}",
+     "{{desde_2023/bruto}}",
+     "{{desde_2023/neto}}",
+     "{{desde_2023/p}}",
+     "{{desde_2023/sharpe}}",
+     "{{desde_2023/sobre_azar}}",
+     "{{desde_2023/p_azar}}"
+    ],
+    [
+     "DESC como se publicó",
+     "{{DESC/ops}}",
+     "{{DESC/bruto}}",
+     "{{DESC/neto}}",
+     "{{DESC/p}}",
+     "{{DESC/sharpe}}",
+     "{{DESC/sobre_azar}}",
+     "{{DESC/p_azar}}"
+    ],
+    [
+     "DESC con los días que faltaban",
+     "{{DESC_con_todo_el_pasado/ops}}",
+     "{{DESC_con_todo_el_pasado/bruto}}",
+     "{{DESC_con_todo_el_pasado/neto}}",
+     "{{DESC_con_todo_el_pasado/p}}",
+     "{{DESC_con_todo_el_pasado/sharpe}}",
+     "{{DESC_con_todo_el_pasado/sobre_azar}}",
+     "{{DESC_con_todo_el_pasado/p_azar}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Por año, REP y HOLDOUT",
+   "encabezado": [
+    "Año",
+    "Operaciones",
+    "Neto"
+   ],
+   "filas": [
+    [
+     "2020",
+     "{{por_anio/2020/ops}}",
+     "{{por_anio/2020/neto}}"
+    ],
+    [
+     "2021",
+     "{{por_anio/2021/ops}}",
+     "{{por_anio/2021/neto}}"
+    ],
+    [
+     "2022",
+     "{{por_anio/2022/ops}}",
+     "{{por_anio/2022/neto}}"
+    ],
+    [
+     "2023",
+     "{{por_anio/2023/ops}}",
+     "{{por_anio/2023/neto}}"
+    ],
+    [
+     "2024",
+     "{{por_anio/2024/ops}}",
+     "{{por_anio/2024/neto}}"
+    ],
+    [
+     "2025",
+     "{{por_anio/2025/ops}}",
+     "{{por_anio/2025/neto}}"
+    ],
+    [
+     "2026",
+     "{{por_anio/2026/ops}}",
+     "{{por_anio/2026/neto}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "La cifra de DESC estaba inflada antes de leer (K88): la base borraba los otros bloques antes de la media de 14 días y cada tramo perdía sus dos primeras semanas. Faltaban 144 operaciones que dan −10,7 pb. Completo, DESC es {{DESC_con_todo_el_pasado/neto}} pb (p {{DESC_con_todo_el_pasado/p}}), no {{DESC/neto}}.",
+  "Sin sus diez mejores operaciones, lo nuevo pierde ({{NUEVOS/sin_10_mejores}} pb): depende de pocos días de mucha suba.",
+  "Coincide con 2013-2019, donde la regla daba −3 pb netos.",
+  "Quedarse sólo con ETH sería elegir después de leer. No se hace.",
+  "El verificador rehízo todo con velas de 5 minutos: las mismas operaciones y el mismo neto."
+ ],
+ "limites": [
+  "La potencia era baja si quedaba la mitad de la ventaja (0,26) y 0,72 si quedaba entera. El resultado descarta lo publicado, no una ventaja chica.",
+  "El costo es de 12 pb por ida y vuelta con orden a mercado. Una ejecución más barata cambiaría el neto, pero no se midió si las órdenes se llenan.",
+  "El funding se cobró fijo, 1 pb por corte, igual que en DESC."
+ ],
+ "frecuencia": "{{NUEVOS/ops}} operaciones en {{NUEVOS/meses}} meses de REP y HOLDOUT: unas 12 por mes entre las dos monedas.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "no aplica — perpetuos, sin cambio de contrato.",
+ "herramientas": [
+  "docs/research/ruptura_ny_cripto_rep_holdout_20270102/leer.py",
+  "docs/research/ruptura_ny_cripto_rep_holdout_20270102/verificar.py"
+ ],
+ "factor": {
+  "id": "F-RUPTURA-NY-CRIPTO-REP-HOLDOUT-NO-CONCLUYE",
+  "estado": "NO_REPETIR",
+  "factor": "Comprar BTC y ETH al romper la zona de ruido desde las 09:30 de Nueva York y salir 17:00",
+  "efecto": "REP y HOLDOUT: {{NUEVOS/ops}} operaciones, {{NUEVOS/neto}} pb netos (p {{NUEVOS/p}}); HOLDOUT {{HOLDOUT/neto}}; desde 2023 {{desde_2023/neto}}. DESC completo {{DESC_con_todo_el_pasado/neto}} y no {{DESC/neto}} (K88)",
+  "donde": "Perpetuos USDT de Binance, 2020-2026; REP y HOLDOUT gastados",
+  "siguiente": "No sumarla a CRIPTO_COMBO ni quedarse sólo con ETH",
+  "evidencia": [
+   "docs/research/opus_nuevo_cripto_20261222/EXPLORACION.md",
+   "docs/research/pistas_datos_no_vistos_20261225/LECTURA.md"
+  ],
+  "reemplaza": "F-RUPTURA-NY-BTC-ETH"
+ },
+ "medido": "Ruptura de Nueva York en BTC y ETH, REP y HOLDOUT: {{NUEVOS/neto}} pb netos (DESC {{DESC/neto}}); no concluye.",
+ "no_medido": [
+  "Último holdout (desde el 2026-10-01): sellado hasta que Nico lo diga.",
+  "Sólo ETH, otras horas, cortos y el filtro de funding: no se leen."
+ ]
+}

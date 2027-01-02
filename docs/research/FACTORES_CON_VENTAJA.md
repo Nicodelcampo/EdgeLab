@@ -2265,7 +2265,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (414)
+## NO_REPETIR (416)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2284,6 +2284,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Hyperliquid y Binance; REP, HOLDOUT y un tramo de TERMINAL leídos por Antigravity
   - Siguiente: No poner plata ni repetir variantes; usar edgelab.sdk.funding para cualquier otra regla con funding
   - Evidencia: `docs/research/funding_entre_exchanges_20270102/EXPLORACION.md`
+- **Comprar BTC y ETH al romper la zona de ruido desde las 09:30 de Nueva York y salir 17:00** (`F-RUPTURA-NY-CRIPTO-REP-HOLDOUT-NO-CONCLUYE`, 2027-01-02, RUPTURA_NY_CRIPTO_REP_HOLDOUT_20270102)
+  - Efecto: REP y HOLDOUT: 420 operaciones, 8,3 pb netos (p 0,2437); HOLDOUT −0,1; desde 2023 −1,3. DESC completo 22,9 y no 36,0 (K88)
+  - Dónde: Perpetuos USDT de Binance, 2020-2026; REP y HOLDOUT gastados
+  - Siguiente: No sumarla a CRIPTO_COMBO ni quedarse sólo con ETH
+  - Evidencia: `docs/research/ruptura_ny_cripto_rep_holdout_20270102/RESULTADO.md`, `docs/research/opus_nuevo_cripto_20261222/EXPLORACION.md`, `docs/research/pistas_datos_no_vistos_20261225/LECTURA.md`
+- **Operar según los 50 días pasados más parecidos (euclídea a 3 y 10 días, y DTW), apagar reglas con la distancia de Wasserstein y recortar el día más grande de la volatilidad** (`F-METODOS-GAPODOX-NO`, 2027-01-02, METODOS_GAPODOX_20270102)
+  - Efecto: Días parecidos: bruto −0,005 a +0,001 rangos, neto −0,04, igual que 50 días al azar (p 0,38 a 0,88). Wasserstein: las reglas de índices ganan +0,087 contra +0,111 (p 0,31). Recortar empeora el pronóstico
+  - Dónde: 16 futuros, 09:31 a 15:55, y 27 reglas publicadas; DESC desde 2010
+  - Siguiente: No repetir con otro largo, otra cantidad de vecinos ni otra ventana
+  - Evidencia: `docs/research/metodos_gapodox_20270102/EXPLORACION.md`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC

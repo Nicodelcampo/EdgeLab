@@ -37,7 +37,7 @@ Cripto, HyroTrader un paso, a 24 meses (con 200 USD, plan Core y COMBO sola):
 | 2.500 | 50K | 8.240 (7.582), 0,06 | 4.849, 0,22 | +2.046 |
 | 5.000 | 100K | 16.856 (15.414), 0,06 | 10.415, 0,19 | +4.871 |
 
-**Corrección del mismo día:** RUPTURA_NY no se repitió en datos que no la eligieron (BTC y ETH 2013–2019: −3 pb netos). No hay que contar con la columna del medio. Cuenta de 10K, 500 USD, 24 meses, COMBO a mitad (cálculo aparte):
+**Corrección del mismo día:** RUPTURA_NY no se repitió en datos que no la eligieron (BTC y ETH 2013–2019: −3 pb netos). No hay que contar con la columna del medio. El 2027-01-02 se leyó en REP y HOLDOUT: +8,3 pb netos (p 0,24), cero en HOLDOUT, y su cifra de DESC estaba inflada (K88). Queda afuera de la cuenta. Cuenta de 10K, 500 USD, 24 meses, COMBO a mitad (cálculo aparte):
 
 | Cartera | Medio (mediana) | Pierde |
 |---|---:|---:|

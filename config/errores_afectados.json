@@ -310,5 +310,17 @@
    "Repasados los scripts de esta rama con funding: ninguno lo repite. Los archivos diarios de CRIPTO_COMBO ya traen la suma de los pagos del día"
   ],
   "resuelto": "2027-01-02: `edgelab.sdk.funding` suma todos los pagos y falla si falta alguno; tests/test_funding_sin_perder_pagos.py reproduce el error y frena al script que lo repita"
+ },
+ "K88": {
+  "fecha": "2027-01-02",
+  "que": "En cripto, borrar los días de otros bloques antes de calcular un promedio móvil: cada tramo DESC pierde sus primeras sesiones y esas operaciones no se cuentan. Es el error corregido en futuros el 2026-12-26 (HISTORIAL_CORTADO_SOLO_DESC), que nunca se buscó en cripto",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Apareció en `opus_nuevo_cripto_20261222/base.py`: la ruptura de Nueva York perdía 144 de 514 operaciones de DESC, que dan −10,7 pb. DESC completo es +22,9 pb y no +36,0",
+   "Las demás variantes de esa carpeta (EXP1 a EXP5) usan la misma base: sus cifras con media de 14 días están recortadas igual. Todas quedaron descartadas o cerradas, así que no se rehacen",
+   "Las simulaciones de HyroTrader con COMBO más ruptura (hyro_dos_patas_20261222 y CUENTAS_Y_ROTACION) usan la cifra inflada: no usarlas"
+  ],
+  "resuelto": "2027-01-02: `edgelab.sdk.pasado.con_pasado` da la historia entera con la máscara de lo que se opera y `exigir_pasado` corta si al indicador le faltan días; tests/test_pasado_completo.py reproduce el error"
  }
 }

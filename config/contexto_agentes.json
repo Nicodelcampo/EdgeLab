@@ -96,14 +96,15 @@
   "MOTOR_V2 y mini-builder v2",
   "CRIPTO_COMBO y cripto taker 7 días",
   "ORO_REFUGIO_0301 (03:01, versión más pareja; afuera −0,025 rangos)",
-  "funding entre Hyperliquid y Binance en 23 y 58 monedas (Antigravity; confirmación inválida por K87)"
+  "funding entre Hyperliquid y Binance en 23 y 58 monedas (Antigravity; confirmación inválida por K87)",
+  "RUPTURA_NY en BTC y ETH (afuera +8,3 pb netos, no concluye)"
  ],
  "en_curso": {
   "fecha": "2027-01-02",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Cripto de muchas monedas: buscar una tercera fuente para CRIPTO_COMBO. Los desbloqueos de tokens y el funding entre exchanges quedaron cerrados.",
-  "sigue": "Elegir con Nico la próxima fuente para la canasta cripto; con dos fuentes la cuenta HyroTrader cobra en 46 % de los caminos y hace falta 50.",
-  "tras_factor": "F-FUNDING-ENTRE-EXCHANGES-NO"
+  "que": "CRIPTO_COMBO se quedó sola: la ruptura de Nueva York no alcanzó afuera y los desbloqueos no sirven. Los métodos del documento de usegapodox tampoco suman.",
+  "sigue": "Elegir con Nico entre buscar otra fuente cripto o volver a intradía en futuros. No usar las cuentas de HyroTrader con COMBO más ruptura.",
+  "tras_factor": "F-METODOS-GAPODOX-NO"
  },
  "mejoras": [
   {
@@ -233,9 +234,14 @@
   {
    "fecha": "2027-01-02",
    "que": "K87: edgelab.sdk.funding suma todos los pagos de funding y falla si falta alguno; una prueba frena al script que los omita."
+  },
+  {
+   "fecha": "2027-01-02",
+   "que": "K88: edgelab.sdk.pasado da la historia entera con la máscara de lo que se opera y corta si a un indicador le faltan días; en cripto se perdían 144 de 514 operaciones."
   }
  ],
  "carpetas_de_lectura": [
+  "ruptura_ny_cripto_rep_holdout_20270102",
   "acompanadas_rep_holdout_20261228",
   "avisos_nocturnos_rep_holdout_20261227",
   "bonos_miedo_rep_holdout_20261228",

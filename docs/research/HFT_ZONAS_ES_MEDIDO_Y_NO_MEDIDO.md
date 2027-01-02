@@ -2168,3 +2168,6 @@ Pre-registro: `docs/research/modelo_asia_20261101/SPEC_MODELO_ASIA.md` (v2, tres
 - **MEDIDO (2026-12-30):** ORO_0301_REP_HOLDOUT_20261230: Oro de las 03:01 en REP y HOLDOUT: −0,025 rangos netos (DESC 0,0836); no gana. `oro_0301_rep_holdout_20261230/RESULTADO.md`. <!-- cierre:ORO_0301_REP_HOLDOUT_20261230 -->
 - **NO MEDIDO:** Último holdout (desde el 2026-10-01): sellado hasta que Nico lo diga. <!-- cierre:ORO_0301_REP_HOLDOUT_20261230 -->
 - **NO MEDIDO:** La versión original y las otras horas: no se leen. <!-- cierre:ORO_0301_REP_HOLDOUT_20261230 -->
+- **MEDIDO (2027-01-02):** RUPTURA_NY_CRIPTO_REP_HOLDOUT_20270102: Ruptura de Nueva York en BTC y ETH, REP y HOLDOUT: 8,3 pb netos (DESC 36,0); no concluye. `ruptura_ny_cripto_rep_holdout_20270102/RESULTADO.md`. <!-- cierre:RUPTURA_NY_CRIPTO_REP_HOLDOUT_20270102 -->
+- **NO MEDIDO:** Último holdout (desde el 2026-10-01): sellado hasta que Nico lo diga. <!-- cierre:RUPTURA_NY_CRIPTO_REP_HOLDOUT_20270102 -->
+- **NO MEDIDO:** Sólo ETH, otras horas, cortos y el filtro de funding: no se leen. <!-- cierre:RUPTURA_NY_CRIPTO_REP_HOLDOUT_20270102 -->
