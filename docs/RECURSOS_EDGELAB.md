@@ -102,6 +102,7 @@ _(Para chequear existencia real en esta PC usar `python -m edgelab doctor-datos`
 | `flujo_60s` | `data/flujo_60s` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
 | `nt8_m1_6j_nkd` | `data/m1nt8` | `< 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
 | `sqx_m1` | `sólo en Kaggle` | `ver fechas en el archivo; recortar < 2026-10-01` | `PERMITIDO_DEV_A5` | `` |
+| `kalshi_operaciones` | `se arma fuera del repositorio` | `2021-06 a 2026-01; el programa guarda sólo DESC` | `PERMITIDO_DEV_A5` | `` |
 
 ## 4. Condiciones Causales Registradas
 - **Catálogo base (`catalogo_condiciones.CONDICIONES`):** `28` condiciones (`COMUNES`: 15, `POR_MERCADO`: 13).

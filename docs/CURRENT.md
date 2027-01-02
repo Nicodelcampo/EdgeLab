@@ -1,6 +1,6 @@
 # CURRENT — estado vivo
 
-**Fecha:** 2026-12-30
+**Fecha:** 2027-01-02
 **Estado:** VIGENTE (L0, se actualiza en cada cambio de estado)  
 **Corte:** 2026-12-30
 **Último cambio de estado (2026-12-30):** siguen 0 edges promovidos. El enfoque de Nico ya está unido a la rama viva (PR 245) y llega en cada mensaje a Claude, Codex y Gemini. Los flujos públicos diarios (compras de la Fed, caja del Tesoro, GLD) no pagan: se publican tarde (`docs/research/caja_del_tesoro_y_etf_de_oro_20261230/EXPLORACION.md`).

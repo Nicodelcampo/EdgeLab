@@ -87,6 +87,7 @@ Sanidad (2026-12-30): 16 futuros revisados (velas, reloj, cambio de contrato mar
 - **flujo_60s** — Volumen comprador y vendedor por minuto en 14 futuros.
 - **nt8_m1_6j_nkd** — Yen y Nikkei, mismo lector. Hay semanas de 2020 flojas.
 - **sqx_m1** — CFD largos exportados de StrategyQuant; para réplicas en años viejos. Kaggle: edgelab-sqx-m1.
+- **kalshi_operaciones** — Operaciones reales de Kalshi (2021 a enero de 2026) con precio y lado que cruzó. Se arman en dos minutos con `tools/kalshi_operaciones.py`, sólo días DESC. En S&P, Nasdaq y petróleo los precios están bien puestos: no hay ventaja.
 
 ## Cómo se prueba, se cruza y se lee
 

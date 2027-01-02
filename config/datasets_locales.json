@@ -500,6 +500,20 @@
       "acceso_agente": "PERMITIDO_DEV_A5",
       "kaggle": "nicolasbuttaro/edgelab-sqx-m1",
       "notas": "CFD de Dukascopy M1 exportados de StrategyQuant. Los datos con «@» no salen de esa aplicación."
+    },
+    {
+      "id": "kalshi_operaciones",
+      "ruta": "se arma fuera del repositorio",
+      "tipo": "parquet_por_serie",
+      "activos": [
+        "S&P",
+        "Nasdaq",
+        "petróleo",
+        "cualquier serie de Kalshi"
+      ],
+      "corte_temporal": "2021-06 a 2026-01; el programa guarda sólo DESC",
+      "acceso_agente": "PERMITIDO_DEV_A5",
+      "notas": "Operaciones reales de Kalshi con precio y lado que cruzó: python tools/kalshi_operaciones.py /dev/shm/kal SERIE …, dos minutos. La API rechaza la mitad de los pedidos desde la nube."
     }
   ]
 }

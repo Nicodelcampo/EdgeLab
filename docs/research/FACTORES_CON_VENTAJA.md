@@ -2265,10 +2265,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (411)
+## NO_REPETIR (412)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **Kalshi en S&P, Nasdaq y petróleo: vender el boleto barato, comprar el favorito, comprar el NO en rangos y en contratos de 50 centavos, 1 y 4 horas antes del cierre** (`F-KALSHI-INDICES-PETROLEO-NO`, 2027-01-02, kalshi_indices_petroleo_20270102)
+  - Efecto: Ocho pruebas, ninguna pasa: la mejor +0,80 centavos netos (t 0,7). El precio acierta (5,9 centavos contra 5,7 %). Esperar sin comisión pierde 0,41 centavos (t −3,7)
+  - Dónde: DESC, 1.530.668 operaciones reales, mayo de 2022 a noviembre de 2025
+  - Siguiente: No volver a medir sesgo de boletos baratos ni esperar en la punta en estos contratos
+  - Evidencia: `docs/research/kalshi_indices_petroleo_20270102/EXPLORACION.md`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC

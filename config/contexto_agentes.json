@@ -98,11 +98,11 @@
   "ORO_REFUGIO_0301 (03:01, versión más pareja; afuera −0,025 rangos)"
  ],
  "en_curso": {
-  "fecha": "2026-12-30",
+  "fecha": "2027-01-02",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Traspaso a Antigravity escrito en docs/transferencias/TRASPASO_ANTIGRAVITY_2026-12-30.md. Avisos de miedo medidos contra la canasta: sólo el domingo agrega algo y no alcanza.",
-  "sigue": "Antigravity: ticks de Forex y oro al contado, después costo por hora, ejecución al segundo y binarias; ideas intradía nuevas con motivo.",
-  "tras_factor": "F-AVISOS-DE-MIEDO-A-LA-CANASTA-NO"
+  "que": "Kalshi en S&P, Nasdaq y petróleo medido y cerrado: los precios están bien puestos. QuiverQuant está conectado pero sin plan pago, no entrega datos.",
+  "sigue": "Revisar con Nico la duda de Codex sobre el funding de Hyperliquid y Binance en 58 monedas (pagos omitidos) antes de darlo por confirmado; no poner plata.",
+  "tras_factor": "F-KALSHI-INDICES-PETROLEO-NO"
  },
  "mejoras": [
   {
@@ -224,6 +224,10 @@
   {
    "fecha": "2026-12-30",
    "que": "K86: fichas.avisos separa los avisos de los días sin aviso y una prueba frena al script que los mezcle; tools/ticks_forex.py arma los ticks por mes y por segundo."
+  },
+  {
+   "fecha": "2027-01-02",
+   "que": "tools/kalshi_operaciones.py arma en dos minutos las operaciones reales de cualquier serie de Kalshi, sólo de días DESC."
   }
  ],
  "carpetas_de_lectura": [
