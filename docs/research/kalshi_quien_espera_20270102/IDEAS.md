@@ -44,3 +44,5 @@ Visto hasta noviembre de 2025: sin Trump (frenado por el regulador el 13-11-2026
 **Pasa** si la principal da 2 centavos o más con t 2. **Se cae** si da menos de 1 o el signo cambia entre los dos meses. También Trump y deportes aparte, sólo para saber.
 
 **Agregado antes de medir la réplica:** la lista bajada trae también mayo y la segunda mitad de febrero de 2026, que por fecha son DESC. Lo que decide sigue siendo marzo y julio, como se escribió; febrero y mayo van aparte, como segunda réplica. Si no se llega a bajar todo, se mide una muestra al azar de contratos, sorteada antes de ver precios.
+
+**Tamaño de la muestra, fijado antes de ver precios (17:20 UTC):** los primeros 8.100 contratos del orden al azar (semilla 7), de 19.557.
