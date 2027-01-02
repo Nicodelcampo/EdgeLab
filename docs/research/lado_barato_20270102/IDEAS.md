@@ -34,3 +34,14 @@ Pasaron la 1 (ADR, neto +0,26 %, t 3,95) y la 2 (fondos, neto +0,58 %, t 2,48). 
 - **Fondos cerrados:** unos 200 que no estaban en la lista, agrupados igual (municipales, renta fija, acciones).
 - **Qué las confirma como pista:** neto con t 2 o más en la réplica. Con menos de 1 se descartan.
 - **Controles:** sin las 10 mejores; costo con la punta de hoy; fondos contra un fondo índice que sí se puede vender (MUB, HYG, SPY), no contra el promedio del grupo.
+
+---
+## Tercera parte: el costo verdadero (escrita antes de rehacer la cartera; ya vistas las tasas de alquiler)
+Visto: tasa de Interactive Brokers de 47 fondos vivos, fines de diciembre de 2026: de 0,25 a 64 % anual. Comisión: 0,005 USD por acción en fondos de unos 10 USD es 0,1 % por vuelta; un centavo de punta, otro 0,1 %.
+La señal no cambia. Cuatro versiones, sólo DESC:
+- **A.** La de antes (0,2 % y 3 % parejo).
+- **B.** Cada fondo con su tasa mediana de diciembre; los que ya no existen, con el promedio de los vivos.
+- **C (principal).** Vender sólo fondos vivos con tasa de 3 % o menos y 50.000 acciones o más para prestar; comprar cualquiera.
+- **D.** C, comprando también sólo los que operaban 1 millón de USD por día o más.
+Todas con 0,2 y 0,4 %. **Se pide lectura sólo si C con 0,2 % da Sharpe 0,8 o más y con 0,4 % sigue a favor con t 1,5.** Si no, queda como pista sin lectura.
+**Límite sabido de antes:** la tasa es de hoy, aplicada hacia atrás. Elegir los prestables con datos de hoy también mira el futuro: sirve para saber si hoy se puede operar, no como prueba.
