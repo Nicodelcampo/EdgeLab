@@ -106,9 +106,9 @@
  "en_curso": {
   "fecha": "2027-01-02",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Seis ideas fuera del Nasdaq medidas, ninguna paga; sus datos quedaron en Kaggle (edgelab-cierres-diarios-ar-eeuu-20270102). Sigue elegido T+R+Z en Lucid más CRIPTO_COMBO en HyroTrader.",
-  "sigue": "Buscar donde el costo sea bajo frente al movimiento, o puntas en vivo dentro del día. Robots, parados por Nico.",
-  "tras_factor": "F-BONOS-AR-CON-BANDA-MUERTA-NO"
+  "que": "Primera pista fuera del Nasdaq: fondos cerrados municipales, comprar el barato contra el caro (Sharpe 1,28 en DESC, repetido en fondos no vistos). Sigue elegido T+R+Z en Lucid más CRIPTO_COMBO en HyroTrader.",
+  "sigue": "Alquiler y puntas reales de los municipales; con permiso de Nico, una lectura de REP y HOLDOUT. ADR contra Buenos Aires: faltan minutos del cierre.",
+  "tras_factor": "F-ARGENTINA-LADO-BARATO-RESTO-NO"
  },
  "mejoras": [
   {
@@ -266,6 +266,10 @@
   {
    "fecha": "2027-01-02",
    "que": "Cierres diarios de Argentina, CEDEAR, bonos, EE. UU. desde 1962 y 24 materias primas en un dataset privado, con lector (acciones_ar.de_kaggle): se reutilizan sin volver a bajarlos."
+  },
+  {
+   "fecha": "2027-01-02",
+   "que": "Toda pista nueva se repite sin tocar números en nombres o años no vistos dentro de DESC antes de pedir REP; los 242 fondos cerrados y los ADR con apertura quedan en la copia de Kaggle."
   }
  ],
  "carpetas_de_lectura": [

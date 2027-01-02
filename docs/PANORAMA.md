@@ -106,7 +106,7 @@ Los comandos van con `python -m edgelab` adelante; los módulos son de `edgelab.
 
 ## Ya probado: no volver a proponerlo
 
-Resumen de 423 notas cerradas. Antes de proponer o recomendar algo parecido: `buscar "<idea>"` y `nota <id>`. Sólo se reabre con un dato o un motivo nuevo, dicho con todas las letras.
+Resumen de 424 notas cerradas. Antes de proponer o recomendar algo parecido: `buscar "<idea>"` y `nota <id>`. Sólo se reabre con un dato o un motivo nuevo, dicho con todas las letras.
 
 - **Nasdaq, ORB y rupturas:** Mejorar ORB_NQ o RUPTURA_PREVIA con otra salida, stop, tamaño, giro, segunda entrada, límite, filtros, gamma, ticks, VIX por minuto o días con compañía; rupturas de la tarde, del mediodía, de madrugada, de volatilidad o de 10:00. (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`)
 - **Llevar lo del Nasdaq a otro lado:** T, R, Z, V, ORB y los demás módulos en ES, YM, RTY, EMD, oro, Europa o materias primas; aperturas de Londres, Europa y COMEX. (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`)
@@ -141,6 +141,7 @@ Resumen de 423 notas cerradas. Antes de proponer o recomendar algo parecido: `bu
 - Comprar en diciembre los fondos cerrados más caídos del año, o cada semana los más baratos contra sus pares (`F-FONDOS-CERRADOS-DICIEMBRE-NO`)
 - Pares de ADR brasileños: entrar a 2 desvíos y salir al volver (`F-PARES-BRASIL-SE-APAGO`)
 - Rotar bonos argentinos por ley o por curva sólo con el cociente a 1,5 o 2 desvíos (`F-BONOS-AR-CON-BANDA-MUERTA-NO`)
+- Comprar en la apertura la local muy atrasada o tras un feriado, el dólar implícito de cada bono, y estar en Ar (`F-ARGENTINA-LADO-BARATO-RESTO-NO`)
 
 ## Planes y pasos ya estudiados
 

@@ -5,10 +5,20 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (130)
+## PISTA_VIVA (132)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
+- **Fondos cerrados municipales de EE. UU.: comprar el que quedó a 2 desvíos por debajo del promedio de sus pares y vender el que quedó por arriba, hasta que vuelven** (`F-MUNICIPALES-CERRADOS-BARATO-CONTRA-CARO`, 2027-01-02, sesion)
+  - Efecto: 1.992 operaciones, neto +1,03 % (t 4,5). Cartera 7,6 % anual, Sharpe 1,28 con 0,2 de costo y 3 % de alquiler; 0,44 al doble de costo. Se repite en 61 fondos no vistos (t 4,7) y en los 19 primeros (t 5,0). En fondos de renta fija y acciones no funciona; desde 2023 casi nada
+  - Dónde: 80 fondos cerrados municipales, 2005-2026, DESC diario, swing con capital propio
+  - Siguiente: Averiguar alquiler y puntas reales; REP y HOLDOUT sólo con permiso de Nico
+  - Evidencia: `docs/research/lado_barato_20270102/EXPLORACION.md`
+- **ADR argentino 2 % más caro o más barato que su acción local: ir en contra en el cierre de Nueva York y salir al cierre siguiente** (`F-ADR-SE-APARTA-DE-BUENOS-AIRES-CIERRE-NY`, 2027-01-02, sesion)
+  - Efecto: 2016-2026 neto +0,26 % (t 3,95); réplica 2005-2015 +0,34 (t 5,4). Si la local acompañó el movimiento, no vuelve nada. Sólo con el mismo cierre que avisa: esperando una rueda da cero. Bruto 0,72 en 2020 y 0,10 en 2025
+  - Dónde: 13 ADR argentinos, 2005-2026, DESC diario
+  - Siguiente: Necesita precios por minuto de los ADR en los últimos 15 minutos; sin eso no se puede operar ni pedir lectura
+  - Evidencia: `docs/research/lado_barato_20270102/EXPLORACION.md`
 - **PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)** (`F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO`, 2026-12-30, primas_holdout_corregida_20261230)
   - Efecto: Sharpe 1,013 en 48 meses (antes 1,017); bonos y metales 0,129 (antes 0,175); sin 2020, 2025 y 2026, 0,19. Ningún veredicto cambia
   - Dónde: 48 meses HOLDOUT, misma lectura del 9/12
@@ -2250,7 +2260,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (423)
+## NO_REPETIR (424)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2314,6 +2324,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: GD35, GD38, GD41, AL35, AE38 y AL41, 2021-2026, DESC
   - Siguiente: La versión diaria queda cerrada con y sin banda; sólo puntas en vivo o si vuelve el cepo
   - Evidencia: `docs/research/seis_menos_eficientes_20270102/EXPLORACION.md`
+- **Comprar en la apertura la local muy atrasada o tras un feriado, el dólar implícito de cada bono, y estar en Argentina o Brasil sólo sobre su promedio** (`F-ARGENTINA-LADO-BARATO-RESTO-NO`, 2027-01-02, sesion)
+  - Efecto: Local atrasada 4 %: bruto +0,54 contra 1,4 de costo. Dólar de cada bono: +0,33 contra 0,72. Tendencia de país: Argentina +2,8 % anual (t 0,45), Brasil −0,2
+  - Dónde: Acciones, bonos y ADR de Argentina y Brasil, DESC diario
+  - Siguiente: Cerrado con costos de minorista
+  - Evidencia: `docs/research/lado_barato_20270102/EXPLORACION.md`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC
