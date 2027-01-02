@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parents[1] / "kalshi_quien_espera_20270102"))
+sys.path.append(str(Path(__file__).parents[1] / "kalshi_quien_espera_20270102"))
 from bajar_2026 import a5_bloque, centavos, dia, paginas
 
 

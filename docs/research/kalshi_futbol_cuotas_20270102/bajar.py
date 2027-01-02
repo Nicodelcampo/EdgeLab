@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).parents[1] / "kalshi_quien_espera_20270102"))
+sys.path.append(str(Path(__file__).parents[1] / "kalshi_quien_espera_20270102"))
 from bajar_2026 import a5_bloque, dia, paginas
 
 LIGAS = {"KXEPLGAME": "E0", "KXEFLCHAMPIONSHIPGAME": "E1", "KXEFLL1GAME": "E2", "KXEFLL2GAME": "E3", "KXLALIGAGAME": "SP1", "KXLALIGA2GAME": "SP2", "KXLIGUE1GAME": "F1", "KXLIGUE2GAME": "F2", "KXSERIEAGAME": "I1", "KXSERIEBGAME": "I2", "KXBUNDESLIGAGAME": "D1", "KXBUNDESLIGA2GAME": "D2", "KXEREDIVISIEGAME": "N1", "KXSUPERLIGGAME": "T1", "KXBELGIANPLGAME": "B1", "KXLIGAPORTUGALGAME": "P1", "KXSLGREECEGAME": "G1", "KXSCOTTISHPREMGAME": "SC0", "KXMLSGAME": "USA", "KXBRASILEIROGAME": "BRA", "KXLIGAMXGAME": "MEX", "KXARGPREMDIVGAME": "ARG"}
