@@ -684,7 +684,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_subastas_tesoro_20261211.py` | Arma el script de Kaggle de SUBASTAS-TESORO (pre-registro docs/research/subastas_tesoro_20261211/PREREGISTRO.md). |
 | `tools/kaggle_transferencia_20261211.py` | Arma el script autocontenido que corre la medición pre-registrada del generador por transferencia dentro de un notebook de Kaggle. |
 | `tools/kaggle_volumen_reversion_20261211.py` | Arma el script de Kaggle de VOLUMEN-REVERSION (pre-registro docs/research/volumen_reversion_20261211/PREREGISTRO.md). |
-| `tools/kalshi_descarga.py` | Baja de la API pública de Kalshi (sin clave) los contratos ya liquidados de una serie, con compra y venta por minuto. Sólo días de DESC: |
+| `tools/kalshi_operaciones.py` | Arma las operaciones reales de Kalshi de las series que se pidan, sólo de días DESC, desde el archivo público TrevorJS/kalshi-trades (2021 a enero de 2026). |
 | `tools/kernels_todos_los_activos.py` | ¿Corren los 6 kernels en TODOS los activos, o sólo en 6E? |
 | `tools/l2_absorption_geometry_check.py` | Chequeo de construcción de SUG-ABS-BARRIER antes de gastar la partición reservada (2026-09-24). |
 | `tools/l2_asof_features.py` | Causal, instrument-neutral MBP-10 observables; no forecast or price outcomes. |

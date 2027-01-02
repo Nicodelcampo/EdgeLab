@@ -19,3 +19,11 @@ Son 8 pruebas con los tres mercados juntos. **Control:** comprar el lado contrar
 **Costo:** comisión general de hoy, 0,07 × precio × (1 − precio), aunque antes los índices pagaban menos. Castigo: 1 centavo más.
 
 **Pasa si** los tres mercados juntos ganan neto con t de 2,5 o más (agrupado por día, ocho pruebas), en dos de tres mercados, en las dos mitades de los años y también con el centavo de castigo. Si no, se cierra. No se ve cuánta cantidad había a cada precio: aun pasando sería una pista.
+
+## Cambio de fuente, antes de ver ningún resultado (2027-01-02)
+
+La API rechaza la mitad de los pedidos desde la nube. Se usan las operaciones reales del archivo público `TrevorJS/kalshi-trades` (Hugging Face, junio de 2021 a enero de 2026), que dice a qué precio y de qué lado compró el que cruzó. Cambia esto y nada más:
+- **Contratos:** además de los diarios, los de «por encima de» por hora (KXINXU y KXNASDAQ100U), porque `CENTRO` los necesita. Se juntan S&P con S&P y Nasdaq con Nasdaq.
+- **Precio para decidir:** la última operación antes del momento, de hasta 60 minutos. **Entrada:** la primera compra real de nuestro lado en los 30 minutos siguientes, a ese precio. Se informa cuántos avisos quedan sin entrada.
+- **Actividad:** 100 o más contratos negociados antes del momento, en vez de abiertos.
+- Un contrato que abrió hace menos de 4 horas entra sólo en la medición de 1 hora.
