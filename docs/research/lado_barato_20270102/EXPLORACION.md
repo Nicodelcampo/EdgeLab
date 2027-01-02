@@ -51,7 +51,7 @@ Regla: relación de cada fondo con el promedio de los municipales; a 2 desvíos 
 | **C. Vender sólo los 19 prestables (principal)** | **3,4** | **1,01** | **1,7** | **0,54 (t 1,9)** | 28 % |
 | D. C con fondos de 1 millón por día | 2,1 | 1,32 | 1,0 | 0,66 | 18 % |
 
-- **Pasa la vara escrita** (Sharpe 0,8 y, al doble de costo, t 1,5), pero la ganancia es chica: 3,4 % anual, y salvo 2020 y 2022 desde 2014 ronda 0,3 % por año. Es una regla de momentos de miedo en bonos.
+- **Pasa la vara escrita** (Sharpe 0,8 y, al doble de costo, t 1,5), pero la ganancia es chica: 3,4 % anual, y salvo 2020 y 2022 desde 2014 ronda 0,4 % por año. Es una regla de momentos de miedo en bonos.
 - **Una lectura resuelve poco:** REP y HOLDOUT suman 105 meses. Si conserva todo, hay 91 % de chance de verlo; si conserva la mitad, 44 %; si 30 %, 23 %.
 - **Límite:** la tasa de hoy aplicada a veinte años atrás, y los prestables elegidos con datos de hoy. Dice si hoy se puede operar; no prueba la ventaja. Los fondos que ya no existen no se pueden vender en C.
 
