@@ -2,6 +2,8 @@
 
 Estado: EXPLORACION, sólo días DESC. 25-dic-2026. Nada confirmado. No se compró ni activó nada.
 
+**Actualizado el 2027-01-02:** T+R+Z ya se leyó afuera y conservó 66 %. Los caminos con ese nivel están en `docs/research/camino_mas_rendidor_20270102/EXPLORACION.md`.
+
 ## Respuesta
 - **Arrancar con una cuenta Lucid Flex 50K (T+R+Z, 1 micro de cada una) y una HyroTrader de un paso (COMBO sola, 12 %), y comprar las siguientes sólo con lo cobrado.** Con 500 USD es lo que más deja de media entre lo que se puede hacer hoy.
 - **Desde 1.000 USD, poner todo en Lucid deja más de media** (entre 1.050 y 1.450 USD más a 24 meses), pero pierde más seguido (0,41 contra 0,28 con 1.000). Recomiendo igual Lucid+Hyro: no depende de una sola firma ni de T+R+Z, que es la parte sin confirmar. Si sólo importa la media, es Lucid sola.

@@ -23,7 +23,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Puertas de salida: `puerta_kernel.py` (pre-push Kaggle AST/holdout/sintetico) y `tools/puerta_corrida.py`
 
 ## 3. Pistas Vivas y Canastas en Papel
-- Pistas vivas (`PISTA_VIVA`): 131 | Palancas (`PALANCA_DE_DISENO`): 166
+- Pistas vivas (`PISTA_VIVA`): 130 | Palancas (`PALANCA_DE_DISENO`): 166
   - `F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO` (2026-12-30): PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)
   - `F-ES-VETO-ENERGIA-23` (2026-12-29): Seguir presión NQ en ES, omitir si CL acompaña y su rango matinal supera 1 %
   - `F-ES-CL-SENSORES-18` (2026-12-29): Consenso externo subcosto en ES 10:32 con petróleo en sentido inverso
@@ -33,12 +33,13 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (417 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (418 vigentes en FACTORES.jsonl)
 - `F-RUPTURA-NY-CRIPTO-REP-HOLDOUT-NO-CONCLUYE` (2027-01-02): Comprar BTC y ETH al romper la zona de ruido desde las 09:30 de Nueva York y…
 - `F-METODOS-GAPODOX-NO` (2027-01-02): Operar según los 50 días pasados más parecidos (euclídea a 3 y 10 días, y DTW…
 - `F-KALSHI-INDICES-PETROLEO-NO` (2027-01-02): Kalshi en S&P, Nasdaq y petróleo: vender el boleto barato, comprar el favorit…
 - `F-FUNDING-ENTRE-EXCHANGES-NO` (2027-01-02): Cobrar la diferencia de funding entre Hyperliquid y Binance en 23 monedas gra…
 - `F-DESBLOQUEO-TOKENS-NO` (2027-01-02): Vender la moneda contra BTC la semana previa a un desbloqueo grande de tokens…
+- `F-CRIPTO-FC84-CORREGIDO` (2027-01-02): FC84 con la historia entera (K88): CM4, XSMOM y OFI de 14 días más funding de…
 - `F-COMBO-MAS-RUPTURA-NY-NO` (2027-01-02): Sumar la ruptura de Nueva York en BTC y ETH a CRIPTO_COMBO en la cuenta HyroT…
 - `F-Z-RTY-SE-CIERRA` (2026-12-30): Z en Russell (RTY) con sus parámetros de fábrica
 - `F-VENDER-SEGURO-DE-BOLSA-ES-BOLSA` (2026-12-30): Prima por vender protección del S&P todos los meses (índice PUT de CBOE)
@@ -56,8 +57,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-ORO-REFUGIO-0301-SE-DESCARTA` (2026-12-30): Oro a las 03:01 con todos los factores juntos, versión original (LA FIJA)
 - `F-ORO-0301-REP-HOLDOUT-NO` (2026-12-30): Oro a las 03:01 de Nueva York con unos 250 factores juntos, promedio de cinco…
 - `F-ORO-0301-ADAPTARSE-MAS-RAPIDO-EMPEORA` (2026-12-30): Reaprender cada mes, olvidar lo viejo y pesar 42 maneras por su acierto recie…
-- `F-NQ-VENTANAS-LIBRES-CINCO-NO` (2026-12-30): NQ 03:01-08:15 y 15:01-15:55: seguir la tarde que Europa no operó, el premerc…
-- Ver lista completa `NO_REPETIR` (417) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (418) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021

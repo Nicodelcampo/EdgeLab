@@ -5,7 +5,7 @@ Estado: VIGENTE (GENERADO de `docs/research/FACTORES.jsonl` con `python tools/fa
 Regla de uso: **antes de abrir una familia nueva, indagá una PISTA_VIVA o aplicá una PALANCA_DE_DISENO**; lo que está en NO_REPETIR
 no se vuelve a proponer igual. Un factor ordena la investigación, no es evidencia para promover.
 
-## PISTA_VIVA (131)
+## PISTA_VIVA (130)
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
@@ -154,11 +154,6 @@ _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
   - Dónde: Solo A5 DESC < 2026-10-01 (Kaggle s2i-neon-fed-opciones-20261221); REP y HOLDOUT 100% virgenes
   - Siguiente: FED_VIRGIN_3I_S15 lista para lectura REP sin dependencias; VIRGIN_CLEAN_SKEW80_FED condicionada a confirmar feed diario 16:00 ET de cadena SPY
   - Evidencia: `docs/research/s2i_neon_fed_opciones/INFORME_S2I.md`, `docs/research/s2i_neon_kaggle_20261221/SINTESIS_MAESTRA.md`
-- **Perpetuos Bybit neutral: CM4, XSMOM y OFI de 14 días más funding del día anterior, 6 tramos cada 4 horas, 6 por lado** (`F-CRIPTO-FC84`, 2026-12-21, OPUS_SWING_INTRADIA_20261222)
-  - Efecto: Sharpe neto 2,10 a 20 pb, vecinos 1,61, con volumen mínimo de USD 150 M 1,04; no se demuestra mejor que CRIPTO_COMBO (p 0,31)
-  - Dónde: DESC A5; REP y HOLDOUT sin abrir
-  - Siguiente: Comparar en papel contra CRIPTO_COMBO; un pariente con funding (CFC3) falló en REP, no gastar lectura sin decisión de Nico
-  - Evidencia: `docs/research/opus_cripto_20261222/EXPLORACION.md`, `docs/research/opus_verificacion_1_20261222/EXPLORACION.md`
 - **Cartera congelada Macro->Intradia limpia 7 patas (FOMC RTY/NQ/ES/YM, VIX_RTY_LONDON, IBS10 RTY/YM, < 16:40 ET, 1 micro/pata, stop M1 $150)** (`F-MACRO-INTRADIA-LIMPIA7P-REP`, 2026-12-20, MACRO_INTRADIA_LIMPIA7P_20261220)
   - Efecto: DESC (1318 ses, 610 ops): +$8.007,30 (+0,0875 R/op), Sh_d 1,200 (2x: 0,885), p_mes 0,011, p_placebo 0,0025; REP única lectura LibroLord (395 ses, 168 ops, t=1, nivel=0,01094): +$637,76 (2x: +$96,77), +0,0253 R/op, Sh_d 0,447 (2x: 0,069), p_mes 0,248, p_placebo 0,1022 — NO_CONFIRMA_REP; las 3 patas RTY se revierten (−$723,89) y las 4 patas NQ/YM/ES sostienen signo (+$1.361,64)
   - Dónde: macro_intradia_limpia7p_20261220 (NT8 M1 RTY/NQ/YM/ES, < 2026-10-01)
@@ -1574,6 +1569,11 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
+- **Qué cuenta y qué estrategia dejan más retorno esperado: T+R+Z en Lucid más CRIPTO_COMBO en HyroTrader, y después FTMO** (`F-CAMINO-LUCID-HYRO-FTMO`, 2027-01-02, CAMINO_MAS_RENDIDOR_20270102)
+  - Efecto: Con 500 USD, T+R+Z a 66 % y COMBO a mitad, 12 meses: media 2.234, mediana 576, pierde 0,31; sumando FTMO 3.100 y 0,19; capital propio 56. Si T+R+Z no tiene ventaja: 117 y 0,62
+  - Dónde: Cuentas prop, series DESC; nivel de ventaja según REP y HOLDOUT ya leídos
+  - Siguiente: Respuesta escrita de Lucid sobre el robot y comparar el robot de FTMO en el probador de MT5; el dinero lo decide Nico
+  - Evidencia: `docs/research/camino_mas_rendidor_20270102/EXPLORACION.md`
 - **Seis reglas de momentum con motivo en un solo contrato chico por día (Russell, Dow, S&P), sólo con contexto dos de tres** (`F-MOMENTUM-SEIS-UN-CONTRATO-CON-CONTEXTO`, 2026-12-30, momentum_un_contrato_20261230)
   - Efecto: DESC: +0,035 rangos netos (t 1,9; 616 ops), los cuatro períodos a favor; placebo −0,038 (p 0,002) y sin el motivo −0,031. Hoy 19 USD brutos por día contra 23 que pide la cuenta; al lado de ORB_NQ, conservando 28,5 %, −41 USD al año. Dos por día o el Nasdaq empeoran la cuenta
   - Dónde: RTY, YM, ES (y NQ como vecino) en DESC
@@ -1819,11 +1819,6 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: GC, SI, HG, DESC
   - Siguiente: Papel a mercado, contando qué límites se habrían llenado
   - Evidencia: `docs/research/ejecucion_limite_20261225/EXPLORACION.md`
-- **Una Lucid Flex 50K (T+R+Z) más una Hyro de un paso (COMBO, 12 %), las siguientes con lo cobrado** (`F-PLAN-CONJUNTO-LUCID-HYRO`, 2026-12-25, MAXIMO_20261225)
-  - Efecto: Con 500 USD y mitad de ventaja, a 12 meses media 1.417 y mediana 249, pierde 0,39; a 24 meses media 5.619 y mediana 652, pierde 0,35. Sin ventaja pierde 0,80. Media positiva a cero: modelo optimista
-  - Dónde: DESC 2022-2026, 1.000 caminos de 104 semanas; 60 combinaciones
-  - Siguiente: Respuesta escrita de Lucid sobre T+R+Z, precio con cupón y prueba gratis de Hyro
-  - Evidencia: `docs/research/plan_cuentas_conjunto_20261225/EXPLORACION.md`
 - **Pasar la mitad de cada cobro a capital propio desde el principio** (`F-PROPIO-DESPUES-DE-CUENTAS`, 2026-12-25, MAXIMO_20261225)
   - Efecto: Cuesta 45 % de la media a 24 meses con 500 USD y 3 % con 5.000
   - Dónde: DESC 2022-2026, 1.000 caminos de 104 semanas; 60 combinaciones
@@ -2255,7 +2250,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (417)
+## NO_REPETIR (418)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2289,6 +2284,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Perpetuos USDT, 2020-2026
   - Siguiente: CRIPTO_COMBO sola; no usar las cuentas que la suman
   - Evidencia: `docs/research/ruptura_ny_cripto_rep_holdout_20270102/RESULTADO.md`
+- **FC84 con la historia entera (K88): CM4, XSMOM y OFI de 14 días más funding del día anterior** (`F-CRIPTO-FC84-CORREGIDO`, 2027-01-02, CAMINO_MAS_RENDIDOR_20270102)
+  - Efecto: Sharpe 2,10 baja a 1,13 (t 1,85) al sumar los 263 días que el panel recortado omitía, que dan −0,20. Queda por debajo de CRIPTO_COMBO (1,46)
+  - Dónde: DESC A5 2022 a 2026; REP y HOLDOUT sin abrir
+  - Siguiente: No gastar REP; en cripto seguir sólo con CRIPTO_COMBO
+  - Evidencia: `docs/research/camino_mas_rendidor_20270102/EXPLORACION.md`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC

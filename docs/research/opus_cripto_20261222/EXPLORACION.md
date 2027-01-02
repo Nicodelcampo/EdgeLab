@@ -4,6 +4,8 @@ Estado: EXPLORACION (sólo DESC; nada está confirmado).
 Variantes: 244 de mercado (14 auditoría, 152 componentes, 8 funding solo, 60 vecinos, 4 mezclas, 6 universo amplio) y 24 de cuenta (plan, volatilidad, freno).
 Datos: velas 4H de Binance y funding, armados sólo con días DESC. Los indicadores se calientan dentro de DESC y por eso quedan 776 de 942 días para señales de 7 días y 669 para las de 14.
 
+**Corregido el 2027-01-02 (K88):** con la historia entera FC84 da Sharpe 1,13, no 2,10. Ver `docs/research/camino_mas_rendidor_20270102/EXPLORACION.md`.
+
 ## Auditoría de K4H10 8H (Sharpe 1,37 TRIPLE / 1,56 FCARRY informado)
 - Se reproduce: 1,28 / 1,41 con sus supuestos y calentamiento sólo-DESC (correlación diaria 0,88 / 0,87). No encontré futuro en la señal ni en el universo; sólo sale 2 días antes de cada baja de Bybit con la fecha real, que suele anunciarse antes (supuesto sin medir).
 - Su "10 pb" es ida y vuelta: 5 pb por lado, menos que la comisión taker de Bybit (5,5). Con 10 pb por lado y deriva real de pesos: 1,04 / 1,18.

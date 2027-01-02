@@ -319,8 +319,11 @@
   "notas": [
    "Apareció en `opus_nuevo_cripto_20261222/base.py`: la ruptura de Nueva York perdía 144 de 514 operaciones de DESC, que dan −10,7 pb. DESC completo es +22,9 pb y no +36,0",
    "Las demás variantes de esa carpeta (EXP1 a EXP5) usan la misma base: sus cifras con media de 14 días están recortadas igual. Todas quedaron descartadas o cerradas, así que no se rehacen",
-   "Las simulaciones de HyroTrader con COMBO más ruptura (hyro_dos_patas_20261222 y CUENTAS_Y_ROTACION) usan la cifra inflada: no usarlas"
+   "Las simulaciones de HyroTrader con COMBO más ruptura (hyro_dos_patas_20261222 y CUENTAS_Y_ROTACION) usan la cifra inflada: no usarlas",
+   "Revisión del 2027-01-02: CRIPTO_COMBO no está afectada (calcula con toda la historia y filtra al final; 942 días DESC con posición)",
+   "FC84 sí: Sharpe 2,10 pasa a 1,13 con la historia entera. Ver camino_mas_rendidor_20270102",
+   "También recortan opus_cripto_20261222, s2i_cripto_20261224, cripto_tercera_fuente_20261225, criptos_en_juego_intradia_20261225 y los barridos kaggle_cripto_intradia e interdia: todo descartado, no se rehace"
   ],
-  "resuelto": "2027-01-02: `edgelab.sdk.pasado.con_pasado` da la historia entera con la máscara de lo que se opera y `exigir_pasado` corta si al indicador le faltan días; tests/test_pasado_completo.py reproduce el error"
+  "resuelto": "2027-01-02: `edgelab.sdk.pasado.con_pasado` da la historia entera con la máscara de lo que se opera y `exigir_pasado` corta si al indicador le faltan días; tests/test_pasado_completo.py reproduce el error; desde el 2027-01-03 la misma prueba frena a cualquier estudio que recorte bloques por su cuenta y calcule medias"
  }
 }

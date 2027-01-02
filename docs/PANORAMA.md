@@ -102,3 +102,42 @@ Los comandos van con `python -m edgelab` adelante; los módulos son de `edgelab.
 - **Llevarla a otro mercado:** `trasladar <lote> --mercados …`: adapta reloj, umbrales, tamaño y costo. No copiar los números a mano.
 - **¿Suma a lo que hay?:** `aporte <ID|lote>` y `aporte.suma_a_canasta`. Mirar la columna «Se parece a»: dos reglas que ganan el mismo día son una apuesta.
 - **Antes de abrir REP u HOLDOUT:** Permiso de Nico, `potencia`, pre-registro, `bloquear`, `puerta`. Una lectura y queda gastada.
+
+## Ya probado: no volver a proponerlo
+
+Resumen de 418 notas cerradas. Antes de proponer o recomendar algo parecido: `buscar "<idea>"` y `nota <id>`. Sólo se reabre con un dato o un motivo nuevo, dicho con todas las letras.
+
+- **Nasdaq, ORB y rupturas:** Mejorar ORB_NQ o RUPTURA_PREVIA con otra salida, stop, tamaño, giro, segunda entrada, límite, filtros, gamma, ticks, VIX por minuto o días con compañía; rupturas de la tarde, del mediodía, de madrugada, de volatilidad o de 10:00. (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`)
+- **Llevar lo del Nasdaq a otro lado:** T, R, Z, V, ORB y los demás módulos en ES, YM, RTY, EMD, oro, Europa o materias primas; aperturas de Londres, Europa y COMEX. (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`)
+- **Otras patas para la cuenta de 50K:** Cualquier ficha intradía ya medida al lado de ORB_NQ; patas chicas, grupos de rupturas o las ocho reglas junto a T+R+Z; tamaño por acuerdo entre reglas. (`F-REPASO-INTRADIA-EN-LA-CUENTA`)
+- **IBS y comprar caídas:** Más frecuencia, orden límite, filtro o multiplicador de IBS; caídas fuertes, rachas, lo más caído de ayer, debajo de la media de 25; índices de otros países. (`F-IBS-MAS-FRECUENCIA-NO`)
+- **Miedo y VIX:** Formas del VIX, VIX por minuto, miedo de un mercado contra otro, PANICO en cripto, juntar avisos de miedo o nocturnos, horas sin comprador, ETF de volatilidad. (`F-AVISOS-NOCTURNOS-REP-HOLDOUT-NO`)
+- **Opciones y gamma:** Paredes, cruce de gamma, charm, vanna, imán de strikes, 0DTE, banda implícita; vender opciones cortas o protección. (`F-GAMMA-PAREDES-REGLAS-PROPIAS-NO`)
+- **Flujos obligados y fechas fijas:** Cierre y ETF apalancados, fin de mes, pensiones 60/40, fixings, cambio de contrato, vencimientos, llamados de margen, recompras, OPI, caja del Tesoro, compras de la Fed, GLD. (`F-FLUJOS-HORA-FIJA-NO`)
+- **Noticias y Fed:** Sorpresa del dato, primer impulso de las 08:30, discursos, mañana previa y días posteriores a la Fed, balances en el índice, posteos y 8-K. (`F-HECHOS-CON-MINUTO-NO`)
+- **Bonos y subastas:** Ciclo de subastas del Tesoro, resultado de la subasta, duración de fin de mes, seguir lo de ayer, bonos que mandan con miedo. (`F-SUBASTAS-TESORO-INTRADIA-NO`)
+- **Un mercado que anticipa a otro:** Adelanto y rezago por minutos u horas, índice atrasado, rotación, valor relativo, pares, acuerdo entre mercados, Asia a Europa. (`F-UN-MERCADO-ARRASTRA-A-OTRO-NO`)
+- **Oro y metales:** 03:01, 05:30 y minuto fijo, refugio escrito a mano, Shanghái y datos chinos, tasa real, rupturas de noche, variantes de la reapertura, mineras, Donchian. (`F-ORO-0301-REP-HOLDOUT-NO`)
+- **Petróleo y gas:** Inventarios de las 10:30, liquidación, ETF apalancados, miedo propio, ocho reglas con motivo. (`F-PETROLEO-ORO-CON-MOTIVO-NO`)
+- **Divisas:** Cajas y rupturas de sesión, reversión de Londres, moneda fuerte contra débil, vaivén en los fix, fin de mes, carry, yen tras choque o con volatilidad, Nikkei nocturno. (`F-MONEDA-FUERTE-CONTRA-DEBIL-NO`)
+- **Golpes y reversión intradía:** Ir contra golpes de 5, 10 o 30 minutos, en horas flacas, fuera de hora o tras aperturas; VWAP, bandas, pre-rango; quedó atrapado en otras franjas; huecos. (`F-HORAS-FLACAS-GENERAL-NO`)
+- **Volumen, zonas y figuras:** Perfil de volumen, vacíos, campanas y mordidas, value area, LuxImb, HFT, BigTrap2, picos como filtro general, Initial Balance, IFVG, mecanismos de YouTube y reels. (`F-VACIOS-VOLUMEN-M1-NO-PAGA`)
+- **Ticks y flujo de órdenes:** Lecturas de ticks como regla o filtro, divergencia de delta, demorar o cortar por flujo del minuto, liquidez L1. (`F-TICKS-DIEZ-MERCADOS-SIN-REGLA`)
+- **Mercado trabado y doble pico:** Otras salidas, filtros, horas, temporalidades y mercados; ya leídos afuera. (`F-TRABADO-CON-AMPLITUD-HOLDOUT`)
+- **Acciones intradía:** ORB de acciones en juego, niveles, salto o vela, balances, fusiones, gigantes, amplitud como señal del índice. (`F-ACCIONES-ORB-EN-JUEGO-NO`)
+- **Momentum y tendencia:** Momentum de sólo precio, última media hora, tendencia diaria en rebanadas, seis reglas con motivo, retroceso en tendencia, carry de futuros. (`F-MOMENTUM-LENTO-FUTUROS-SIN-NETO`)
+- **Modelos y métodos automáticos:** Builder, Mini-Builder, V3 a V8, SQX, barridos masivos, votos de reglas débiles, KNN, Markov, días parecidos, Wasserstein, elegir por lo reciente o la mejor celda, rescatar las que no pasaron el azar. (`F-SELECCION-EN-GRILLAS-GRANDES`)
+- **Combinar condiciones:** Filtros de la web, cadenas de tres causas, doce combinaciones, pares de estados, causas a partes iguales, sumar señales de la misma información. (`F-CAUSAS-SUMADAS-A-PARTES-IGUALES-NO-PAGAN`)
+- **Manejo de la operación:** Stop corto, arrastre, parciales, cortar al rato, entrar en el retroceso, no cerrar a las 15:55, optimizar perillas, freno diario. (`F-OPTIMIZAR-INTRADIA-NO-PAGA`)
+- **Datos raros:** Clima, luna, COT, texto, 85 series ajenas al mercado. (`F-DATOS-RAROS-DIARIOS-NO`)
+- **Cripto:** Intradía en BTC, ETH y altcoins, ruptura de Nueva York, grupos, contratos nuevos, liquidaciones, funding solo y entre exchanges, desbloqueos, vencimiento de Deribit, otros factores neutrales, FC84, manejar distinto el COMBO. (`F-CRIPTO-INTRADIA-SIN-BRUTO`)
+- **Mercados de predicción y binarias:** Kalshi en índices y petróleo, opciones binarias por minuto. (`F-KALSHI-INDICES-PETROLEO-NO`)
+- **Bibliotecas ajenas:** FundedSync fuera de T, R y Z, AlgoTradingHub, Option Alpha, HobbieCode, positionalpha, SSRN, AGT. (`F-POSITIONALPHA-BIBLIOTECA-NO`)
+
+## Planes y pasos ya estudiados
+
+- **Qué cuenta conviene:** Ya comparado el 2026-12-25 y actualizado el 2027-01-02: T+R+Z en Lucid Flex 50K más CRIPTO_COMBO sola en HyroTrader, las siguientes con lo cobrado; capital propio rinde mucho menos. No rehacerlo salvo que cambie una regla o una ventaja. (`docs/research/camino_mas_rendidor_20270102/EXPLORACION.md`)
+- **Robot de T+R+Z en FTMO:** NUNCA se corrió en MT5. Se pidió cuatro veces desde el 2026-12-23. Ya se comparó sólo el gemelo de C# con Python (99 a 100 % de entradas). Falta el probador de MT5 con fechas anteriores a octubre, en la PC de Nico. Antes: el archivo de operaciones se borra si el robot se reinicia. (`docs/research/auditoria_seis_agentes_20261224/conexion.md`)
+- **Permiso de las firmas:** Falta la respuesta escrita de Lucid y de FTMO sobre usar T, R y Z, que son de un producto comercial. Sin respuesta registrada. (`docs/research/plan_cuentas_conjunto_20261225/EXPLORACION.md`)
+- **IBS y PÁNICO en cuentas de CFD:** Descartado: pierden 8 de cada 10 veces a mitad de ventaja. (`docs/research/canon_swing_20261225/EXPLORACION.md`)
+- **Varias cuentas con lo mismo, o más micros:** Descartado: multiplica la pérdida, no reparte el riesgo. (`docs/cartera/CUENTAS_Y_ROTACION.md`)

@@ -94,5 +94,15 @@ def datos(raiz: Path | None = None) -> str:
     return "\n".join(L + ["", "## Cómo se prueba, se cruza y se lee", "", "Los comandos van con `python -m edgelab` adelante; los módulos son de `edgelab.sdk` (firmas: `codigo sdk.contexto_minuto`).", ""] + [f"- **{a}:** {b}" for a, b in c["recetas"]])
 
 
+def probado(raiz: Path | None = None) -> str:
+    """Lo ya cerrado por tema y los planes ya comparados (`config/ya_probado.json`). Lo que se cierra después de su fecha entra solo, con nombre propio."""
+    raiz = raiz or ROOT; c = _json(raiz, "config/ya_probado.json"); N = [x for x in _lineas(raiz, "docs/research/FACTORES.jsonl") if "factor" in x]; viejos = {x.get("reemplaza") for x in N}
+    nuevos = [x for x in N if x["estado"] == "NO_REPETIR" and x["fecha"] > c["hasta"] and x["id"] not in viejos]
+    L = ["## Ya probado: no volver a proponerlo", "", f"Resumen de {sum(x['estado'] == 'NO_REPETIR' and x['id'] not in viejos for x in N)} notas cerradas. Antes de proponer o recomendar algo parecido: `buscar \"<idea>\"` y `nota <id>`. Sólo se reabre con un dato o un motivo nuevo, dicho con todas las letras.", ""]
+    L += [f"- **{t['tema']}:** {t['que']}. (`{t['nota']}`)" for t in c["temas"]]
+    if nuevos: L += ["", "**Cerrado después:**"] + [f"- {x['factor'][:110]} (`{x['id']}`)" for x in nuevos]
+    return "\n".join(L + ["", "## Planes y pasos ya estudiados", ""] + [f"- **{t['tema']}:** {t['estado']} (`{t['ver']}`)" for t in c["planes"]])
+
+
 def pagina(raiz: Path | None = None) -> str:
-    return "# Panorama de EdgeLab para el agente\n\nEstado: VIGENTE (GENERADO por `python tools/panorama.py --write`; no editar a mano)\n\n" + estrategias(raiz) + "\n\n" + datos(raiz) + "\n"
+    return "# Panorama de EdgeLab para el agente\n\nEstado: VIGENTE (GENERADO por `python tools/panorama.py --write`; no editar a mano)\n\n" + estrategias(raiz) + "\n\n" + datos(raiz) + "\n\n" + probado(raiz) + "\n"

@@ -24,7 +24,7 @@ def test_esta_al_dia(pagina):
 
 
 def test_cada_parte_entra_en_el_contexto():
-    for q in ("estrategias", "datos"):
+    for q in ("estrategias", "datos", "probado"):
         t = subprocess.run([sys.executable, "tools/panorama.py", "--parte", q], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8", check=True).stdout
         assert 1000 < len(t) <= P.TOPE, f"la parte {q} tiene {len(t)} caracteres: el gancho la cortaría"
 
@@ -54,3 +54,18 @@ def test_el_costo_de_cada_lista_es_el_de_la_auditoria():
 
 def test_una_lista_sin_costo_no_se_adivina():
     with pytest.raises(ValueError, match="rehacerla"): de_estrategia(pd.DataFrame(dict(sesion=[20200102], U=[100.], R_bruto=[.1], mercado=["NQ"])))
+
+
+def test_lo_ya_probado_entra_completo_y_lo_nuevo_se_agrega_solo(tmp_path):
+    c = json.loads((RAIZ / "config/ya_probado.json").read_text(encoding="utf-8")); N = [x for x in P._lineas(RAIZ, "docs/research/FACTORES.jsonl") if "factor" in x]; ids = {x["id"] for x in N}
+    assert all(t["nota"] in ids for t in c["temas"]) and all((RAIZ / t["ver"]).exists() for t in c["planes"])
+    for r in ("config", "docs/research"): (tmp_path / r).mkdir(parents=True)
+    (tmp_path / "config/ya_probado.json").write_text(json.dumps(c | {"hasta": "2020-01-01"}), encoding="utf-8")
+    (tmp_path / "docs/research/FACTORES.jsonl").write_text(json.dumps(dict(id="F-X", fecha="2020-01-02", estado="NO_REPETIR", factor="cosa nueva")) + "\n", encoding="utf-8")
+    assert "cosa nueva (`F-X`)" in P.probado(tmp_path)
+
+
+def test_los_tres_agentes_reciben_lo_ya_probado():
+    """Claude lo recibe solo al abrir; Codex y Gemini lo leen en PANORAMA.md, que sus instrucciones mandan abrir primero."""
+    assert "--parte probado" in (RAIZ / ".claude/settings.json").read_text(encoding="utf-8") and "## Ya probado" in (RAIZ / "docs/PANORAMA.md").read_text(encoding="utf-8")
+    assert all("lo ya probado" in (RAIZ / f).read_text(encoding="utf-8") for f in ("CLAUDE.md", "AGENTS.md", "GEMINI.md"))

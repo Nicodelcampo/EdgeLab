@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera docs/PANORAMA.md: estrategias con su valor y su puesto, datos y recetas, para el contexto del agente. Sin --write, lo muestra.
 
-`--parte estrategias` y `--parte datos` imprimen la mitad ya escrita, sin calcular nada: las llama el gancho que abre la sesión, que corta cada salida en 10.000 caracteres."""
+`--parte estrategias`, `--parte datos` y `--parte probado` imprimen un tercio ya escrito, sin calcular nada: las llama el gancho que abre la sesión, que corta cada salida en 10.000 caracteres."""
 import sys
 from pathlib import Path
 
@@ -11,7 +11,8 @@ if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 
 def parte(cual: str, raiz: Path) -> str:
     a, b = (raiz / "docs/PANORAMA.md").read_text(encoding="utf-8").split("\n## Datos", 1)
-    return {"estrategias": a, "datos": "## Datos" + b}[cual].strip()
+    b, c = b.split("\n## Ya probado", 1)
+    return {"estrategias": a, "datos": "## Datos" + b, "probado": "## Ya probado" + c}[cual].strip()
 
 
 if __name__ == "__main__":
