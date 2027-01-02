@@ -104,7 +104,7 @@
   "rama": "claude/vibrant-clarke-s9z6e2",
   "que": "CRIPTO_COMBO se quedó sola: la ruptura de Nueva York no alcanzó afuera y los desbloqueos no sirven. Los métodos del documento de usegapodox tampoco suman.",
   "sigue": "Elegir con Nico entre buscar otra fuente cripto o volver a intradía en futuros. No usar las cuentas de HyroTrader con COMBO más ruptura.",
-  "tras_factor": "F-METODOS-GAPODOX-NO"
+  "tras_factor": "F-COMBO-MAS-RUPTURA-NY-NO"
  },
  "mejoras": [
   {
@@ -234,6 +234,10 @@
   {
    "fecha": "2027-01-02",
    "que": "K87: edgelab.sdk.funding suma todos los pagos de funding y falla si falta alguno; una prueba frena al script que los omita."
+  },
+  {
+   "fecha": "2027-01-02",
+   "que": "K88: edgelab.sdk.pasado da la historia entera con la máscara de lo que se opera y corta si a un indicador le faltan días; en cripto se perdían 144 de 514 operaciones."
   },
   {
    "fecha": "2027-01-02",

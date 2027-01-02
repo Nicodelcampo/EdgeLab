@@ -1570,7 +1570,7 @@ _Extraído por el meta-analista de una campaña cerrada; falta revisión._
   - Siguiente: Revisar el documento y reclasificar (PALANCA_DE_DISENO / NO_REPETIR / SIN_FACTOR); asentado para no dejarlo suelto.
   - Evidencia: `docs/research/fundedsync_satelites_prop_20261123/RESULTADO.md`
 
-## EN_SEGUIMIENTO (138)
+## EN_SEGUIMIENTO (136)
 
 _Regla congelada que se sigue hacia adelante (papel)._
 
@@ -1759,11 +1759,6 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: HyroTrader un paso 10K, DESC 2022-2026
   - Siguiente: Prueba gratis de Hyro con COMBO sola al 12 % para medir la fricción real.
   - Evidencia: `docs/research/canon_swing_20261225/EXPLORACION.md`, `docs/cartera/CUENTAS_Y_ROTACION.md`
-- **RUPTURA_NY con la regla congelada en años que no la eligieron** (`F-RUPTURA-NY-BTC-ETH-V2`, 2026-12-25, PISTAS_DATOS_NO_VISTOS_20261225)
-  - Efecto: BTC y ETH 2013-2019: 371 ops, bruto 9,5 pb, neto −3,0 (t −0,2); réplica propia igual operación por operación. Altcoins 2018-2021 +25 pb netos (t 1,3), pero se mueven con BTC (0,88). Lo publicado sin sus 10 mejores días baja de 36 a 2 pb
-  - Dónde: BTC y ETH 2013-2019 y diez altcoins
-  - Siguiente: Planear con un cuarto de la ventaja; papel, sin riesgo.
-  - Evidencia: `docs/research/pistas_datos_no_vistos_20261225/EXPLORACION.md`
 - **Reversión de día (sobreventa más caída al cierre) con la regla congelada en índices de otros países** (`F-REVERSION-DE-DIA-AFUERA-DEBIL`, 2026-12-25, PISTAS_DATOS_NO_VISTOS_20261225)
   - Efecto: 273 ops, bruto +0,049 ATR contra −0,009 del placebo (p 0,12), neto +0,020 (t 0,4); lo publicado en EE. UU. era +0,151. La media regla en ETF hasta 2005 no gana
   - Dónde: DAX, CAC, SMI, FTSE, Nikkei y ASX
@@ -1849,11 +1844,6 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Dónde: Binance USDT-M, monedas operables en Bybit, DESC 2022–2026
   - Siguiente: Usar tope por moneda en papel para limitar el daño; no esperar que mejore la ventaja
   - Evidencia: `docs/research/cripto_tope_moneda_20261224/EXPLORACION.md`
-- **CRIPTO_COMBO con la ruptura de Nueva York en BTC y ETH, riesgo 2 a 1** (`F-COMBO-MAS-RUPTURA-NY`, 2026-12-24, CRIPTO_CANASTAS_20261224)
-  - Efecto: Sharpe 1,46 a 1,90 (sin 2026: 0,72 a 1,36), correlacion -0,04, p de no mejorar 0,056; la ruptura se eligio en los mismos datos
-  - Dónde: DESC A5; REP y HOLDOUT sin abrir
-  - Siguiente: Papel junto al combo; la lectura de REP la decide Nico
-  - Evidencia: `docs/research/cripto_panico_y_canastas_20261224/EXPLORACION.md`
 - **La devolución de 15:30 a 15:50 en índices, medida contra PANICO e IBS_US2** (`F-DEVUELVE-CIERRE-AGREGA-POCO-SOBRE-PANICO`, 2026-12-24, DEVUELVE_VS_PANICO_20261224)
   - Efecto: Conserva 67 % de la ganancia descontadas las dos (t 1,9); sin sus días queda +0,042 ATR neto, t 1,4; cartera pareja 0,77 a 0,95 de Sharpe, p 0,06. En días de PANICO la señal separa +0,202 de +0,028 al operar sólo de día. Corrección: con la IBS confirmada en HOLDOUT (rango 09:30-15:55) la cartera queda igual, 1,26 contra 1,25 de Sharpe mensual
   - Dónde: NQ, ES, YM y RTY, DESC A5; REP y HOLDOUT sin abrir
@@ -2265,7 +2255,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (416)
+## NO_REPETIR (417)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2294,6 +2284,11 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: 16 futuros, 09:31 a 15:55, y 27 reglas publicadas; DESC desde 2010
   - Siguiente: No repetir con otro largo, otra cantidad de vecinos ni otra ventana
   - Evidencia: `docs/research/metodos_gapodox_20270102/EXPLORACION.md`
+- **Sumar la ruptura de Nueva York en BTC y ETH a CRIPTO_COMBO en la cuenta HyroTrader** (`F-COMBO-MAS-RUPTURA-NY-NO`, 2027-01-02, RUPTURA_NY_CRIPTO_REP_HOLDOUT_20270102)
+  - Efecto: La mejora publicada (Sharpe 1,46 a 1,90) usaba una ruptura inflada (K88) que afuera deja +8,3 pb netos y cero en HOLDOUT
+  - Dónde: Perpetuos USDT, 2020-2026
+  - Siguiente: CRIPTO_COMBO sola; no usar las cuentas que la suman
+  - Evidencia: `docs/research/ruptura_ny_cripto_rep_holdout_20270102/RESULTADO.md`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC
