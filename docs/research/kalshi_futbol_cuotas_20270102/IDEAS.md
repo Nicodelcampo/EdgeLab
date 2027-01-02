@@ -27,3 +27,9 @@ Primera parte: 15 casos en 430 partidos con 2 centavos de diferencia; no alcanza
 - Llena sólo si alguien paga más que mi precio. Se mide de dos formas: contra el resultado, y **contra la cuota de cierre**, que tiene mucho menos ruido.
 - Comisión del que espera: cero, salvo las cinco ligas grandes (0,0175·P·(1−P)). Variantes: 1, 3, 4 y 6 centavos; grandes contra resto; SÍ contra NO.
 **Sigue** si B gana contra el cierre 0,5 centavos o más con t 3 y no pierde contra el resultado. Entonces se congela y se repite en 2026.
+
+---
+## Tercera parte: una sola repetición en 2026 (escrita antes de bajar operaciones de 2026)
+**La segunda parte no llegó a su vara:** B a 2 centavos dio +0,37 contra el cierre (t 1,8; 215 órdenes, 143 partidos) y +1,94 contra el resultado (t 0,6). Según lo escrito no seguía. Se hace igual **una** repetición porque la muestra era de 243 partidos y 2026 tiene unos 1.900: se declara como excepción.
+**Sin tocar nada:** `esperar.py` y `medir.py` tal como están, sobre febrero, marzo, mayo y julio de 2026 (DESC no mirado). Decide B a 2 centavos, todas las ligas.
+**Pasa** con 0,5 centavos o más y t 3 contra el cierre, y sin perder contra el resultado. Si no, se cierra con cuota previa; sólo quedaría probar con cuotas minuto a minuto.
