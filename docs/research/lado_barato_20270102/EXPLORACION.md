@@ -43,6 +43,6 @@ Regla: relación de cada fondo con el promedio de los municipales; a 2 desvíos 
 ## Límites
 Costos puestos a mano: la fuente no tenía puntas (mercado cerrado). Alquiler supuesto. El anual es sobre días DESC llevados a un año, con 60 % de la plata puesta de cada lado en promedio. Algunos fondos repartieron ganancias extraordinarias que la fuente puede no haber ajustado.
 
-Datos: copia privada de Kaggle `edgelab-cierres-diarios-ar-eeuu-20270102`; desde ella se repiten los mismos números. Programas: `medir.py`, `bajar_fondos.py`, `replica.py`, `municipales.py`. Cifras: `MEDIDA.json`.
+Datos: copia privada de Kaggle `edgelab-cierres-diarios-ar-eeuu-20270102`; las cifras de la réplica y de la cartera salen de ella. Una serie (HYB) llegó vacía de la fuente y se descarta. Programas: `medir.py`, `bajar_fondos.py`, `replica.py`, `municipales.py`. Cifras: `MEDIDA.json`.
 
 Aporte al referente: comprar el municipal cerrado barato contra el caro es la primera pista fuera del Nasdaq con réplica en fondos no vistos; falta abrir REP y HOLDOUT, con permiso de Nico, y conocer el alquiler real.

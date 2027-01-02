@@ -28,6 +28,6 @@ def de_copia(carpeta):
 
 if __name__ == "__main__":
     q = sorted({x for g in GRUPOS for x in g})
-    with cf.ThreadPoolExecutor(6) as ex: N = {k: v for k, v in ex.map(una, q + ["MUB", "HYG", "SPY"]) if v is not None}
+    with cf.ThreadPoolExecutor(6) as ex: N = {k: v for k, v in ex.map(una, q + ["MUB", "HYG", "SPY"]) if v is not None and len(v)}
     z = zipfile.ZipFile(sys.argv[1]); I = {m[1].upper(): n for n in z.namelist() if (m := re.search(r"/([\w\-.]+)\.us\.txt$", n))}; V = {s: pd.read_csv(io.StringIO(t)) for s in {*q, *ADR, "MUB", "HYG", "SPY"} if s in I and (t := z.read(I[s]).decode())}
     pd.to_pickle({"nuevo": N, "viejo": V}, sys.argv[2]); print("pedidos", len(q), "nuevo", len(N), "viejo", len(V), [s for s in ADR if s in V], {n: sum(x in N or x in V for x in g) for n, g in zip("mra", GRUPOS)})
