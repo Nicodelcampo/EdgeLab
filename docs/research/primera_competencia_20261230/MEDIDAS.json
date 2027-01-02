@@ -1,0 +1,165 @@
+{
+ "lote": "primera_competencia_20261230",
+ "pregunta": "¿Quién paga apuro en horas de apertura y de fijación de precio?",
+ "bloque": "DESC",
+ "variantes": 2,
+ "sin_datos": {},
+ "tanteo": [],
+ "ya_medidas": {},
+ "operaciones_guardadas": 1536,
+ "fichas": {
+  "VENCE_VIX": {
+   "id": "VENCE_VIX",
+   "senal": "CALENDARIO_FLUJO",
+   "parametros": {
+    "tipo": "vix_expiry",
+    "lado": 1
+   },
+   "ventana": [
+    "09:31",
+    "15:55"
+   ],
+   "stop_atr": null,
+   "motivo": "La mañana en que vencen los futuros del VIX los creadores deshacen la cobertura en opciones del S&P cargada para la subasta de las 09:30: dejan de vender futuros.",
+   "mercados": [
+    "NQ"
+   ],
+   "huella": "9bc117e98003"
+  },
+  "EUROPA_0300": {
+   "id": "EUROPA_0300",
+   "senal": "SIEMPRE",
+   "ventana": [
+    "03:00",
+    "09:25"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "entrada": {
+    "disparador": "golpe_contra_apertura",
+    "parametros": {
+     "atr": 0.15,
+     "hasta": 60
+    }
+   },
+   "stop_atr": null,
+   "motivo": "Los fondos europeos ejecutan en la apertura de su bolsa los pedidos juntados desde la víspera, con el libro de los futuros de EE. UU. todavía fino: el golpe es pago por apuro y debería devolverse cuando entra liquidez.",
+   "huella": "34ee1dc8b2d2"
+  }
+ },
+ "medidas": {
+  "VENCE_VIX": {
+   "ops": 139,
+   "dias": 139,
+   "dias_mes": 0.97,
+   "bruto": -0.0133,
+   "costo": 0.0411,
+   "neto": -0.0544,
+   "neto_adverso": -0.0647,
+   "sin_senal": -0.0173,
+   "compras": 1.0,
+   "R_mes": -0.0525,
+   "sharpe": -0.25,
+   "ic90": [
+    -0.73,
+    0.27
+   ],
+   "p": 0.804,
+   "p_placebo": 0.7157,
+   "stops": 0.0,
+   "mercados_pos": "0/1",
+   "por_mercado": {
+    "NQ": -0.0544
+   },
+   "anios_pos": "10/21",
+   "por_epoca": {
+    "2008-2014": 0.0115,
+    "2015-2021": -0.0075,
+    "2022-2026": -0.2625
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 1.0,
+     "bruto_usd": -106.4,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": -26.9,
+     "neto_usd": -110.3,
+     "desvio_usd": 563.0,
+     "sharpe_hoy": -0.66,
+     "t": -1.49,
+     "pares": -147.5,
+     "impares": -67.7,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.11,
+     "sola_neto": -178.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -321.0,
+     "con_orb_pierde": 0.106,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9597
+  },
+  "EUROPA_0300": {
+   "ops": 1397,
+   "disparos": 1.0,
+   "riesgo_atr": 1.0,
+   "dias": 1397,
+   "dias_mes": 9.7,
+   "bruto": 0.0235,
+   "costo": 0.0398,
+   "neto": -0.0164,
+   "neto_adverso": -0.0264,
+   "sin_senal": null,
+   "compras": 0.53,
+   "R_mes": -0.1587,
+   "sharpe": -0.51,
+   "ic90": [
+    -0.97,
+    -0.05
+   ],
+   "p": 0.9597,
+   "p_placebo": 0.0075,
+   "stops": 0.0,
+   "mercados_pos": "0/1",
+   "por_mercado": {
+    "NQ": -0.0164
+   },
+   "anios_pos": "8/21",
+   "por_epoca": {
+    "2008-2014": -0.0449,
+    "2015-2021": -0.0056,
+    "2022-2026": 0.0142
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 10.2,
+     "bruto_usd": 13.3,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": 3.4,
+     "neto_usd": 9.4,
+     "desvio_usd": 351.0,
+     "sharpe_hoy": 0.29,
+     "t": 0.66,
+     "pares": 14.9,
+     "impares": 2.5,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.03,
+     "sola_neto": -152.0,
+     "sola_pierde": 0.798,
+     "con_orb_neto": -383.0,
+     "con_orb_pierde": 0.179,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9597
+  }
+ }
+}

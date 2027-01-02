@@ -1,0 +1,1649 @@
+{
+ "lote": "riesgo_ajeno_20261230",
+ "pregunta": "¿Paga quedarse con el riesgo que otro quiere sacarse?",
+ "bloque": "DESC",
+ "variantes": 13,
+ "sin_datos": {},
+ "tanteo": [
+  {
+   "senal": "MOVIO|{\"parametros\": {\"desde\": 20.0}, \"senal\": \"MIEDO\"}",
+   "ventana": "['03:01', '11:30']",
+   "base": "NOCHE_SIN_DUENO",
+   "bruto_sobre_costo": 2.17,
+   "sigue": true,
+   "variantes": 1,
+   "sin_correr": 0
+  },
+  {
+   "senal": "MOVIO|{\"parametros\": {\"desde\": 20.0}, \"senal\": \"MIEDO\"}",
+   "ventana": "['03:01', '15:55']",
+   "base": "NOCHE_SIN_DUENO_R",
+   "bruto_sobre_costo": -2.77,
+   "sigue": false,
+   "variantes": 1,
+   "sin_correr": 0
+  },
+  {
+   "senal": "PREDATO",
+   "ventana": "['18:05', '08:25']",
+   "base": "VIGILIA_IPC",
+   "bruto_sobre_costo": -0.39,
+   "sigue": false,
+   "variantes": 1,
+   "sin_correr": 0
+  },
+  {
+   "senal": "PREDATO",
+   "ventana": "['18:05', '15:55']",
+   "base": "VIGILIA_IPC_R",
+   "bruto_sobre_costo": 3.25,
+   "sigue": true,
+   "variantes": 1,
+   "sin_correr": 0
+  },
+  {
+   "senal": "MOVIO|{\"parametros\": {\"desde\": 20.0}, \"senal\": \"MIEDO\"}",
+   "ventana": "['09:32', '15:55']",
+   "base": "EUROPA_DESCARGA",
+   "bruto_sobre_costo": 1.9,
+   "sigue": true,
+   "variantes": 2,
+   "sin_correr": 0
+  },
+  {
+   "senal": "GAP_DOMINGO|{\"parametros\": {\"desde\": 20.0}, \"senal\": \"MIEDO\"}",
+   "ventana": "['18:20', '09:25']",
+   "base": "DOMINGO_CON_MIEDO",
+   "bruto_sobre_costo": 7.25,
+   "sigue": true,
+   "variantes": 1,
+   "sin_correr": 0
+  },
+  {
+   "senal": "GAP_DOMINGO|{\"parametros\": {\"desde\": 20.0}, \"senal\": \"MIEDO\"}",
+   "ventana": "['18:20', '15:55']",
+   "base": "DOMINGO_CON_MIEDO_R",
+   "bruto_sobre_costo": 3.41,
+   "sigue": true,
+   "variantes": 1,
+   "sin_correr": 0
+  },
+  {
+   "senal": "MOVIO|{\"parametros\": {\"desde\": 20.0}, \"senal\": \"MIEDO\"}",
+   "ventana": "['15:01', '15:55']",
+   "base": "ANTES_DEL_CIERRE",
+   "bruto_sobre_costo": -0.91,
+   "sigue": false,
+   "variantes": 2,
+   "sin_correr": 1
+  },
+  {
+   "senal": "MOVIO|{\"parametros\": {\"desde\": 20.0}, \"senal\": \"MIEDO\"}",
+   "ventana": "['11:31', '15:55']",
+   "base": "MEDIODIA_RUSSELL",
+   "bruto_sobre_costo": -0.25,
+   "sigue": false,
+   "variantes": 2,
+   "sin_correr": 1
+  },
+  {
+   "senal": "MOVIO|{\"senal\": \"VOLATILIDAD_PROPIA\"}",
+   "ventana": "['18:05', '09:25']",
+   "base": "COBRE_HASTA_SHANGHAI",
+   "bruto_sobre_costo": -2.55,
+   "sigue": false,
+   "variantes": 1,
+   "sin_correr": 0
+  },
+  {
+   "senal": "MOVIO|{\"senal\": \"VOLATILIDAD_PROPIA\"}",
+   "ventana": "['18:05', '14:28']",
+   "base": "COBRE_HASTA_SHANGHAI_R",
+   "bruto_sobre_costo": -1.27,
+   "sigue": false,
+   "variantes": 1,
+   "sin_correr": 0
+  },
+  {
+   "senal": "MOVIO|{\"senal\": \"VOLATILIDAD_PROPIA\"}",
+   "ventana": "['11:01', '15:55']",
+   "base": "ORO_DESCARGA",
+   "bruto_sobre_costo": -2.48,
+   "sigue": false,
+   "variantes": 1,
+   "sin_correr": 0
+  }
+ ],
+ "ya_medidas": {},
+ "operaciones_guardadas": 3420,
+ "fichas": {
+  "NOCHE_SIN_DUENO": {
+   "id": "NOCHE_SIN_DUENO",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "18:05",
+    "hasta": "03:00",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "03:01",
+    "11:30"
+   ],
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "Con miedo, el que se cubre de noche le vende a un libro vacío. Quien le compra en Asia corre con el hueco hasta que abre Europa y pide descuento; lo cobra cuando vuelve la liquidez.",
+   "huella": "57742d617032"
+  },
+  "NOCHE_SIN_DUENO_R": {
+   "id": "NOCHE_SIN_DUENO_R",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "18:05",
+    "hasta": "03:00",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "03:01",
+    "15:55"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "Con miedo, el que se cubre de noche le vende a un libro vacío. Quien le compra en Asia corre con el hueco hasta que abre Europa y pide descuento; lo cobra cuando vuelve la liquidez.",
+   "huella": "3da4e08e4010"
+  },
+  "VIGILIA_IPC": {
+   "id": "VIGILIA_IPC",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "CPI",
+     "PPI"
+    ],
+    "vix_sube": 1
+   },
+   "ventana": [
+    "18:05",
+    "08:25"
+   ],
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "stop_atr": null,
+   "filtro": null,
+   "motivo": "Antes de la inflación, con el miedo en suba, los fondos se cubren y pagan por no estar. Quien compra la noche cobra esa espera y sale antes del dato.",
+   "huella": "4e495148b9c7"
+  },
+  "VIGILIA_IPC_R": {
+   "id": "VIGILIA_IPC_R",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "CPI",
+     "PPI"
+    ],
+    "vix_sube": 1
+   },
+   "ventana": [
+    "18:05",
+    "15:55"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "filtro": null,
+   "motivo": "Antes de la inflación, con el miedo en suba, los fondos se cubren y pagan por no estar. Quien compra la noche cobra esa espera y sale antes del dato.",
+   "huella": "5e9b8cb2f12f"
+  },
+  "EUROPA_DESCARGA": {
+   "id": "EUROPA_DESCARGA",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "03:00",
+    "hasta": "08:20",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "09:32",
+    "15:55"
+   ],
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "Los fondos europeos bajan riesgo de EE. UU. en su mañana sin esperar al contado. El que toma esa venta la carga hasta que abre Nueva York.",
+   "huella": "240a104a6384"
+  },
+  "EUROPA_DESCARGA_R": {
+   "id": "EUROPA_DESCARGA_R",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "03:00",
+    "hasta": "08:20",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "09:32",
+    "15:55"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "Los fondos europeos bajan riesgo de EE. UU. en su mañana sin esperar al contado. El que toma esa venta la carga hasta que abre Nueva York.",
+   "huella": "f65e06d36b4a"
+  },
+  "DOMINGO_CON_MIEDO": {
+   "id": "DOMINGO_CON_MIEDO",
+   "senal": "GAP_DOMINGO",
+   "parametros": {},
+   "ventana": [
+    "18:20",
+    "09:25"
+   ],
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "El domingo a las 18:00 vende el que pasó dos días sin poder salir. El libro está vacío: quien le compra corre con todo lo que falte saber.",
+   "huella": "f7b52b8a1f6e"
+  },
+  "DOMINGO_CON_MIEDO_R": {
+   "id": "DOMINGO_CON_MIEDO_R",
+   "senal": "GAP_DOMINGO",
+   "parametros": {},
+   "ventana": [
+    "18:20",
+    "15:55"
+   ],
+   "mercados": [
+    "YM"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "El domingo a las 18:00 vende el que pasó dos días sin poder salir. El libro está vacío: quien le compra corre con todo lo que falte saber.",
+   "huella": "4258cc5a629c"
+  },
+  "ANTES_DEL_CIERRE": {
+   "id": "ANTES_DEL_CIERRE",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "09:31",
+    "hasta": "15:00",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "15:01",
+    "15:55"
+   ],
+   "mercados": [
+    "NQ",
+    "ES",
+    "RTY"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "Quien no puede dormir con la posición la suelta antes de las 15:00; el que la toma cobra por quedarse la última hora.",
+   "huella": "9de92bc7ca91"
+  },
+  "MEDIODIA_RUSSELL": {
+   "id": "MEDIODIA_RUSSELL",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "09:31",
+    "hasta": "11:30",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "11:31",
+    "15:55"
+   ],
+   "mercados": [
+    "RTY",
+    "YM"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "En las chicas nadie quiere sostener inventario con miedo: el que compra la descarga de la mañana cobra más que en el S&P.",
+   "huella": "cf0818e26c8a"
+  },
+  "COBRE_HASTA_SHANGHAI": {
+   "id": "COBRE_HASTA_SHANGHAI",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "08:20",
+    "hasta": "13:00",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1,
+    "ayer": true
+   },
+   "ventana": [
+    "18:05",
+    "09:25"
+   ],
+   "mercados": [
+    "HG"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "VOLATILIDAD_PROPIA"
+   },
+   "motivo": "Quien compra la descarga de cobre de Nueva York la sostiene hasta que abre Shanghái, el comprador final. Con el cobre agitado esa espera se paga.",
+   "huella": "ae5911a2460c"
+  },
+  "COBRE_HASTA_SHANGHAI_R": {
+   "id": "COBRE_HASTA_SHANGHAI_R",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "08:20",
+    "hasta": "13:00",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1,
+    "ayer": true
+   },
+   "ventana": [
+    "18:05",
+    "14:28"
+   ],
+   "mercados": [
+    "HG"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "VOLATILIDAD_PROPIA"
+   },
+   "motivo": "Quien compra la descarga de cobre de Nueva York la sostiene hasta que abre Shanghái, el comprador final. Con el cobre agitado esa espera se paga.",
+   "huella": "fdacf4a0558b"
+  },
+  "ORO_DESCARGA": {
+   "id": "ORO_DESCARGA",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "08:20",
+    "hasta": "11:00",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "11:01",
+    "15:55"
+   ],
+   "mercados": [
+    "GC"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "VOLATILIDAD_PROPIA"
+   },
+   "motivo": "En la mañana los fondos descargan oro antes de que Londres se retire. Con el oro agitado, el que recibe esa venta queda sin a quién pasársela y pide descuento.",
+   "huella": "1054dbcdc81f"
+  }
+ },
+ "medidas": {
+  "NOCHE_SIN_DUENO": {
+   "ops": 491,
+   "dias": 204,
+   "dias_mes": 1.48,
+   "bruto": 0.0639,
+   "costo": 0.0322,
+   "neto": 0.0316,
+   "neto_adverso": 0.0211,
+   "sin_senal": -0.0619,
+   "compras": 1.0,
+   "R_mes": 0.0375,
+   "sharpe": 0.2,
+   "ic90": [
+    -0.26,
+    0.65
+   ],
+   "p": 0.2407,
+   "p_placebo": 0.0499,
+   "stops": 0.0,
+   "mercados_pos": "3/3",
+   "por_mercado": {
+    "ES": 0.0443,
+    "NQ": 0.0234,
+    "YM": 0.0272
+   },
+   "anios_pos": "11/21",
+   "por_epoca": {
+    "2008-2014": 0.0163,
+    "2015-2021": 0.0502,
+    "2022-2026": 0.0447
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 1.4,
+     "bruto_usd": 104.5,
+     "costo_usd": 11.3,
+     "bruto_sobre_costo": 9.2,
+     "neto_usd": 93.2,
+     "desvio_usd": 1557.0,
+     "sharpe_hoy": 0.25,
+     "t": 0.56,
+     "pares": 212.8,
+     "impares": -215.7,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.03,
+     "sola_neto": -335.0,
+     "sola_pierde": 0.986,
+     "con_orb_neto": -621.0,
+     "con_orb_pierde": 0.301,
+     "veredicto": "NO"
+    },
+    "ES": {
+     "dias_mes": 1.2,
+     "bruto_usd": 55.3,
+     "costo_usd": 5.8,
+     "bruto_sobre_costo": 9.6,
+     "neto_usd": 49.5,
+     "desvio_usd": 528.0,
+     "sharpe_hoy": 0.35,
+     "t": 0.8,
+     "pares": 96.6,
+     "impares": -102.8,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.01,
+     "sola_neto": -144.0,
+     "sola_pierde": 0.999,
+     "con_orb_neto": -153.0,
+     "con_orb_pierde": 0.054,
+     "veredicto": "NO"
+    },
+    "NQ": {
+     "dias_mes": 1.2,
+     "bruto_usd": 55.9,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": 14.1,
+     "neto_usd": 52.0,
+     "desvio_usd": 904.0,
+     "sharpe_hoy": 0.22,
+     "t": 0.49,
+     "pares": 108.9,
+     "impares": -110.0,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.05,
+     "sola_neto": -202.0,
+     "sola_pierde": 0.984,
+     "con_orb_neto": -390.0,
+     "con_orb_pierde": 0.177,
+     "veredicto": "NO"
+    },
+    "YM": {
+     "dias_mes": 1.2,
+     "bruto_usd": 12.9,
+     "costo_usd": 3.7,
+     "bruto_sobre_costo": 3.4,
+     "neto_usd": 9.1,
+     "desvio_usd": 357.0,
+     "sharpe_hoy": 0.1,
+     "t": 0.22,
+     "pares": 37.7,
+     "impares": -70.5,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.0,
+     "sola_neto": -118.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -59.0,
+     "con_orb_pierde": 0.02,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.8658,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.392,
+    "recargo_usd": 0.0
+   }
+  },
+  "NOCHE_SIN_DUENO_R": {
+   "ops": 176,
+   "dias": 176,
+   "dias_mes": 1.28,
+   "bruto": 0.0151,
+   "costo": 0.0309,
+   "neto": -0.0158,
+   "neto_adverso": -0.0236,
+   "sin_senal": -0.083,
+   "compras": 1.0,
+   "R_mes": -0.0201,
+   "sharpe": -0.08,
+   "ic90": [
+    -0.51,
+    0.35
+   ],
+   "p": 0.6008,
+   "p_placebo": 0.5786,
+   "stops": 0.0,
+   "mercados_pos": "0/1",
+   "por_mercado": {
+    "NQ": -0.0158
+   },
+   "anios_pos": "9/21",
+   "por_epoca": {
+    "2008-2014": -0.037,
+    "2015-2021": -0.0353,
+    "2022-2026": 0.0502
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 1.2,
+     "bruto_usd": -13.2,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": -3.3,
+     "neto_usd": -17.2,
+     "desvio_usd": 1448.0,
+     "sharpe_hoy": -0.04,
+     "t": -0.1,
+     "pares": -58.3,
+     "impares": 103.8,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.06,
+     "sola_neto": -268.0,
+     "sola_pierde": 0.996,
+     "con_orb_neto": -503.0,
+     "con_orb_pierde": 0.284,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9933,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.438,
+    "recargo_usd": 0.0
+   }
+  },
+  "VIGILIA_IPC": {
+   "ops": 379,
+   "dias": 110,
+   "dias_mes": 0.76,
+   "bruto": 0.0043,
+   "costo": 0.0408,
+   "neto": -0.0365,
+   "neto_adverso": -0.0501,
+   "sin_senal": -0.009,
+   "compras": 1.0,
+   "R_mes": -0.024,
+   "sharpe": -0.27,
+   "ic90": [
+    -0.73,
+    0.17
+   ],
+   "p": 0.8353,
+   "p_placebo": 0.7032,
+   "stops": 0.0,
+   "mercados_pos": "0/4",
+   "por_mercado": {
+    "ES": -0.0505,
+    "NQ": -0.0203,
+    "RTY": -0.0326,
+    "YM": -0.0406
+   },
+   "anios_pos": "6/21",
+   "por_epoca": {
+    "2008-2014": -0.0171,
+    "2015-2021": -0.03,
+    "2022-2026": -0.0627
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 0.9,
+     "bruto_usd": -79.1,
+     "costo_usd": 15.9,
+     "bruto_sobre_costo": -5.0,
+     "neto_usd": -95.1,
+     "desvio_usd": 951.0,
+     "sharpe_hoy": -0.32,
+     "t": -0.72,
+     "pares": -42.9,
+     "impares": -166.2,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.03,
+     "sola_neto": -178.0,
+     "sola_pierde": 0.999,
+     "con_orb_neto": -59.0,
+     "con_orb_pierde": 0.062,
+     "veredicto": "NO"
+    },
+    "ES": {
+     "dias_mes": 0.9,
+     "bruto_usd": -28.4,
+     "costo_usd": 5.8,
+     "bruto_sobre_costo": -4.9,
+     "neto_usd": -34.2,
+     "desvio_usd": 257.0,
+     "sharpe_hoy": -0.42,
+     "t": -0.95,
+     "pares": -24.0,
+     "impares": -47.6,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.03,
+     "sola_neto": -107.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -84.0,
+     "con_orb_pierde": 0.04,
+     "veredicto": "NO"
+    },
+    "NQ": {
+     "dias_mes": 0.8,
+     "bruto_usd": -16.7,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": -4.2,
+     "neto_usd": -20.6,
+     "desvio_usd": 434.0,
+     "sharpe_hoy": -0.15,
+     "t": -0.34,
+     "pares": -2.7,
+     "impares": -43.6,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.02,
+     "sola_neto": -131.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -14.0,
+     "con_orb_pierde": 0.002,
+     "veredicto": "NO"
+    },
+    "RTY": {
+     "dias_mes": 0.9,
+     "bruto_usd": -14.3,
+     "costo_usd": 2.9,
+     "bruto_sobre_costo": -5.0,
+     "neto_usd": -17.2,
+     "desvio_usd": 132.0,
+     "sharpe_hoy": -0.42,
+     "t": -0.94,
+     "pares": 2.0,
+     "impares": -43.3,
+     "contratos": [
+      3,
+      1
+     ],
+     "corr_orb": 0.03,
+     "sola_neto": -129.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -18.0,
+     "con_orb_pierde": 0.009,
+     "veredicto": "NO"
+    },
+    "YM": {
+     "dias_mes": 0.8,
+     "bruto_usd": -21.7,
+     "costo_usd": 3.7,
+     "bruto_sobre_costo": -5.8,
+     "neto_usd": -25.5,
+     "desvio_usd": 171.0,
+     "sharpe_hoy": -0.47,
+     "t": -1.05,
+     "pares": -20.5,
+     "impares": -31.8,
+     "contratos": [
+      2,
+      1
+     ],
+     "corr_orb": 0.04,
+     "sola_neto": -117.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -34.0,
+     "con_orb_pierde": 0.013,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9933,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.0,
+    "recargo_usd": 0.0
+   }
+  },
+  "VIGILIA_IPC_R": {
+   "ops": 108,
+   "dias": 108,
+   "dias_mes": 0.75,
+   "bruto": 0.0442,
+   "costo": 0.0352,
+   "neto": 0.009,
+   "neto_adverso": 0.0001,
+   "sin_senal": 0.0192,
+   "compras": 1.0,
+   "R_mes": 0.0068,
+   "sharpe": 0.03,
+   "ic90": [
+    -0.35,
+    0.46
+   ],
+   "p": 0.4696,
+   "p_placebo": 0.5686,
+   "stops": 0.0,
+   "mercados_pos": "1/1",
+   "por_mercado": {
+    "NQ": 0.009
+   },
+   "anios_pos": "9/21",
+   "por_epoca": {
+    "2008-2014": 0.0263,
+    "2015-2021": -0.0837,
+    "2022-2026": 0.1071
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 0.8,
+     "bruto_usd": -19.1,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": -4.8,
+     "neto_usd": -23.1,
+     "desvio_usd": 1016.0,
+     "sharpe_hoy": -0.07,
+     "t": -0.16,
+     "pares": 41.3,
+     "impares": -105.0,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.03,
+     "sola_neto": -189.0,
+     "sola_pierde": 0.997,
+     "con_orb_neto": -80.0,
+     "con_orb_pierde": 0.079,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9933,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 1.0,
+    "recargo_usd": 0.0
+   }
+  },
+  "EUROPA_DESCARGA": {
+   "ops": 683,
+   "dias": 246,
+   "dias_mes": 1.78,
+   "bruto": 0.0591,
+   "costo": 0.0284,
+   "neto": 0.0307,
+   "neto_adverso": 0.0213,
+   "sin_senal": -0.0651,
+   "compras": 1.0,
+   "R_mes": 0.038,
+   "sharpe": 0.18,
+   "ic90": [
+    -0.43,
+    0.67
+   ],
+   "p": 0.2664,
+   "p_placebo": 0.0948,
+   "stops": 0.0,
+   "mercados_pos": "3/4",
+   "por_mercado": {
+    "ES": 0.0164,
+    "NQ": -0.0271,
+    "RTY": 0.165,
+    "YM": 0.0356
+   },
+   "anios_pos": "9/21",
+   "por_epoca": {
+    "2008-2014": -0.1166,
+    "2015-2021": 0.1025,
+    "2022-2026": 0.1742
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 2.0,
+     "bruto_usd": 376.6,
+     "costo_usd": 12.4,
+     "bruto_sobre_costo": 30.4,
+     "neto_usd": 364.2,
+     "desvio_usd": 1654.0,
+     "sharpe_hoy": 1.06,
+     "t": 2.43,
+     "pares": 364.8,
+     "impares": 362.7,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.02,
+     "sola_neto": -441.0,
+     "sola_pierde": 0.995,
+     "con_orb_neto": -975.0,
+     "con_orb_pierde": 0.496,
+     "veredicto": "NO"
+    },
+    "ES": {
+     "dias_mes": 1.6,
+     "bruto_usd": 168.0,
+     "costo_usd": 5.8,
+     "bruto_sobre_costo": 29.1,
+     "neto_usd": 162.2,
+     "desvio_usd": 611.0,
+     "sharpe_hoy": 1.13,
+     "t": 2.6,
+     "pares": 154.3,
+     "impares": 183.6,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.01,
+     "sola_neto": -117.0,
+     "sola_pierde": 0.955,
+     "con_orb_neto": -297.0,
+     "con_orb_pierde": 0.118,
+     "veredicto": "NO"
+    },
+    "NQ": {
+     "dias_mes": 1.4,
+     "bruto_usd": 136.5,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": 34.5,
+     "neto_usd": 132.5,
+     "desvio_usd": 919.0,
+     "sharpe_hoy": 0.59,
+     "t": 1.33,
+     "pares": 129.8,
+     "impares": 140.4,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.01,
+     "sola_neto": -185.0,
+     "sola_pierde": 0.94,
+     "con_orb_neto": -259.0,
+     "con_orb_pierde": 0.163,
+     "veredicto": "NO"
+    },
+    "RTY": {
+     "dias_mes": 1.6,
+     "bruto_usd": 76.8,
+     "costo_usd": 2.9,
+     "bruto_sobre_costo": 26.7,
+     "neto_usd": 73.9,
+     "desvio_usd": 278.0,
+     "sharpe_hoy": 1.12,
+     "t": 2.59,
+     "pares": 51.8,
+     "impares": 132.7,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.07,
+     "sola_neto": -99.0,
+     "sola_pierde": 0.997,
+     "con_orb_neto": -33.0,
+     "con_orb_pierde": 0.008,
+     "veredicto": "NO"
+    },
+    "YM": {
+     "dias_mes": 1.6,
+     "bruto_usd": 117.4,
+     "costo_usd": 3.7,
+     "bruto_sobre_costo": 31.3,
+     "neto_usd": 113.6,
+     "desvio_usd": 391.0,
+     "sharpe_hoy": 1.21,
+     "t": 2.8,
+     "pares": 128.1,
+     "impares": 78.1,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.04,
+     "sola_neto": -99.0,
+     "sola_pierde": 0.979,
+     "con_orb_neto": -125.0,
+     "con_orb_pierde": 0.062,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.8658,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.181,
+    "recargo_usd": 0.0
+   }
+  },
+  "EUROPA_DESCARGA_R": {
+   "ops": 187,
+   "dias": 187,
+   "dias_mes": 1.36,
+   "bruto": 0.0028,
+   "costo": 0.0299,
+   "neto": -0.0271,
+   "neto_adverso": -0.0346,
+   "sin_senal": -0.0663,
+   "compras": 1.0,
+   "R_mes": -0.0367,
+   "sharpe": -0.15,
+   "ic90": [
+    -0.66,
+    0.43
+   ],
+   "p": 0.6919,
+   "p_placebo": 0.5686,
+   "stops": 0.0,
+   "mercados_pos": "0/1",
+   "por_mercado": {
+    "NQ": -0.0271
+   },
+   "anios_pos": "9/21",
+   "por_epoca": {
+    "2008-2014": -0.1188,
+    "2015-2021": 0.0508,
+    "2022-2026": 0.0831
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 1.4,
+     "bruto_usd": 136.5,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": 34.5,
+     "neto_usd": 132.5,
+     "desvio_usd": 919.0,
+     "sharpe_hoy": 0.59,
+     "t": 1.33,
+     "pares": 129.8,
+     "impares": 140.4,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.01,
+     "sola_neto": -185.0,
+     "sola_pierde": 0.94,
+     "con_orb_neto": -259.0,
+     "con_orb_pierde": 0.163,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9933,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.173,
+    "recargo_usd": 0.0
+   }
+  },
+  "DOMINGO_CON_MIEDO": {
+   "ops": 198,
+   "dias": 79,
+   "dias_mes": 0.6,
+   "bruto": 0.1997,
+   "costo": 0.0311,
+   "neto": 0.1686,
+   "neto_adverso": 0.1582,
+   "sin_senal": -0.0526,
+   "compras": 0.66,
+   "R_mes": 0.0637,
+   "sharpe": 0.58,
+   "ic90": [
+    0.15,
+    0.91
+   ],
+   "p": 0.0359,
+   "p_placebo": 0.0025,
+   "stops": 0.0,
+   "mercados_pos": "4/4",
+   "por_mercado": {
+    "ES": 0.1653,
+    "NQ": 0.1455,
+    "RTY": 0.1638,
+    "YM": 0.195
+   },
+   "anios_pos": "12/20",
+   "por_epoca": {
+    "2008-2014": 0.1072,
+    "2015-2021": 0.1756,
+    "2022-2026": 0.2234
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 0.8,
+     "bruto_usd": 458.7,
+     "costo_usd": 11.2,
+     "bruto_sobre_costo": 40.8,
+     "neto_usd": 447.5,
+     "desvio_usd": 1519.0,
+     "sharpe_hoy": 0.86,
+     "t": 2.0,
+     "pares": 674.2,
+     "impares": 60.7,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.01,
+     "sola_neto": -254.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -721.0,
+     "con_orb_pierde": 0.322,
+     "veredicto": "NO"
+    },
+    "ES": {
+     "dias_mes": 0.6,
+     "bruto_usd": 161.4,
+     "costo_usd": 5.8,
+     "bruto_sobre_costo": 27.9,
+     "neto_usd": 155.6,
+     "desvio_usd": 466.0,
+     "sharpe_hoy": 0.84,
+     "t": 1.98,
+     "pares": 221.6,
+     "impares": 29.1,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.01,
+     "sola_neto": -104.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -85.0,
+     "con_orb_pierde": 0.038,
+     "veredicto": "NO"
+    },
+    "YM": {
+     "dias_mes": 0.5,
+     "bruto_usd": 116.5,
+     "costo_usd": 3.7,
+     "bruto_sobre_costo": 31.1,
+     "neto_usd": 112.7,
+     "desvio_usd": 345.0,
+     "sharpe_hoy": 0.79,
+     "t": 1.85,
+     "pares": 144.4,
+     "impares": 43.0,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.0,
+     "sola_neto": -98.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -33.0,
+     "con_orb_pierde": 0.009,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.2535,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.063,
+    "recargo_usd": 0.0
+   }
+  },
+  "DOMINGO_CON_MIEDO_R": {
+   "ops": 53,
+   "dias": 53,
+   "dias_mes": 0.41,
+   "bruto": 0.3246,
+   "costo": 0.0324,
+   "neto": 0.2922,
+   "neto_adverso": 0.2835,
+   "sin_senal": 0.0173,
+   "compras": 0.66,
+   "R_mes": 0.12,
+   "sharpe": 0.58,
+   "ic90": [
+    0.08,
+    0.98
+   ],
+   "p": 0.039,
+   "p_placebo": 0.005,
+   "stops": 0.0,
+   "mercados_pos": "1/1",
+   "por_mercado": {
+    "YM": 0.2922
+   },
+   "anios_pos": "9/19",
+   "por_epoca": {
+    "2008-2014": 0.0806,
+    "2015-2021": 0.4856,
+    "2022-2026": 0.361
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 0.5,
+     "bruto_usd": 151.1,
+     "costo_usd": 3.7,
+     "bruto_sobre_costo": 40.3,
+     "neto_usd": 147.3,
+     "desvio_usd": 623.0,
+     "sharpe_hoy": 0.56,
+     "t": 1.29,
+     "pares": 112.3,
+     "impares": 229.1,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.08,
+     "sola_neto": -104.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": 23.0,
+     "con_orb_pierde": 0.022,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.2535,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.17,
+    "recargo_usd": 0.0
+   }
+  },
+  "ANTES_DEL_CIERRE": {
+   "ops": 458,
+   "dias": 231,
+   "dias_mes": 1.67,
+   "bruto": -0.0224,
+   "costo": 0.0295,
+   "neto": -0.0519,
+   "neto_adverso": -0.0623,
+   "sin_senal": -0.0506,
+   "compras": 1.0,
+   "R_mes": -0.0574,
+   "sharpe": -0.69,
+   "ic90": [
+    -1.17,
+    -0.24
+   ],
+   "p": 0.9886,
+   "p_placebo": 0.5012,
+   "stops": 0.0,
+   "mercados_pos": "0/3",
+   "por_mercado": {
+    "ES": -0.0514,
+    "NQ": -0.0399,
+    "RTY": -0.0772
+   },
+   "anios_pos": "3/21",
+   "por_epoca": {
+    "2008-2014": -0.0204,
+    "2015-2021": -0.0629,
+    "2022-2026": -0.0826
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 2.0,
+     "bruto_usd": -98.9,
+     "costo_usd": 9.3,
+     "bruto_sobre_costo": -10.7,
+     "neto_usd": -108.2,
+     "desvio_usd": 516.0,
+     "sharpe_hoy": -1.0,
+     "t": -2.29,
+     "pares": -113.2,
+     "impares": -92.0,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.1,
+     "sola_neto": -303.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -644.0,
+     "con_orb_pierde": 0.313,
+     "veredicto": "NO"
+    },
+    "ES": {
+     "dias_mes": 1.5,
+     "bruto_usd": -29.0,
+     "costo_usd": 5.8,
+     "bruto_sobre_costo": -5.0,
+     "neto_usd": -34.7,
+     "desvio_usd": 221.0,
+     "sharpe_hoy": -0.67,
+     "t": -1.51,
+     "pares": -33.6,
+     "impares": -38.6,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.14,
+     "sola_neto": -116.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -231.0,
+     "con_orb_pierde": 0.097,
+     "veredicto": "NO"
+    },
+    "NQ": {
+     "dias_mes": 1.3,
+     "bruto_usd": -90.2,
+     "costo_usd": 4.0,
+     "bruto_sobre_costo": -22.8,
+     "neto_usd": -94.1,
+     "desvio_usd": 365.0,
+     "sharpe_hoy": -1.01,
+     "t": -2.32,
+     "pares": -101.4,
+     "impares": -67.0,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.09,
+     "sola_neto": -189.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -404.0,
+     "con_orb_pierde": 0.168,
+     "veredicto": "NO"
+    },
+    "RTY": {
+     "dias_mes": 1.5,
+     "bruto_usd": -20.5,
+     "costo_usd": 2.9,
+     "bruto_sobre_costo": -7.1,
+     "neto_usd": -23.4,
+     "desvio_usd": 100.0,
+     "sharpe_hoy": -0.96,
+     "t": -2.2,
+     "pares": -21.0,
+     "impares": -31.3,
+     "contratos": [
+      4,
+      2
+     ],
+     "corr_orb": 0.01,
+     "sola_neto": -194.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -218.0,
+     "con_orb_pierde": 0.078,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9933,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.0,
+    "recargo_usd": 0.0
+   }
+  },
+  "MEDIODIA_RUSSELL": {
+   "ops": 273,
+   "dias": 218,
+   "dias_mes": 1.58,
+   "bruto": 0.0204,
+   "costo": 0.0257,
+   "neto": -0.0052,
+   "neto_adverso": -0.0125,
+   "sin_senal": -0.0398,
+   "compras": 1.0,
+   "R_mes": -0.0052,
+   "sharpe": -0.04,
+   "ic90": [
+    -0.49,
+    0.38
+   ],
+   "p": 0.5565,
+   "p_placebo": 0.2444,
+   "stops": 0.0,
+   "mercados_pos": "1/2",
+   "por_mercado": {
+    "RTY": 0.0142,
+    "YM": -0.014
+   },
+   "anios_pos": "11/21",
+   "por_epoca": {
+    "2008-2014": -0.0241,
+    "2015-2021": 0.0539,
+    "2022-2026": -0.0447
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 1.9,
+     "bruto_usd": -10.6,
+     "costo_usd": 4.9,
+     "bruto_sobre_costo": -2.2,
+     "neto_usd": -15.6,
+     "desvio_usd": 380.0,
+     "sharpe_hoy": -0.19,
+     "t": -0.43,
+     "pares": -26.4,
+     "impares": 13.7,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.06,
+     "sola_neto": -155.0,
+     "sola_pierde": 0.998,
+     "con_orb_neto": -24.0,
+     "con_orb_pierde": 0.035,
+     "veredicto": "NO"
+    },
+    "RTY": {
+     "dias_mes": 1.4,
+     "bruto_usd": 6.0,
+     "costo_usd": 2.9,
+     "bruto_sobre_costo": 2.1,
+     "neto_usd": 3.2,
+     "desvio_usd": 209.0,
+     "sharpe_hoy": 0.06,
+     "t": 0.14,
+     "pares": -9.7,
+     "impares": 32.3,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.03,
+     "sola_neto": -100.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": 21.0,
+     "con_orb_pierde": -0.013,
+     "veredicto": "NO"
+    },
+    "YM": {
+     "dias_mes": 1.3,
+     "bruto_usd": -20.9,
+     "costo_usd": 3.7,
+     "bruto_sobre_costo": -5.6,
+     "neto_usd": -24.7,
+     "desvio_usd": 290.0,
+     "sharpe_hoy": -0.34,
+     "t": -0.76,
+     "pares": -25.7,
+     "impares": -21.5,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.08,
+     "sola_neto": -137.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -24.0,
+     "con_orb_pierde": 0.028,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9933,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.044,
+    "recargo_usd": 0.0
+   }
+  },
+  "COBRE_HASTA_SHANGHAI": {
+   "ops": 137,
+   "dias": 137,
+   "dias_mes": 1.4,
+   "bruto": -0.089,
+   "costo": 0.0532,
+   "neto": -0.1422,
+   "neto_adverso": -0.1668,
+   "sin_senal": -0.0572,
+   "compras": 1.0,
+   "R_mes": -0.1989,
+   "sharpe": -0.44,
+   "ic90": [
+    -0.9,
+    0.13
+   ],
+   "p": 0.8941,
+   "p_placebo": 0.7182,
+   "stops": 0.0,
+   "mercados_pos": "0/1",
+   "por_mercado": {
+    "HG": -0.1422
+   },
+   "anios_pos": "6/15",
+   "por_epoca": {
+    "2008-2014": -0.1663,
+    "2015-2021": -0.1933,
+    "2022-2026": -0.0536
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 1.7,
+     "bruto_usd": -37.3,
+     "costo_usd": 7.8,
+     "bruto_sobre_costo": -4.8,
+     "neto_usd": -45.1,
+     "desvio_usd": 301.0,
+     "sharpe_hoy": -0.66,
+     "t": -1.5,
+     "pares": -53.7,
+     "impares": -22.8,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.06,
+     "sola_neto": -149.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -177.0,
+     "con_orb_pierde": 0.049,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9933,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.328,
+    "recargo_usd": null
+   }
+  },
+  "COBRE_HASTA_SHANGHAI_R": {
+   "ops": 136,
+   "dias": 136,
+   "dias_mes": 1.39,
+   "bruto": -0.0149,
+   "costo": 0.0531,
+   "neto": -0.068,
+   "neto_adverso": -0.0925,
+   "sin_senal": -0.047,
+   "compras": 1.0,
+   "R_mes": -0.0944,
+   "sharpe": -0.19,
+   "ic90": [
+    -0.7,
+    0.46
+   ],
+   "p": 0.7172,
+   "p_placebo": 0.3741,
+   "stops": 0.0,
+   "mercados_pos": "0/1",
+   "por_mercado": {
+    "HG": -0.068
+   },
+   "anios_pos": "5/15",
+   "por_epoca": {
+    "2008-2014": 0.1157,
+    "2015-2021": -0.1004,
+    "2022-2026": -0.1033
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 1.6,
+     "bruto_usd": -27.4,
+     "costo_usd": 7.8,
+     "bruto_sobre_costo": -3.5,
+     "neto_usd": -35.2,
+     "desvio_usd": 387.0,
+     "sharpe_hoy": -0.4,
+     "t": -0.9,
+     "pares": -37.2,
+     "impares": -30.2,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": 0.06,
+     "sola_neto": -153.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -133.0,
+     "con_orb_pierde": 0.027,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9933,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.507,
+    "recargo_usd": null
+   }
+  },
+  "ORO_DESCARGA": {
+   "ops": 141,
+   "dias": 141,
+   "dias_mes": 1.12,
+   "bruto": -0.0703,
+   "costo": 0.036,
+   "neto": -0.1063,
+   "neto_adverso": -0.1167,
+   "sin_senal": -0.0547,
+   "compras": 1.0,
+   "R_mes": -0.119,
+   "sharpe": -0.83,
+   "ic90": [
+    -1.18,
+    -0.47
+   ],
+   "p": 0.9933,
+   "p_placebo": 0.9202,
+   "stops": 0.0,
+   "mercados_pos": "0/1",
+   "por_mercado": {
+    "GC": -0.1063
+   },
+   "anios_pos": "5/19",
+   "por_epoca": {
+    "2008-2014": -0.1257,
+    "2015-2021": -0.1071,
+    "2022-2026": -0.0841
+   },
+   "cuenta": {
+    "todos": {
+     "dias_mes": 1.3,
+     "bruto_usd": -39.5,
+     "costo_usd": 6.9,
+     "bruto_sobre_costo": -5.7,
+     "neto_usd": -46.4,
+     "desvio_usd": 271.0,
+     "sharpe_hoy": -0.66,
+     "t": -1.5,
+     "pares": -52.8,
+     "impares": -34.6,
+     "contratos": [
+      1,
+      1
+     ],
+     "corr_orb": -0.03,
+     "sola_neto": -127.0,
+     "sola_pierde": 1.0,
+     "con_orb_neto": -145.0,
+     "con_orb_pierde": 0.055,
+     "veredicto": "NO"
+    }
+   },
+   "q": 0.9933,
+   "noticias": {
+    "libro_fino": 0.0,
+    "abierta_en_dato": 0.071,
+    "recargo_usd": 0.0
+   }
+  }
+ }
+}

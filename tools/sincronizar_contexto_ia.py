@@ -18,12 +18,13 @@ if str(ROOT) not in sys.path:
 from edgelab.research.preflight import north_star_sha256  # noqa: E402
 
 FUENTE = "config/instrucciones_agentes.md"      # único texto que se edita
+ENFOQUE = "config/enfoque.md"                    # va también en cada mensaje (tools/enfoque.py)
 DESTINOS = ("AGENTS.md", "CLAUDE.md", "GEMINI.md")
 
 
 def plantilla_maestra(root: Path | None = None) -> str:
     base = Path(root) if root is not None else ROOT
-    return (base / FUENTE).read_text(encoding="utf-8").replace("@@NS@@", north_star_sha256(base))
+    return (base / FUENTE).read_text(encoding="utf-8").replace("@@NS@@", north_star_sha256(base)).replace("@@ENFOQUE@@", (base / ENFOQUE).read_text(encoding="utf-8").strip())
 
 
 def espejar_skills(root: Path | None = None, dry_run: bool = False) -> list[str]:

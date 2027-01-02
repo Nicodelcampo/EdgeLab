@@ -1,0 +1,1518 @@
+{
+ "miradas": 920,
+ "con_neto_positivo": 522,
+ "salteadas": {
+  "se parece a una ya leída": 182,
+  "se parece a una ya elegida": 36,
+  "ya abierta en otra lectura": 9
+ },
+ "elegidas": [
+  {
+   "n": 1,
+   "clave": "FIN_DE_MES_DIVISAS",
+   "nombre": "FIN_DE_MES_DIVISAS",
+   "de": "futuros_flujos_hora_fija_20261225",
+   "familia_leida": false,
+   "motor": "propias",
+   "regla": "FIN_DE_MES_DIVISAS",
+   "mercados": [
+    "6E",
+    "6B"
+   ],
+   "parecido": {
+    "corr": 0.05,
+    "con": "b983e1_PRE_FOMC/6B"
+   },
+   "desc": {
+    "ops": 146,
+    "bruto": 0.251,
+    "neto": 0.2211,
+    "sd": 0.49039,
+    "t_mes": 4.58
+   }
+  },
+  {
+   "n": 2,
+   "clave": "49f573bd6598",
+   "nombre": "P80_NOCHE",
+   "de": "caida_fuerte_20261221",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "parametros": {},
+    "entrada": null,
+    "stop_atr": null,
+    "objetivo_r": null,
+    "condicion": null,
+    "unidad": "atr20",
+    "salida": "apertura",
+    "tolerancia": 15,
+    "relleno": "conservador",
+    "empalme": "excluye",
+    "salida_dias": null,
+    "costo": "fijo",
+    "contrato": "micro",
+    "zona": null,
+    "espera": 0,
+    "invertir": false,
+    "filtro": null,
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "id": "P80_NOCHE",
+    "senal": "CAIDA_FUERTE",
+    "ventana": [
+     "18:05",
+     "09:25"
+    ]
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "parecido": {
+    "corr": 0.46,
+    "con": "bbc2a010cd59"
+   },
+   "desc": {
+    "ops": 937,
+    "bruto": 0.099,
+    "neto": 0.0653,
+    "sd": 0.55272,
+    "t_mes": 2.44
+   }
+  },
+  {
+   "n": 3,
+   "clave": "bb453b96d470",
+   "nombre": "UNA_DE_4__NOCHE__SIN_STOP",
+   "de": "potenciar_sesion_20261221",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "parametros": {
+     "de": [
+      "IBS10",
+      "ESTRES_VIX",
+      "C2_VZ",
+      "DESCOMPRESION_VIX9D"
+     ]
+    },
+    "entrada": null,
+    "stop_atr": null,
+    "objetivo_r": null,
+    "condicion": null,
+    "unidad": "atr20",
+    "salida": "apertura",
+    "tolerancia": 15,
+    "relleno": "conservador",
+    "empalme": "excluye",
+    "salida_dias": null,
+    "costo": "fijo",
+    "contrato": "micro",
+    "zona": null,
+    "espera": 0,
+    "invertir": false,
+    "filtro": null,
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "senal": "COMBINADA",
+    "ventana": [
+     "18:05",
+     "09:30"
+    ],
+    "id": "UNA_DE_4__NOCHE__SIN_STOP"
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "parecido": {
+    "corr": 0.48,
+    "con": "49f573bd6598"
+   },
+   "desc": {
+    "ops": 3633,
+    "bruto": 0.0641,
+    "neto": 0.0263,
+    "sd": 0.48946,
+    "t_mes": 2.3
+   }
+  },
+  {
+   "n": 4,
+   "clave": "4e2b99ef5892",
+   "nombre": "BCE_SIGUE",
+   "de": "obligados_nuevos_20261226",
+   "familia_leida": false,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "parametros": {},
+    "entrada": null,
+    "stop_atr": 0.5,
+    "objetivo_r": null,
+    "condicion": null,
+    "unidad": "tr20",
+    "salida": "apertura",
+    "tolerancia": 15,
+    "relleno": "conservador",
+    "empalme": "excluye",
+    "salida_dias": null,
+    "costo": "fijo",
+    "contrato": "micro",
+    "zona": null,
+    "espera": 0,
+    "invertir": false,
+    "filtro": null,
+    "mercados": [
+     "6E",
+     "6B"
+    ],
+    "senal": "BCE_SIGUE",
+    "ventana": [
+     "09:31",
+     "15:55"
+    ],
+    "id": "BCE_SIGUE"
+   },
+   "mercados": [
+    "6E",
+    "6B"
+   ],
+   "parecido": {
+    "corr": 0.06,
+    "con": "b385a5fc043f"
+   },
+   "desc": {
+    "ops": 105,
+    "bruto": 0.3044,
+    "neto": 0.25,
+    "sd": 0.97692,
+    "t_mes": 2.29
+   }
+  },
+  {
+   "n": 5,
+   "clave": "CIERRE_CONFIRMADO",
+   "nombre": "CIERRE_CONFIRMADO",
+   "de": "momentum_con_motivo_20261226",
+   "familia_leida": false,
+   "motor": "propias",
+   "regla": "CIERRE_CONFIRMADO",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "parecido": {
+    "corr": 0.29,
+    "con": "e21a15_FAVOR_P95__C__ST035/EMD"
+   },
+   "desc": {
+    "ops": 1220,
+    "bruto": 0.058,
+    "neto": 0.0308,
+    "sd": 0.30174,
+    "t_mes": 2.09
+   }
+  },
+  {
+   "n": 6,
+   "clave": "77c2e2_IBS__DIA__GIRO_ST05/CL",
+   "nombre": "77c2e2_IBS__DIA__GIRO_ST05@CL",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "propio",
+   "ficha": {
+    "stop_atr": 0.5,
+    "entrada": {
+     "disparador": "giro",
+     "parametros": {
+      "atr": 0.25
+     },
+     "disparos": 3
+    },
+    "senal": "TRASLADADA",
+    "ventana": [
+     "09:30",
+     "16:35"
+    ],
+    "id": "77c2e2_IBS__DIA__GIRO_ST05@CL",
+    "parametros": {
+     "senal": "IBS10",
+     "parametros": {},
+     "frecuencia": 0.09372,
+     "escala": [
+      "tope"
+     ]
+    },
+    "mercados": [
+     "CL"
+    ],
+    "contrato": {
+     "CL": "MCL"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "CL"
+   ],
+   "parecido": {
+    "corr": 0.11,
+    "con": "ENERGIA_AL_REVES"
+   },
+   "desc": {
+    "ops": 227,
+    "bruto": 0.2789,
+    "neto": 0.174,
+    "sd": 1.24752,
+    "t_mes": 2.06
+   }
+  },
+  {
+   "n": 7,
+   "clave": "8fc1605da156",
+   "nombre": "ID15_16FUT_1815_SIN",
+   "de": "bajistas_y_prima_cboe_20261221",
+   "familia_leida": false,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "parametros": {},
+    "entrada": null,
+    "stop_atr": null,
+    "objetivo_r": null,
+    "condicion": null,
+    "unidad": "atr20",
+    "salida": "apertura",
+    "tolerancia": 15,
+    "relleno": "conservador",
+    "empalme": "excluye",
+    "salida_dias": null,
+    "costo": "fijo",
+    "contrato": "micro",
+    "zona": null,
+    "espera": 0,
+    "invertir": false,
+    "filtro": null,
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY",
+     "EMD",
+     "GC",
+     "SI",
+     "HG",
+     "CL",
+     "NG",
+     "ZN",
+     "ZB",
+     "6E",
+     "6B",
+     "6J",
+     "NKD"
+    ],
+    "id": "ID15_16FUT_1815_SIN",
+    "senal": "GAP_DOMINGO",
+    "ventana": [
+     "18:15",
+     "15:55"
+    ]
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY",
+    "GC",
+    "EMD",
+    "SI",
+    "HG",
+    "CL",
+    "NG",
+    "ZN",
+    "ZB",
+    "6E",
+    "6B",
+    "6J",
+    "NKD"
+   ],
+   "parecido": {
+    "corr": 0.22,
+    "con": "0c0a20_REFUGIO_SIN_IBS__SESION__SIN/RTY"
+   },
+   "desc": {
+    "ops": 2417,
+    "bruto": 0.1441,
+    "neto": 0.08,
+    "sd": 1.04394,
+    "t_mes": 2.01
+   }
+  },
+  {
+   "n": 8,
+   "clave": "a04fff_CTRL_R5__DIA__ST15/RTY",
+   "nombre": "a04fff_CTRL_R5__DIA__ST15@RTY",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "stop_atr": 1.5,
+    "senal": "REBALANCEO_60_40",
+    "parametros": {
+     "medida": "r5"
+    },
+    "ventana": [
+     "09:30",
+     "15:55"
+    ],
+    "id": "a04fff_CTRL_R5__DIA__ST15@RTY",
+    "mercados": [
+     "RTY"
+    ],
+    "contrato": {
+     "RTY": "M2K"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "RTY"
+   ],
+   "parecido": {
+    "corr": 0.27,
+    "con": "REVERSION_DE_DIA"
+   },
+   "desc": {
+    "ops": 394,
+    "bruto": 0.0515,
+    "neto": 0.0382,
+    "sd": 0.49814,
+    "t_mes": 1.92
+   }
+  },
+  {
+   "n": 9,
+   "clave": "4b1bd5_IBS_O_ESTRES__SESION__SIN_STOP/NKD",
+   "nombre": "4b1bd5_IBS_O_ESTRES__SESION__SIN_STOP@NKD",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "COMBINADA",
+    "parametros": {
+     "de": [
+      {
+       "senal": "TRASLADADA",
+       "parametros": {
+        "senal": "IBS10",
+        "parametros": {},
+        "frecuencia": 0.09372,
+        "escala": [
+         "tope"
+        ]
+       }
+      },
+      {
+       "senal": "ESTRES_VIX",
+       "parametros": {}
+      }
+     ]
+    },
+    "ventana": [
+     "18:05",
+     "16:35"
+    ],
+    "id": "4b1bd5_IBS_O_ESTRES__SESION__SIN_STOP@NKD",
+    "mercados": [
+     "NKD"
+    ],
+    "contrato": {
+     "NKD": "NKD"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "NKD"
+   ],
+   "parecido": {
+    "corr": 0.43,
+    "con": "bbc2a010cd59"
+   },
+   "desc": {
+    "ops": 367,
+    "bruto": 0.2458,
+    "neto": 0.1368,
+    "sd": 1.47385,
+    "t_mes": 1.85
+   }
+  },
+  {
+   "n": 10,
+   "clave": "25e998_DOS_DE_4__DIA__STOP15/CL",
+   "nombre": "25e998_DOS_DE_4__DIA__STOP15@CL",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "propio",
+   "ficha": {
+    "stop_atr": 1.5,
+    "senal": "COMBINADA",
+    "parametros": {
+     "de": [
+      {
+       "senal": "TRASLADADA",
+       "parametros": {
+        "senal": "IBS10",
+        "parametros": {},
+        "frecuencia": 0.09372,
+        "escala": [
+         "tope"
+        ]
+       }
+      },
+      {
+       "senal": "ESTRES_VIX",
+       "parametros": {}
+      },
+      {
+       "senal": "C2_VZ",
+       "parametros": {}
+      },
+      {
+       "senal": "DESCOMPRESION_VIX9D",
+       "parametros": {}
+      }
+     ],
+     "minimo": 2
+    },
+    "ventana": [
+     "09:30",
+     "16:35"
+    ],
+    "id": "25e998_DOS_DE_4__DIA__STOP15@CL",
+    "mercados": [
+     "CL"
+    ],
+    "contrato": {
+     "CL": "MCL"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "CL"
+   ],
+   "parecido": {
+    "corr": 0.35,
+    "con": "77c2e2_IBS__DIA__GIRO_ST05/CL"
+   },
+   "desc": {
+    "ops": 123,
+    "bruto": 0.0936,
+    "neto": 0.0708,
+    "sd": 0.43728,
+    "t_mes": 1.85
+   }
+  },
+  {
+   "n": 11,
+   "clave": "fbd2e3_PREDATO_EMPLEO_VIX_BAJA/NKD",
+   "nombre": "fbd2e3_PREDATO_EMPLEO_VIX_BAJA@NKD",
+   "de": "celda del traslado",
+   "familia_leida": false,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "PREDATO",
+    "parametros": {
+     "eventos": [
+      "NFP_EMPLOYMENT_SITUATION"
+     ],
+     "vix_sube": -1
+    },
+    "ventana": [
+     "18:05",
+     "08:25"
+    ],
+    "id": "fbd2e3_PREDATO_EMPLEO_VIX_BAJA@NKD",
+    "mercados": [
+     "NKD"
+    ],
+    "contrato": {
+     "NKD": "NKD"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "NKD"
+   ],
+   "parecido": {
+    "corr": 0.09,
+    "con": "96212f_ID57_C2VZ_MKT1805_0925_S1/RTY"
+   },
+   "desc": {
+    "ops": 44,
+    "bruto": 0.4333,
+    "neto": 0.3058,
+    "sd": 1.10278,
+    "t_mes": 1.84
+   }
+  },
+  {
+   "n": 12,
+   "clave": "537efd_CONTEXTO_RUPTURA__09:30-15:55__ruptura_rango:rangos=15,vela=/RTY",
+   "nombre": "537efd_CONTEXTO_RUPTURA__09:30-15:55__ruptura_rango:rangos=15,vela=@RTY",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "TRASLADADA",
+    "ventana": [
+     "09:30",
+     "15:55"
+    ],
+    "unidad": "sesion20",
+    "entrada": {
+     "disparador": "ruptura_rango",
+     "disparos": 2,
+     "parametros": {
+      "rangos": 15,
+      "vela": 15,
+      "salida_vwap": 0,
+      "antes": 0
+     }
+    },
+    "stop_atr": 0.3,
+    "id": "537efd_CONTEXTO_RUPTURA__09:30-15:55__ruptura_rango:rangos=15,vela=@RTY",
+    "parametros": {
+     "senal": "CONTEXTO_RUPTURA",
+     "parametros": {},
+     "frecuencia": 0.65613,
+     "escala": [
+      "noche"
+     ]
+    },
+    "mercados": [
+     "RTY"
+    ],
+    "contrato": {
+     "RTY": "M2K"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "RTY"
+   ],
+   "parecido": {
+    "corr": 0.39,
+    "con": "b62751f65572"
+   },
+   "desc": {
+    "ops": 547,
+    "bruto": 0.1509,
+    "neto": 0.0953,
+    "sd": 1.25887,
+    "t_mes": 1.79
+   }
+  },
+  {
+   "n": 13,
+   "clave": "e708f971bc93",
+   "nombre": "SIG_FOMC_a0930",
+   "de": "opus_fed_macro_20261222",
+   "familia_leida": false,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "parametros": {
+     "grupos": [
+      "FOMC"
+     ],
+     "a": "09:30"
+    },
+    "entrada": null,
+    "stop_atr": 1.5,
+    "objetivo_r": null,
+    "condicion": null,
+    "unidad": "atr20",
+    "salida": "apertura",
+    "tolerancia": 15,
+    "relleno": "conservador",
+    "empalme": "excluye",
+    "salida_dias": null,
+    "costo": "fijo",
+    "contrato": "micro",
+    "zona": null,
+    "espera": 0,
+    "invertir": false,
+    "filtro": null,
+    "mercados": [
+     "GC",
+     "SI",
+     "HG",
+     "6E",
+     "6B",
+     "6J"
+    ],
+    "id": "SIG_FOMC_a0930",
+    "senal": "OP_SIGUIENTE",
+    "ventana": [
+     "18:30",
+     "15:55"
+    ]
+   },
+   "mercados": [
+    "GC",
+    "SI",
+    "HG",
+    "6E",
+    "6B",
+    "6J"
+   ],
+   "parecido": {
+    "corr": 0.47,
+    "con": "SIGUE_FED"
+   },
+   "desc": {
+    "ops": 450,
+    "bruto": 0.1579,
+    "neto": 0.1202,
+    "sd": 1.02402,
+    "t_mes": 1.78
+   }
+  },
+  {
+   "n": 14,
+   "clave": "fbd2e3cb518f",
+   "nombre": "PREDATO_EMPLEO_VIX_BAJA",
+   "de": "calendario_miedo_20261221",
+   "familia_leida": false,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "parametros": {
+     "eventos": [
+      "NFP_EMPLOYMENT_SITUATION"
+     ],
+     "vix_sube": -1
+    },
+    "entrada": null,
+    "stop_atr": null,
+    "objetivo_r": null,
+    "condicion": null,
+    "unidad": "atr20",
+    "salida": "apertura",
+    "tolerancia": 15,
+    "relleno": "conservador",
+    "empalme": "excluye",
+    "salida_dias": null,
+    "costo": "fijo",
+    "contrato": "micro",
+    "zona": null,
+    "espera": 0,
+    "invertir": false,
+    "filtro": null,
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "id": "PREDATO_EMPLEO_VIX_BAJA",
+    "senal": "PREDATO",
+    "ventana": [
+     "18:05",
+     "08:25"
+    ]
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "parecido": {
+    "corr": 0.43,
+    "con": "fbd2e3_PREDATO_EMPLEO_VIX_BAJA/NKD"
+   },
+   "desc": {
+    "ops": 212,
+    "bruto": 0.1041,
+    "neto": 0.0626,
+    "sd": 0.29174,
+    "t_mes": 1.78
+   }
+  },
+  {
+   "n": 15,
+   "clave": "46dc65_DOS_DE_4__NOCHE__SIN_STOP/NKD",
+   "nombre": "46dc65_DOS_DE_4__NOCHE__SIN_STOP@NKD",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "COMBINADA",
+    "parametros": {
+     "de": [
+      {
+       "senal": "TRASLADADA",
+       "parametros": {
+        "senal": "IBS10",
+        "parametros": {},
+        "frecuencia": 0.09372,
+        "escala": [
+         "tope"
+        ]
+       }
+      },
+      {
+       "senal": "ESTRES_VIX",
+       "parametros": {}
+      },
+      {
+       "senal": "C2_VZ",
+       "parametros": {}
+      },
+      {
+       "senal": "DESCOMPRESION_VIX9D",
+       "parametros": {}
+      }
+     ],
+     "minimo": 2
+    },
+    "ventana": [
+     "18:05",
+     "09:30"
+    ],
+    "id": "46dc65_DOS_DE_4__NOCHE__SIN_STOP@NKD",
+    "mercados": [
+     "NKD"
+    ],
+    "contrato": {
+     "NKD": "NKD"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "NKD"
+   ],
+   "parecido": {
+    "corr": 0.21,
+    "con": "bb453b96d470"
+   },
+   "desc": {
+    "ops": 103,
+    "bruto": 0.3334,
+    "neto": 0.2092,
+    "sd": 1.15078,
+    "t_mes": 1.77
+   }
+  },
+  {
+   "n": 16,
+   "clave": "8837f5_ID57_C2VZ_LIM_PURO_1635_S1/ES",
+   "nombre": "8837f5_ID57_C2VZ_LIM_PURO_1635_S1@ES",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "C2_VZ",
+    "ventana": [
+     "18:05",
+     "16:35"
+    ],
+    "stop_atr": 1.0,
+    "entrada": {
+     "limite_atr": 0.15,
+     "costo_limite": "comision"
+    },
+    "id": "8837f5_ID57_C2VZ_LIM_PURO_1635_S1@ES",
+    "parametros": {},
+    "mercados": [
+     "ES"
+    ],
+    "contrato": {
+     "ES": "MES"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "ES"
+   ],
+   "parecido": {
+    "corr": 0.31,
+    "con": "C2VZ"
+   },
+   "desc": {
+    "ops": 328,
+    "bruto": 0.0717,
+    "neto": 0.0554,
+    "sd": 0.65134,
+    "t_mes": 1.74
+   }
+  },
+  {
+   "n": 17,
+   "clave": "7e8b56_ESTRES_VIX__ASIA/YM",
+   "nombre": "7e8b56_ESTRES_VIX__ASIA@YM",
+   "de": "celda del traslado",
+   "familia_leida": false,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "ESTRES_VIX",
+    "ventana": [
+     "18:05",
+     "03:00"
+    ],
+    "id": "7e8b56_ESTRES_VIX__ASIA@YM",
+    "parametros": {},
+    "mercados": [
+     "YM"
+    ],
+    "contrato": {
+     "YM": "MYM"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "YM"
+   ],
+   "parecido": {
+    "corr": 0.49,
+    "con": "bb453b96d470"
+   },
+   "desc": {
+    "ops": 364,
+    "bruto": 0.0677,
+    "neto": 0.0315,
+    "sd": 0.43699,
+    "t_mes": 1.67
+   }
+  },
+  {
+   "n": 18,
+   "clave": "f00d8f_PREDATO_CPI_VIX_BAJA/6J",
+   "nombre": "f00d8f_PREDATO_CPI_VIX_BAJA@6J",
+   "de": "celda del traslado",
+   "familia_leida": false,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "PREDATO",
+    "parametros": {
+     "eventos": [
+      "CPI"
+     ],
+     "vix_sube": -1
+    },
+    "ventana": [
+     "18:05",
+     "08:25"
+    ],
+    "id": "f00d8f_PREDATO_CPI_VIX_BAJA@6J",
+    "invertir": true,
+    "mercados": [
+     "6J"
+    ],
+    "contrato": {
+     "6J": "6J"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "6J"
+   ],
+   "parecido": {
+    "corr": 0.01,
+    "con": "4b1bd5_IBS_O_ESTRES__SESION__SIN_STOP/NKD"
+   },
+   "desc": {
+    "ops": 60,
+    "bruto": 0.2516,
+    "neto": 0.1987,
+    "sd": 0.91123,
+    "t_mes": 1.66
+   }
+  },
+  {
+   "n": 19,
+   "clave": "1abe00fbeddb",
+   "nombre": "B2_FOMC_MIN_PRE_0930_1355",
+   "de": "descubrimiento_flujos_oro_volsurface_20261221",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "parametros": {
+     "tipo": "fomc_minutes",
+     "lado": 1
+    },
+    "entrada": null,
+    "stop_atr": 1.0,
+    "objetivo_r": null,
+    "condicion": null,
+    "unidad": "atr20",
+    "salida": "apertura",
+    "tolerancia": 15,
+    "relleno": "conservador",
+    "empalme": "excluye",
+    "salida_dias": null,
+    "costo": "fijo",
+    "contrato": "micro",
+    "zona": null,
+    "espera": 0,
+    "invertir": false,
+    "filtro": null,
+    "mercados": [
+     "ES",
+     "NQ",
+     "YM",
+     "RTY"
+    ],
+    "id": "B2_FOMC_MIN_PRE_0930_1355",
+    "senal": "CALENDARIO_FLUJO",
+    "ventana": [
+     "09:30",
+     "13:55"
+    ]
+   },
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "parecido": {
+    "corr": 0.35,
+    "con": "NOCHE_ARRIBA_CON_MIEDO"
+   },
+   "desc": {
+    "ops": 304,
+    "bruto": 0.1442,
+    "neto": 0.1042,
+    "sd": 0.59093,
+    "t_mes": 1.65
+   }
+  },
+  {
+   "n": 20,
+   "clave": "6e6cf1_CTRL_CAIDA__SESION/RTY",
+   "nombre": "6e6cf1_CTRL_CAIDA__SESION@RTY",
+   "de": "celda del traslado",
+   "familia_leida": false,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "SORPRESA_DE_MIEDO",
+    "parametros": {
+     "medida": "caida"
+    },
+    "ventana": [
+     "18:05",
+     "16:35"
+    ],
+    "id": "6e6cf1_CTRL_CAIDA__SESION@RTY",
+    "mercados": [
+     "RTY"
+    ],
+    "contrato": {
+     "RTY": "M2K"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "RTY"
+   ],
+   "parecido": {
+    "corr": 0.45,
+    "con": "e55e69_PROPIA_P50/ES"
+   },
+   "desc": {
+    "ops": 212,
+    "bruto": 0.121,
+    "neto": 0.1031,
+    "sd": 0.88989,
+    "t_mes": 1.61
+   }
+  },
+  {
+   "n": 21,
+   "clave": "817d7c_IBS__DIA__BARRIDA_LARGA_ST10/EMD",
+   "nombre": "817d7c_IBS__DIA__BARRIDA_LARGA_ST10@EMD",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "stop_atr": 1.0,
+    "entrada": {
+     "disparador": "barrida",
+     "parametros": {
+      "memoria": 360,
+      "espera": 30
+     },
+     "disparos": 3
+    },
+    "senal": "TRASLADADA",
+    "ventana": [
+     "09:30",
+     "16:35"
+    ],
+    "id": "817d7c_IBS__DIA__BARRIDA_LARGA_ST10@EMD",
+    "parametros": {
+     "senal": "IBS10",
+     "parametros": {},
+     "frecuencia": 0.09372,
+     "escala": [
+      "tope"
+     ]
+    },
+    "mercados": [
+     "EMD"
+    ],
+    "contrato": {
+     "EMD": "EMD"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "EMD"
+   ],
+   "parecido": {
+    "corr": 0.44,
+    "con": "53473bc032f3"
+   },
+   "desc": {
+    "ops": 175,
+    "bruto": 0.1069,
+    "neto": 0.0682,
+    "sd": 0.67589,
+    "t_mes": 1.6
+   }
+  },
+  {
+   "n": 22,
+   "clave": "02fceb_C2VZ__SESION__FIJA/EMD",
+   "nombre": "02fceb_C2VZ__SESION__FIJA@EMD",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "stop_atr": 0.5,
+    "senal": "C2_VZ",
+    "ventana": [
+     "18:05",
+     "16:35"
+    ],
+    "id": "02fceb_C2VZ__SESION__FIJA@EMD",
+    "parametros": {},
+    "mercados": [
+     "EMD"
+    ],
+    "contrato": {
+     "EMD": "EMD"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "EMD"
+   ],
+   "parecido": {
+    "corr": 0.47,
+    "con": "C2VZ"
+   },
+   "desc": {
+    "ops": 302,
+    "bruto": 0.1569,
+    "neto": 0.1003,
+    "sd": 1.15333,
+    "t_mes": 1.58
+   }
+  },
+  {
+   "n": 23,
+   "clave": "947e6d_ID50_LIM025_PURO_S1/6E",
+   "nombre": "947e6d_ID50_LIM025_PURO_S1@6E",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "propio",
+   "ficha": {
+    "senal": "TRASLADADA",
+    "ventana": [
+     "09:30",
+     "15:55"
+    ],
+    "stop_atr": 1.0,
+    "entrada": {
+     "limite_atr": 0.25,
+     "costo_limite": "comision"
+    },
+    "id": "947e6d_ID50_LIM025_PURO_S1@6E",
+    "parametros": {
+     "senal": "IBS10",
+     "parametros": {},
+     "frecuencia": 0.09372,
+     "escala": [
+      "tope"
+     ]
+    },
+    "mercados": [
+     "6E"
+    ],
+    "contrato": {
+     "6E": "6E"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "6E"
+   ],
+   "parecido": {
+    "corr": 0.04,
+    "con": "e55e69_PROPIA_P50/ES"
+   },
+   "desc": {
+    "ops": 219,
+    "bruto": 0.0588,
+    "neto": 0.0519,
+    "sd": 0.47683,
+    "t_mes": 1.57
+   }
+  },
+  {
+   "n": 24,
+   "clave": "c96648_IND_TODOS__DIA__SIN/RTY",
+   "nombre": "c96648_IND_TODOS__DIA__SIN@RTY",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "REBALANCEO_60_40",
+    "parametros": {
+     "percentil": 0.0
+    },
+    "ventana": [
+     "09:30",
+     "15:55"
+    ],
+    "id": "c96648_IND_TODOS__DIA__SIN@RTY",
+    "mercados": [
+     "RTY"
+    ],
+    "contrato": {
+     "RTY": "M2K"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "RTY"
+   ],
+   "parecido": {
+    "corr": 0.46,
+    "con": "a04fff_CTRL_R5__DIA__ST15/RTY"
+   },
+   "desc": {
+    "ops": 1204,
+    "bruto": 0.0536,
+    "neto": 0.032,
+    "sd": 0.70767,
+    "t_mes": 1.54
+   }
+  },
+  {
+   "n": 25,
+   "clave": "e2a833_IBS10__COLA/NG",
+   "nombre": "e2a833_IBS10__COLA@NG",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "propio",
+   "ficha": {
+    "senal": "TRASLADADA",
+    "ventana": [
+     "15:56",
+     "16:35"
+    ],
+    "id": "e2a833_IBS10__COLA@NG",
+    "parametros": {
+     "senal": "IBS10",
+     "parametros": {},
+     "frecuencia": 0.09372,
+     "escala": [
+      "tope"
+     ]
+    },
+    "mercados": [
+     "NG"
+    ],
+    "contrato": {
+     "NG": "NG"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "NG"
+   ],
+   "parecido": {
+    "corr": 0.03,
+    "con": "e708f971bc93"
+   },
+   "desc": {
+    "ops": 219,
+    "bruto": 0.0573,
+    "neto": 0.0213,
+    "sd": 0.21971,
+    "t_mes": 1.54
+   }
+  },
+  {
+   "n": 26,
+   "clave": "ACUERDO_FRESCO",
+   "nombre": "ACUERDO_FRESCO",
+   "de": "momentum_con_motivo_20261226",
+   "familia_leida": false,
+   "motor": "propias",
+   "regla": "ACUERDO_FRESCO",
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "parecido": {
+    "corr": 0.22,
+    "con": "0cd4dc93abcf"
+   },
+   "desc": {
+    "ops": 1129,
+    "bruto": 0.0776,
+    "neto": 0.0402,
+    "sd": 0.51592,
+    "t_mes": 1.54
+   }
+  },
+  {
+   "n": 27,
+   "clave": "29abd2_ID14_COMPUESTO_SIN/EMD",
+   "nombre": "29abd2_ID14_COMPUESTO_SIN@EMD",
+   "de": "celda del traslado",
+   "familia_leida": false,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "JAPON_COMPUESTO",
+    "ventana": [
+     "09:35",
+     "15:55"
+    ],
+    "id": "29abd2_ID14_COMPUESTO_SIN@EMD",
+    "parametros": {},
+    "mercados": [
+     "EMD"
+    ],
+    "contrato": {
+     "EMD": "EMD"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "EMD"
+   ],
+   "parecido": {
+    "corr": 0.13,
+    "con": "ACUERDO_FRESCO"
+   },
+   "desc": {
+    "ops": 544,
+    "bruto": 0.0708,
+    "neto": 0.0423,
+    "sd": 0.67123,
+    "t_mes": 1.51
+   }
+  },
+  {
+   "n": 28,
+   "clave": "e189e3_TESTIMONIO/NKD",
+   "nombre": "e189e3_TESTIMONIO@NKD",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "parametros": {
+     "tipo": "fed_testimony",
+     "lado": 1
+    },
+    "entrada": null,
+    "stop_atr": 1.5,
+    "objetivo_r": null,
+    "condicion": null,
+    "unidad": "atr20",
+    "salida": "apertura",
+    "tolerancia": 15,
+    "relleno": "conservador",
+    "empalme": "excluye",
+    "salida_dias": null,
+    "costo": "fijo",
+    "contrato": {
+     "NKD": "NKD"
+    },
+    "zona": null,
+    "espera": 0,
+    "invertir": false,
+    "filtro": null,
+    "senal": "CALENDARIO_FLUJO",
+    "ventana": [
+     "18:30",
+     "16:35"
+    ],
+    "id": "e189e3_TESTIMONIO@NKD",
+    "mercados": [
+     "NKD"
+    ]
+   },
+   "mercados": [
+    "NKD"
+   ],
+   "parecido": {
+    "corr": 0.28,
+    "con": "e189e3_TESTIMONIO/ES"
+   },
+   "desc": {
+    "ops": 32,
+    "bruto": 0.3146,
+    "neto": 0.2259,
+    "sd": 0.8197,
+    "t_mes": 1.5
+   }
+  },
+  {
+   "n": 29,
+   "clave": "fbd2e3_PREDATO_EMPLEO_VIX_BAJA/CL",
+   "nombre": "fbd2e3_PREDATO_EMPLEO_VIX_BAJA@CL",
+   "de": "celda del traslado",
+   "familia_leida": false,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "senal": "PREDATO",
+    "parametros": {
+     "eventos": [
+      "NFP_EMPLOYMENT_SITUATION"
+     ],
+     "vix_sube": -1
+    },
+    "ventana": [
+     "18:05",
+     "08:25"
+    ],
+    "id": "fbd2e3_PREDATO_EMPLEO_VIX_BAJA@CL",
+    "mercados": [
+     "CL"
+    ],
+    "contrato": {
+     "CL": "MCL"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "CL"
+   ],
+   "parecido": {
+    "corr": 0.3,
+    "con": "fbd2e3cb518f"
+   },
+   "desc": {
+    "ops": 61,
+    "bruto": 0.1356,
+    "neto": 0.0976,
+    "sd": 0.51399,
+    "t_mes": 1.49
+   }
+  },
+  {
+   "n": 30,
+   "clave": "9a7747_ACCIONES_SIN_REFUGIO__SESION__ST15/ES",
+   "nombre": "9a7747_ACCIONES_SIN_REFUGIO__SESION__ST15@ES",
+   "de": "celda del traslado",
+   "familia_leida": true,
+   "motor": "fichas",
+   "reloj": "NY",
+   "ficha": {
+    "stop_atr": 1.5,
+    "senal": "COMBINADA",
+    "parametros": {
+     "de": [
+      {
+       "senal": "REBALANCEO_60_40",
+       "parametros": {
+        "solo": 1,
+        "medida": "acciones"
+       }
+      }
+     ],
+     "sin": [
+      {
+       "senal": "REBALANCEO_60_40",
+       "parametros": {
+        "solo": 1,
+        "medida": "r1"
+       }
+      }
+     ]
+    },
+    "ventana": [
+     "18:05",
+     "16:35"
+    ],
+    "id": "9a7747_ACCIONES_SIN_REFUGIO__SESION__ST15@ES",
+    "mercados": [
+     "ES"
+    ],
+    "contrato": {
+     "ES": "MES"
+    },
+    "costo": "fijo"
+   },
+   "mercados": [
+    "ES"
+   ],
+   "parecido": {
+    "corr": 0.36,
+    "con": "e9566dbf15d7"
+   },
+   "desc": {
+    "ops": 54,
+    "bruto": 0.1463,
+    "neto": 0.1136,
+    "sd": 0.70097,
+    "t_mes": 1.47
+   }
+  }
+ ]
+}

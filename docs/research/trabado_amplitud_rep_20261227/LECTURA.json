@@ -1,0 +1,222 @@
+{
+ "titulo": "Trabado con amplitud en 13 futuros: replica en REP",
+ "fecha": "2026-12-27",
+ "campania": "TRABADO_AMPLITUD_REP_20261227",
+ "familia": "TRABADO_CON_AMPLITUD",
+ "veredicto": "REPLICA según el criterio fijado: neto {{REP/TRABADO_DOS_POR_DIA/neto}} R por operación en REP (p {{REP/TRABADO_DOS_POR_DIA/p}}; hacía falta 0,10 o menos) contra {{DESC/TRABADO_DOS_POR_DIA/neto}} en DESC. LORD++, que pide {{lord/nivel}}, no rechaza: no está confirmada.",
+ "gana": "Sí, por poco margen: {{REP/TRABADO_DOS_POR_DIA/R_mes}} R por mes, Sharpe {{REP/TRABADO_DOS_POR_DIA/sharpe}}, entre {{REP/TRABADO_DOS_POR_DIA/ic90/0}} y {{REP/TRABADO_DOS_POR_DIA/ic90/1}}. Sin las 10 mejores operaciones queda {{cortes/REP_decide/sin10}} R.",
+ "de_donde": "De las dos condiciones: las demás noches movidas de los mismos mercados dan {{REP/TRABADO_DOS_POR_DIA/placebo_neto}} R (p placebo {{REP/TRABADO_DOS_POR_DIA/p_placebo}}).",
+ "tablas": [
+  {
+   "titulo": "Neto en R por operación; decide sólo la primera fila",
+   "encabezado": [
+    "Corte",
+    "Ops",
+    "Neto",
+    "t",
+    "5 min tarde",
+    "Costo adverso",
+    "Sin 10 mejores"
+   ],
+   "filas": [
+    [
+     "**REP (decide)**",
+     "{{cortes/REP_decide/ops}}",
+     "{{cortes/REP_decide/neto}}",
+     "{{cortes/REP_decide/t}}",
+     "{{cortes/REP_decide/tarde}}",
+     "{{cortes/REP_decide/adverso}}",
+     "{{cortes/REP_decide/sin10}}"
+    ],
+    [
+     "DESC",
+     "{{cortes/DESC_decide/ops}}",
+     "{{cortes/DESC_decide/neto}}",
+     "{{cortes/DESC_decide/t}}",
+     "{{cortes/DESC_decide/tarde}}",
+     "{{cortes/DESC_decide/adverso}}",
+     "{{cortes/DESC_decide/sin10}}"
+    ],
+    [
+     "REP, sólo oro",
+     "{{cortes/REP_oro/ops}}",
+     "{{cortes/REP_oro/neto}}",
+     "{{cortes/REP_oro/t}}",
+     "{{cortes/REP_oro/tarde}}",
+     "{{cortes/REP_oro/adverso}}",
+     "{{cortes/REP_oro/sin10}}"
+    ],
+    [
+     "DESC, sólo oro",
+     "{{cortes/DESC_oro/ops}}",
+     "{{cortes/DESC_oro/neto}}",
+     "{{cortes/DESC_oro/t}}",
+     "{{cortes/DESC_oro/tarde}}",
+     "{{cortes/DESC_oro/adverso}}",
+     "{{cortes/DESC_oro/sin10}}"
+    ],
+    [
+     "REP, sin oro",
+     "{{cortes/REP_sin oro/ops}}",
+     "{{cortes/REP_sin oro/neto}}",
+     "{{cortes/REP_sin oro/t}}",
+     "{{cortes/REP_sin oro/tarde}}",
+     "{{cortes/REP_sin oro/adverso}}",
+     "{{cortes/REP_sin oro/sin10}}"
+    ],
+    [
+     "DESC, sin oro",
+     "{{cortes/DESC_sin oro/ops}}",
+     "{{cortes/DESC_sin oro/neto}}",
+     "{{cortes/DESC_sin oro/t}}",
+     "{{cortes/DESC_sin oro/tarde}}",
+     "{{cortes/DESC_sin oro/adverso}}",
+     "{{cortes/DESC_sin oro/sin10}}"
+    ],
+    [
+     "REP, índices",
+     "{{cortes/REP_índices/ops}}",
+     "{{cortes/REP_índices/neto}}",
+     "{{cortes/REP_índices/t}}",
+     "{{cortes/REP_índices/tarde}}",
+     "{{cortes/REP_índices/adverso}}",
+     "{{cortes/REP_índices/sin10}}"
+    ],
+    [
+     "REP, divisas",
+     "{{cortes/REP_divisas/ops}}",
+     "{{cortes/REP_divisas/neto}}",
+     "{{cortes/REP_divisas/t}}",
+     "{{cortes/REP_divisas/tarde}}",
+     "{{cortes/REP_divisas/adverso}}",
+     "{{cortes/REP_divisas/sin10}}"
+    ],
+    [
+     "REP, metales",
+     "{{cortes/REP_metales/ops}}",
+     "{{cortes/REP_metales/neto}}",
+     "{{cortes/REP_metales/t}}",
+     "{{cortes/REP_metales/tarde}}",
+     "{{cortes/REP_metales/adverso}}",
+     "{{cortes/REP_metales/sin10}}"
+    ],
+    [
+     "REP, energía",
+     "{{cortes/REP_energía/ops}}",
+     "{{cortes/REP_energía/neto}}",
+     "{{cortes/REP_energía/t}}",
+     "{{cortes/REP_energía/tarde}}",
+     "{{cortes/REP_energía/adverso}}",
+     "{{cortes/REP_energía/sin10}}"
+    ],
+    [
+     "REP, comprar",
+     "{{cortes/REP_comprar/ops}}",
+     "{{cortes/REP_comprar/neto}}",
+     "{{cortes/REP_comprar/t}}",
+     "{{cortes/REP_comprar/tarde}}",
+     "{{cortes/REP_comprar/adverso}}",
+     "{{cortes/REP_comprar/sin10}}"
+    ],
+    [
+     "REP, vender",
+     "{{cortes/REP_vender/ops}}",
+     "{{cortes/REP_vender/neto}}",
+     "{{cortes/REP_vender/t}}",
+     "{{cortes/REP_vender/tarde}}",
+     "{{cortes/REP_vender/adverso}}",
+     "{{cortes/REP_vender/sin10}}"
+    ],
+    [
+     "REP hasta 2015",
+     "{{cortes/REP_hasta2015/ops}}",
+     "{{cortes/REP_hasta2015/neto}}",
+     "{{cortes/REP_hasta2015/t}}",
+     "{{cortes/REP_hasta2015/tarde}}",
+     "{{cortes/REP_hasta2015/adverso}}",
+     "{{cortes/REP_hasta2015/sin10}}"
+    ],
+    [
+     "REP 2016 a 2019",
+     "{{cortes/REP_de2016a2019/ops}}",
+     "{{cortes/REP_de2016a2019/neto}}",
+     "{{cortes/REP_de2016a2019/t}}",
+     "{{cortes/REP_de2016a2019/tarde}}",
+     "{{cortes/REP_de2016a2019/adverso}}",
+     "{{cortes/REP_de2016a2019/sin10}}"
+    ],
+    [
+     "REP desde 2020",
+     "{{cortes/REP_desde2020/ops}}",
+     "{{cortes/REP_desde2020/neto}}",
+     "{{cortes/REP_desde2020/t}}",
+     "{{cortes/REP_desde2020/tarde}}",
+     "{{cortes/REP_desde2020/adverso}}",
+     "{{cortes/REP_desde2020/sin10}}"
+    ],
+    [
+     "REP, todas sin tope",
+     "{{cortes/REP_todas/ops}}",
+     "{{cortes/REP_todas/neto}}",
+     "{{cortes/REP_todas/t}}",
+     "{{cortes/REP_todas/tarde}}",
+     "{{cortes/REP_todas/adverso}}",
+     "{{cortes/REP_todas/sin10}}"
+    ],
+    [
+     "REP, 3 o 4 condiciones",
+     "{{cortes/REP_3 o 4 condiciones/ops}}",
+     "{{cortes/REP_3 o 4 condiciones/neto}}",
+     "{{cortes/REP_3 o 4 condiciones/t}}",
+     "{{cortes/REP_3 o 4 condiciones/tarde}}",
+     "{{cortes/REP_3 o 4 condiciones/adverso}}",
+     "{{cortes/REP_3 o 4 condiciones/sin10}}"
+    ],
+    [
+     "REP, 0 a 2 condiciones",
+     "{{cortes/REP_0 a 2 condiciones/ops}}",
+     "{{cortes/REP_0 a 2 condiciones/neto}}",
+     "{{cortes/REP_0 a 2 condiciones/t}}",
+     "{{cortes/REP_0 a 2 condiciones/tarde}}",
+     "{{cortes/REP_0 a 2 condiciones/adverso}}",
+     "{{cortes/REP_0 a 2 condiciones/sin10}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Oro y resto dan parecido: la ventaja no viene del oro. Con tan pocas operaciones el oro solo no permite decidir.",
+  "Las cuatro condiciones se dieron vuelta en REP, igual que en las divisas al contado: el filtro se descarta.",
+  "Ganan índices y divisas; metales queda en cero y energía pierde. Es descriptivo: no se quitan mercados mirando REP.",
+  "El tramo 2016 a 2019 es flojo en DESC y negativo en REP. Desde 2020 gana en los dos.",
+  "Rehecha con otro código, coincide en {{VERIFICACION.json#en_comun}} de {{VERIFICACION.json#motor}} operaciones, con la misma hora y lado y una diferencia máxima de {{VERIFICACION.json#mayor_diferencia_R}} R."
+ ],
+ "limites": [
+  "Potencia declarada: 0,74 con el efecto de DESC y 0,38 con la mitad.",
+  "La peor caída fue de {{cortes/REP_decide/caida}} R en REP y {{cortes/DESC_decide/caida}} R en DESC: obliga a arriesgar poco por operación.",
+  "El efecto depende de pocas operaciones grandes: sin las 10 mejores de REP casi desaparece.",
+  "El costo es estimado, no medido con órdenes reales."
+ ],
+ "frecuencia": "{{REP/TRABADO_DOS_POR_DIA/ops_mes}} operaciones por mes en REP y {{DESC/TRABADO_DOS_POR_DIA/ops_mes}} en DESC, en unos 10 días por mes.",
+ "diagnostico": "una regla fija; sin elección de parámetros en esta campaña.",
+ "k68": "ajusta — matrices con el salto de contrato quitado; no se opera la sesión del empalme ni la siguiente.",
+ "herramientas": [
+  "edgelab/sdk/regla_fija.py",
+  "docs/research/trabado_amplitud_rep_20261227/leer.py",
+  "docs/research/trabado_amplitud_rep_20261227/verificar.py"
+ ],
+ "factor": {
+  "id": "F-TRABADO-CON-AMPLITUD-REP",
+  "estado": "PISTA_VIVA",
+  "reemplaza": "F-TRABADO-CON-AMPLITUD",
+  "factor": "Seguir la noche hasta las 16:30 cuando el mercado viene trabado (10 a 20 sesiones con recorrido y sin avance) y muchos mercados se mueven a la vez; entrada de 00:00 a 08:00, stop 0,5 ATR, dos por día",
+  "efecto": "REP {{REP/TRABADO_DOS_POR_DIA/neto}} R neto por operación (p {{REP/TRABADO_DOS_POR_DIA/p}}, p placebo {{REP/TRABADO_DOS_POR_DIA/p_placebo}}); DESC {{DESC/TRABADO_DOS_POR_DIA/neto}}; oro {{cortes/REP_oro/neto}} y resto {{cortes/REP_sin oro/neto}} en REP. LORD++ no rechaza",
+  "donde": "13 futuros 2009-2026; HOLDOUT sin leer",
+  "siguiente": "No quitar mercados ni sumar filtros mirando REP. HOLDOUT de esta misma regla sólo si lo decide Nico"
+ },
+ "medido": "Trabado con amplitud en REP: replica.",
+ "no_medido": [
+  "HOLDOUT (sellado).",
+  "Operación en papel o en vivo."
+ ]
+}

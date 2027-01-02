@@ -36,7 +36,7 @@ from edgelab.fabrica_primas_prop import (  # noqa: E402
     aplicar_posiciones_y_costos_d1,
 )
 from edgelab.fabrica_primas_prop_v2 import _rf_diaria  # noqa: E402
-from edgelab.fabrica_primas_prop_v2 import _cargar_yahoo_v2 as _cargar_yahoo_v4  # noqa: E402
+from edgelab.fabrica_primas_prop_v2 import _cargar_yahoo_v2, exigir_activos  # noqa: E402
 from edgelab.holdout import a5_bloque  # noqa: E402
 from edgelab.motor_prop_retiros import _ejecutar_salida_k40  # noqa: E402
 from edgelab.research.m1_intradia import leer_m1nt8  # noqa: E402
@@ -360,13 +360,18 @@ def generar_intra_noise_band_no_eq(m1_dict: dict[str, pd.DataFrame]) -> dict[str
     return _correr_m1_por_inst(m1_dict, NOISE_BAND_INSTS, "noise_band")
 
 
+def _cargar_yahoo_v4(primas_dir: Path | None = None, fecha_fin: int = 20260930) -> dict[str, pd.DataFrame]:
+    """Los activos de esta tanda, DBC incluido: no son los de la tanda 2 (K77)."""
+    return _cargar_yahoo_v2(primas_dir, fecha_fin, simbolos=TODOS_YAHOO_V4)
+
+
 def generar_bonos_metales_mom_activo(
     yahoo_bars: dict[str, pd.DataFrame],
     cboe_df: pd.DataFrame | None = None,
     reb_cada: int = 3,
 ) -> dict[str, Any]:
     """Familia 4 V4: Momentum activo 3d en exceso de caja sobre {TLT, IEF, GLD, DBC, HYG, LQD}."""
-    keys = [k for k in BONOS_METALES_ETFS if k in yahoo_bars]
+    keys = list(exigir_activos(yahoo_bars, ("SHY", *BONOS_METALES_ETFS), "BONOS_METALES")[1:])
     idx = yahoo_bars["SHY"].index
     rf = _rf_diaria(cboe_df, idx)
     C_df = pd.DataFrame({k: yahoo_bars[k]["c"].reindex(idx).ffill() for k in keys}, index=idx)

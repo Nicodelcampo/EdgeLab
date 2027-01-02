@@ -1,0 +1,193 @@
+{
+ "titulo": "Salto o vela con balance: en REP y HOLDOUT no alcanza",
+ "fecha": "2026-12-27",
+ "campania": "SALTO_VELA_REP_HOLDOUT_20261227",
+ "familia": "ACCIONES_CON_BALANCE",
+ "veredicto": "NO_CONCLUYE: neto {{NUEVOS/neto}} % por día en REP y HOLDOUT (p {{NUEVOS/p}}) contra {{DESC/neto}} en DESC. Un minuto tarde queda {{NUEVOS/neto_adverso}}. LORD++ no rechaza. No se opera.",
+ "gana": "Casi nada: {{NUEVOS/R_mes}} % por mes, Sharpe {{NUEVOS/sharpe}}, entre {{NUEVOS/ic90/0}} y {{NUEVOS/ic90/1}}. Desde 2017 pierde ({{cortes/NUEVOS_desde2017/neto}}).",
+ "de_donde": "Del balance, pero no alcanza: la misma regla en acciones sin balance da {{NUEVOS/placebo_neto}} (p placebo {{NUEVOS/p_placebo}}). El balance mejora el resultado y no cubre con margen el costo.",
+ "tablas": [
+  {
+   "titulo": "En % por día; decide sólo la primera fila",
+   "encabezado": [
+    "Corte",
+    "Operaciones",
+    "Días",
+    "Bruto",
+    "Neto",
+    "t",
+    "Un minuto tarde",
+    "Con 0,15 % de costo",
+    "Sin los 10 mejores días"
+   ],
+   "filas": [
+    [
+     "**REP y HOLDOUT (decide)**",
+     "{{cortes/NUEVOS/ops}}",
+     "{{cortes/NUEVOS/dias}}",
+     "{{cortes/NUEVOS/bruto}}",
+     "{{cortes/NUEVOS/neto}}",
+     "{{cortes/NUEVOS/t}}",
+     "{{cortes/NUEVOS/tarde}}",
+     "{{cortes/NUEVOS/costo15}}",
+     "{{cortes/NUEVOS/sin10}}"
+    ],
+    [
+     "DESC",
+     "{{cortes/DESC/ops}}",
+     "{{cortes/DESC/dias}}",
+     "{{cortes/DESC/bruto}}",
+     "{{cortes/DESC/neto}}",
+     "{{cortes/DESC/t}}",
+     "{{cortes/DESC/tarde}}",
+     "{{cortes/DESC/costo15}}",
+     "{{cortes/DESC/sin10}}"
+    ],
+    [
+     "REP",
+     "{{cortes/REP/ops}}",
+     "{{cortes/REP/dias}}",
+     "{{cortes/REP/bruto}}",
+     "{{cortes/REP/neto}}",
+     "{{cortes/REP/t}}",
+     "{{cortes/REP/tarde}}",
+     "{{cortes/REP/costo15}}",
+     "{{cortes/REP/sin10}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{cortes/HOLDOUT/ops}}",
+     "{{cortes/HOLDOUT/dias}}",
+     "{{cortes/HOLDOUT/bruto}}",
+     "{{cortes/HOLDOUT/neto}}",
+     "{{cortes/HOLDOUT/t}}",
+     "{{cortes/HOLDOUT/tarde}}",
+     "{{cortes/HOLDOUT/costo15}}",
+     "{{cortes/HOLDOUT/sin10}}"
+    ],
+    [
+     "Nuevos hasta 2010-06",
+     "{{cortes/NUEVOS_hasta201006/ops}}",
+     "{{cortes/NUEVOS_hasta201006/dias}}",
+     "{{cortes/NUEVOS_hasta201006/bruto}}",
+     "{{cortes/NUEVOS_hasta201006/neto}}",
+     "{{cortes/NUEVOS_hasta201006/t}}",
+     "{{cortes/NUEVOS_hasta201006/tarde}}",
+     "{{cortes/NUEVOS_hasta201006/costo15}}",
+     "{{cortes/NUEVOS_hasta201006/sin10}}"
+    ],
+    [
+     "Nuevos 2010-07 a 2016",
+     "{{cortes/NUEVOS_de2010a2016/ops}}",
+     "{{cortes/NUEVOS_de2010a2016/dias}}",
+     "{{cortes/NUEVOS_de2010a2016/bruto}}",
+     "{{cortes/NUEVOS_de2010a2016/neto}}",
+     "{{cortes/NUEVOS_de2010a2016/t}}",
+     "{{cortes/NUEVOS_de2010a2016/tarde}}",
+     "{{cortes/NUEVOS_de2010a2016/costo15}}",
+     "{{cortes/NUEVOS_de2010a2016/sin10}}"
+    ],
+    [
+     "Nuevos desde 2017",
+     "{{cortes/NUEVOS_desde2017/ops}}",
+     "{{cortes/NUEVOS_desde2017/dias}}",
+     "{{cortes/NUEVOS_desde2017/bruto}}",
+     "{{cortes/NUEVOS_desde2017/neto}}",
+     "{{cortes/NUEVOS_desde2017/t}}",
+     "{{cortes/NUEVOS_desde2017/tarde}}",
+     "{{cortes/NUEVOS_desde2017/costo15}}",
+     "{{cortes/NUEVOS_desde2017/sin10}}"
+    ],
+    [
+     "Nuevos desde 2020",
+     "{{cortes/NUEVOS_desde2020/ops}}",
+     "{{cortes/NUEVOS_desde2020/dias}}",
+     "{{cortes/NUEVOS_desde2020/bruto}}",
+     "{{cortes/NUEVOS_desde2020/neto}}",
+     "{{cortes/NUEVOS_desde2020/t}}",
+     "{{cortes/NUEVOS_desde2020/tarde}}",
+     "{{cortes/NUEVOS_desde2020/costo15}}",
+     "{{cortes/NUEVOS_desde2020/sin10}}"
+    ],
+    [
+     "Nuevos, comprar",
+     "{{cortes/NUEVOS_comprar/ops}}",
+     "{{cortes/NUEVOS_comprar/dias}}",
+     "{{cortes/NUEVOS_comprar/bruto}}",
+     "{{cortes/NUEVOS_comprar/neto}}",
+     "{{cortes/NUEVOS_comprar/t}}",
+     "{{cortes/NUEVOS_comprar/tarde}}",
+     "{{cortes/NUEVOS_comprar/costo15}}",
+     "{{cortes/NUEVOS_comprar/sin10}}"
+    ],
+    [
+     "Nuevos, vender",
+     "{{cortes/NUEVOS_vender/ops}}",
+     "{{cortes/NUEVOS_vender/dias}}",
+     "{{cortes/NUEVOS_vender/bruto}}",
+     "{{cortes/NUEVOS_vender/neto}}",
+     "{{cortes/NUEVOS_vender/t}}",
+     "{{cortes/NUEVOS_vender/tarde}}",
+     "{{cortes/NUEVOS_vender/costo15}}",
+     "{{cortes/NUEVOS_vender/sin10}}"
+    ],
+    [
+     "Nuevos, salto",
+     "{{cortes/NUEVOS_salto/ops}}",
+     "{{cortes/NUEVOS_salto/dias}}",
+     "{{cortes/NUEVOS_salto/bruto}}",
+     "{{cortes/NUEVOS_salto/neto}}",
+     "{{cortes/NUEVOS_salto/t}}",
+     "{{cortes/NUEVOS_salto/tarde}}",
+     "{{cortes/NUEVOS_salto/costo15}}",
+     "{{cortes/NUEVOS_salto/sin10}}"
+    ],
+    [
+     "Nuevos, vela",
+     "{{cortes/NUEVOS_vela/ops}}",
+     "{{cortes/NUEVOS_vela/dias}}",
+     "{{cortes/NUEVOS_vela/bruto}}",
+     "{{cortes/NUEVOS_vela/neto}}",
+     "{{cortes/NUEVOS_vela/t}}",
+     "{{cortes/NUEVOS_vela/tarde}}",
+     "{{cortes/NUEVOS_vela/costo15}}",
+     "{{cortes/NUEVOS_vela/sin10}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Queda menos de un quinto del neto de DESC. La diferencia entre DESC y los meses nuevos tiene t 2,46: es la inflación por haber elegido la regla entre unas 80 variantes, o suerte, pero no un problema de datos.",
+  "Los datos son comparables: DESC, REP y HOLDOUT tienen parecidas operaciones por mes (41, 44 y 38), tamaño de movimiento, costo, stops y proporción de compras. Los meses DESC aislados, preparados igual que los nuevos, rinden como el resto de DESC o mejor.",
+  "Que 20 de 23 años de DESC fueran positivos no protegió: todos eran de los meses que eligieron la regla.",
+  "Cuenta de Trade The Pool de 100.000 con estos meses: 640 USD por año en todo el período y −403 desde 2020 (`CUENTAS_LEIDA.csv`), contra 2.639 en DESC. No se compra.",
+  "Rehecha con otro código, coincide en {{VERIFICACION.json#nuevos/en_comun}} de {{VERIFICACION.json#nuevos/motor}} operaciones nuevas, con diferencia máxima de {{VERIFICACION.json#nuevos/mayor_diferencia_pct}} %."
+ ],
+ "limites": [
+  "Potencia declarada: 0,99 con el efecto de DESC, 0,60 con la mitad, 0,21 con un cuarto. Se descarta un efecto como el de DESC; uno chico no.",
+  "Costo estimado, no medido. La lista de balances sólo tiene empresas que siguen cotizando.",
+  "REP compartía días con la ruptura con balance, ya leída."
+ ],
+ "frecuencia": "{{NUEVOS/ops_mes}} días y unas 40 operaciones por mes en REP y HOLDOUT; {{DESC/ops_mes}} días en DESC.",
+ "diagnostico": "una regla fija; sin elección de parámetros en esta campaña.",
+ "k68": "no aplica — acciones al contado; los días de división se sacan.",
+ "herramientas": [
+  "edgelab/sdk/regla_fija.py",
+  "docs/research/salto_vela_rep_holdout_20261227/leer.py",
+  "docs/research/salto_vela_rep_holdout_20261227/verificar.py",
+  "docs/research/salto_vela_rep_holdout_20261227/cuentas_nuevos.py"
+ ],
+ "factor": {
+  "id": "F-ACCIONES-SALTO-O-VELA-REP-HOLDOUT",
+  "estado": "NO_REPETIR",
+  "reemplaza": "F-ACCIONES-BALANCE-SALTO-O-VELA",
+  "factor": "Con balance recién presentado, a las 09:35: seguir el salto de más de 2,3 ATR, o la primera vela si presentó ayer; plana al cierre",
+  "efecto": "REP y HOLDOUT {{NUEVOS/neto}} % por día (p {{NUEVOS/p}}), un minuto tarde {{NUEVOS/neto_adverso}}, desde 2017 {{cortes/NUEVOS_desde2017/neto}}; DESC {{DESC/neto}}; sin balance {{NUEVOS/placebo_neto}}",
+  "donde": "Acciones de EE. UU. 2004-09 a 2026-03, los tres bloques leídos",
+  "siguiente": "No operar ni pulir: REP y HOLDOUT gastados"
+ },
+ "medido": "Salto o vela con balance en acciones, REP y HOLDOUT: no concluye, casi sin ganancia.",
+ "no_medido": [
+  "Operación en papel o en vivo."
+ ]
+}

@@ -1,0 +1,51 @@
+ventana,formula,t_par,t_impar,bruto_atr,costo_atr
+dia,delta20(delta3(media40(cierre_en_rango))),-3.2127,-2.8496,0.017,0.0393
+dia,delta20(delta40(media5(dia))),-2.7822,-3.0236,0.0171,0.0384
+dia,(cierre_en_rango - (abs_total / (noche si abs_total > 0))),-2.696,-2.2417,0.0116,0.0335
+dia,((delta20(ultima_hora) - delta20(tarde)) si signo(volumen) > 0),2.0946,3.221,0.013,0.028
+dia,"(media5(corr20(dia, noche)) - ((tarde * mecha_abajo) / (noche / mecha_abajo)))",2.0861,2.4077,0.0109,0.0334
+dia,signo(puesto40((mecha_arriba * volumen))),2.0736,2.1231,0.0088,0.0302
+dia,"(corr40(volumen, corr20(rango, rango)) - volumen)",-2.3733,-2.0544,0.0106,0.0381
+dia,"corr10((corr10(dia, abs_total) - signo(total)), cierre_en_rango)",-2.1759,-2.0396,0.0089,0.0388
+dia,((rango / (tarde - abs_total)) - abs_total),-2.2035,-2.0249,0.0105,0.0336
+dia,(abs_total - tarde),2.7966,1.999,0.0124,0.0337
+dia,(abs_total - tarde),2.7966,1.999,0.0124,0.0337
+dia,(cierre_en_rango - desvio2(media2(abs_total))),-2.0219,-1.9629,0.0104,0.0334
+dia,media5((signo(cierre_en_rango) / desvio2(rango))),-1.9326,-2.5474,0.0112,0.0392
+dia,(signo(puesto20(cierre_en_rango)) / (ultima_hora si desvio40(volumen) > 0)),-2.7847,-1.8994,0.0107,0.0337
+dia,((cierre_en_rango - mecha_abajo) * ((dia / mecha_abajo) / (primera_hora / dia))),2.0194,1.874,0.0097,0.0337
+dia,"atraso3(corr20(desvio2(mecha_arriba), (dia si dia > 0)))",2.2722,1.8394,0.0095,0.0387
+dia,((total / puesto20(ultima_hora)) si desvio10(atraso3(mecha_arriba)) > 0),-2.3307,-1.8287,0.0116,0.0338
+dia,(volumen / (primera_hora si (cierre_en_rango * rango) > 0)),1.8284,1.9887,0.008,0.034
+dia,"((puesto10(tarde) * corr10(dia, mecha_abajo)) / cierre_en_rango)",-2.3669,-1.8273,0.0097,0.0341
+dia,(delta3(media40(total)) si desvio10(atraso3(tarde)) > 0),-1.8171,-2.2045,0.0113,0.0389
+dia,"corr10(((dia - cierre_en_rango) / corr10(rango, primera_hora)), corr40(primera_hora, (volumen - rango)))",-2.3166,-1.8066,0.0088,0.0388
+dia,(((noche / cierre_en_rango) - (mecha_abajo - dia)) / (puesto20(mecha_arriba) si tarde > 0)),-2.5146,-1.7957,0.0119,0.0342
+dia,delta10(volumen),2.0622,1.7918,0.0103,0.0374
+dia,(delta40(dia) si puesto40(rango) > 0),-1.7625,-2.1645,0.0102,0.0289
+dia,desvio3(puesto10((abs_total - total))),2.2786,1.7126,0.0092,0.039
+noche_y_dia,puesto5((desvio10(volumen) - signo(abs_total))),2.4136,2.2155,0.0139,0.0325
+noche_y_dia,"((puesto10(tarde) * corr10(dia, mecha_abajo)) / cierre_en_rango)",-2.1425,-2.4237,0.0152,0.0341
+noche_y_dia,"corr10(dia, signo((total - abs_total)))",1.9191,1.9826,0.0126,0.0384
+noche_y_dia,(signo((volumen * tarde)) - ultima_hora),-1.8889,-2.0076,0.0128,0.0339
+noche_y_dia,puesto2((media3(abs_total) si ultima_hora > 0)),-2.6326,-1.8464,0.0161,0.0336
+noche_y_dia,desvio40(ultima_hora),1.8363,2.0143,0.0151,0.0366
+noche_y_dia,desvio40(ultima_hora),1.8363,2.0143,0.0151,0.0366
+noche_y_dia,media3((atraso40(total) si volumen > 0)),1.8189,3.4752,0.0216,0.0376
+noche_y_dia,"corr40((mecha_arriba - primera_hora), dia)",-2.6763,-1.7972,0.0156,0.0383
+noche_y_dia,(signo(puesto40(rango)) / mecha_arriba),-2.1973,-1.7934,0.0135,0.0335
+noche_y_dia,(abs_total / dia),-2.3583,-1.7827,0.0131,0.0338
+noche_y_dia,(abs_total / dia),-2.3583,-1.7827,0.0131,0.0338
+noche_y_dia,"corr40(cierre_en_rango, mecha_abajo)",-1.8361,-1.7517,0.0118,0.0384
+noche_y_dia,"corr40(cierre_en_rango, mecha_abajo)",-1.8361,-1.7517,0.0118,0.0384
+noche_y_dia,"desvio2(atraso2(corr10(rango, primera_hora)))",-1.7202,-1.7956,0.0114,0.0387
+noche_y_dia,"(signo(tarde) si atraso5(corr10(noche, volumen)) > 0)",-1.7192,-1.7533,0.0129,0.0334
+noche_y_dia,(media20((ultima_hora * total)) - signo(signo(total))),2.752,1.7118,0.0172,0.0337
+noche_y_dia,"corr10(cierre_en_rango, signo((cierre_en_rango si dia > 0)))",2.2437,1.7087,0.0123,0.0386
+noche_y_dia,"desvio40((corr10(dia, ultima_hora) * (total - mecha_arriba)))",2.348,1.7023,0.0138,0.0377
+noche_y_dia,desvio10(delta2(volumen)),2.1221,1.6783,0.0137,0.0386
+noche_y_dia,((media40(volumen) / signo(cierre_en_rango)) si noche > 0),-1.6759,-2.2578,0.0149,0.0332
+noche_y_dia,desvio10(volumen),2.2728,1.6655,0.0128,0.0385
+noche_y_dia,desvio10(volumen),2.2728,1.6655,0.0128,0.0385
+noche_y_dia,desvio10(volumen),2.2728,1.6655,0.0128,0.0385
+noche_y_dia,"puesto2(signo(corr40(ultima_hora, mecha_abajo)))",-1.6586,-2.8289,0.0165,0.0246

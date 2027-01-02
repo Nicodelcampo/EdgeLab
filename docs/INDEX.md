@@ -13,19 +13,21 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 
 | Area | Documentos |
 |---|---:|
-| `docs` | 129 |
+| `docs` | 131 |
 | `docs/amendments` | 6 |
 | `docs/audit` | 4 |
 | `docs/audits` | 63 |
 | `docs/autopilot` | 16 |
 | `docs/bridge` | 1 |
 | `docs/campaigns` | 9 |
-| `docs/cartera` | 4 |
+| `docs/cartera` | 5 |
 | `docs/data_catalog` | 11 |
 | `docs/decisions` | 1 |
+| `docs/estrategias` | 28 |
+| `docs/evidencia` | 1 |
 | `docs/forward` | 4 |
 | `docs/foundation` | 2 |
-| `docs/incidents` | 23 |
+| `docs/incidents` | 33 |
 | `docs/indicadores` | 1 |
 | `docs/infra` | 29 |
 | `docs/notion` | 2 |
@@ -33,8 +35,9 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | `docs/parity_coverage` | 13 |
 | `docs/predictions` | 8 |
 | `docs/referencias` | 2 |
-| `docs/research` | 2467 |
+| `docs/research` | 2918 |
 | `docs/spike_in` | 1 |
+| `docs/transferencias` | 8 |
 | `docs/validation` | 1 |
 | `raiz` | 13 |
 
@@ -103,7 +106,7 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 | AVZP2 | 10 | `AVZP2_RACIMO_REPLICA_ES_NQ_RESULTADOS_20261014.md` | 2026-10-14 | PROVISIONAL. Todo lo de esta acta se calculó sobre la release liquid_tick_v1 v3, |
 | PROPFIRM | 3 | `PROPFIRM_LUCID_REFERENCIAS_20261013.md` | 2026-10-13 | - |
 
-## Superados (9)
+## Superados (11)
 
 - `AUDITOR_START_HERE.md` — SUPERADO parcialmente por docs/research/HANDOFF_2026-10-14_DATOS_L2_Y_INTEGRACIO
 - `docs/BRANCH_REGISTRY_2026-08-24.md` — SUPERADO por git branch -r y por docs/research/INVENTARIO_LINEA_MAIN_20261014.md
@@ -114,6 +117,8 @@ Despues: `docs/RECURSOS_EDGELAB.md` (CLI/SDK/datasets) → `docs/MODULES.md` (mo
 - `docs/research/EDGEREPLICA_OOS_POST_PUBLICACION_PROTOCOLO_20261006.md` — SUPERADO 2026-10-06. Nico decidió tratar esto como exploración, sin custodia de 
 - `docs/research/PARIDAD_AVOLCLUSTERPOI_ESTADO_2026-09-02.md` — SUPERADO
 - `docs/research/cartera_lucid_20261125/RESULTADO.md` — RESULTADO (descriptivo de cuenta, plan PLAN.md con enmienda 1; no suma pruebas).
+- `docs/research/oro_picos_versiones_20261227/IDEAS.md` — SUPERADO
+- `docs/research/yen_en_cuenta_20261227/EXPLORACION.md` — EXPLORACION. No abrió HOLDOUT: de ese tramo sólo se contaron fechas.
 
 ## Documentos nuevos sin `Estado:` (0)
 

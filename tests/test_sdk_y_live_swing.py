@@ -122,3 +122,10 @@ def test_tope_conjunto_de_riesgo_ibs():
     assert sum(x["riesgo_usd"] for x in o[:2]) <= 1000.0 and o[0]["contratos"] == 2 and o[2]["riesgo_usd"] == 5000.0
     chico = [{"pata": "IBS_US2", "nocional_usd": 100.0, "riesgo_usd": 5.0}]
     assert limitar_riesgo_ibs(chico, 100000.0) == 1.0 and chico[0]["nocional_usd"] == 100.0
+
+
+def test_inventario_usa_la_carpeta_de_datos_declarada(tmp_path, monkeypatch):
+    (tmp_path / "m1nt8").mkdir(); (tmp_path / "m1nt8" / "ES.parquet").write_bytes(b"")
+    monkeypatch.setenv("EDGELAB_DATOS", str(tmp_path))
+    ids = {x["id"]: x for x in inventario_datos()}
+    assert ids["m1nt8_futuros_cme"]["existe"] and ids["m1nt8_futuros_cme"]["conteo_elementos"] == 1

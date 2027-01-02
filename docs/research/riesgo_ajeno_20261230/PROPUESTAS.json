@@ -1,0 +1,211 @@
+{
+ "pregunta": "¿Paga quedarse con el riesgo que otro quiere sacarse?",
+ "fichas": [
+  {
+   "id": "NOCHE_SIN_DUENO",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "18:05",
+    "hasta": "03:00",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "03:01",
+    "11:30"
+   ],
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "Con miedo, el que se cubre de noche le vende a un libro vacío. Quien le compra en Asia corre con el hueco hasta que abre Europa y pide descuento; lo cobra cuando vuelve la liquidez."
+  },
+  {
+   "id": "EUROPA_DESCARGA",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "03:00",
+    "hasta": "08:20",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "09:32",
+    "15:55"
+   ],
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "Los fondos europeos bajan riesgo de EE. UU. en su mañana sin esperar al contado. El que toma esa venta la carga hasta que abre Nueva York."
+  },
+  {
+   "id": "MEDIODIA_RUSSELL",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "09:31",
+    "hasta": "11:30",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "11:31",
+    "15:55"
+   ],
+   "mercados": [
+    "RTY",
+    "YM"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "En las chicas nadie quiere sostener inventario con miedo: el que compra la descarga de la mañana cobra más que en el S&P."
+  },
+  {
+   "id": "ANTES_DEL_CIERRE",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "09:31",
+    "hasta": "15:00",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "15:01",
+    "15:55"
+   ],
+   "mercados": [
+    "NQ",
+    "ES",
+    "RTY"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "Quien no puede dormir con la posición la suelta antes de las 15:00; el que la toma cobra por quedarse la última hora."
+  },
+  {
+   "id": "DOMINGO_CON_MIEDO",
+   "senal": "GAP_DOMINGO",
+   "parametros": {},
+   "ventana": [
+    "18:20",
+    "09:25"
+   ],
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "MIEDO",
+    "parametros": {
+     "desde": 20.0
+    }
+   },
+   "motivo": "El domingo a las 18:00 vende el que pasó dos días sin poder salir. El libro está vacío: quien le compra corre con todo lo que falte saber."
+  },
+  {
+   "id": "VIGILIA_IPC",
+   "senal": "PREDATO",
+   "parametros": {
+    "eventos": [
+     "CPI",
+     "PPI"
+    ],
+    "vix_sube": 1
+   },
+   "ventana": [
+    "18:05",
+    "08:25"
+   ],
+   "mercados": [
+    "ES",
+    "NQ",
+    "YM",
+    "RTY"
+   ],
+   "stop_atr": null,
+   "filtro": null,
+   "motivo": "Antes de la inflación, con el miedo en suba, los fondos se cubren y pagan por no estar. Quien compra la noche cobra esa espera y sale antes del dato."
+  },
+  {
+   "id": "ORO_DESCARGA",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "08:20",
+    "hasta": "11:00",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1
+   },
+   "ventana": [
+    "11:01",
+    "15:55"
+   ],
+   "mercados": [
+    "GC"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "VOLATILIDAD_PROPIA"
+   },
+   "motivo": "En la mañana los fondos descargan oro antes de que Londres se retire. Con el oro agitado, el que recibe esa venta queda sin a quién pasársela y pide descuento."
+  },
+  {
+   "id": "COBRE_HASTA_SHANGHAI",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "08:20",
+    "hasta": "13:00",
+    "lado": -1,
+    "percentil": 0.7,
+    "solo": 1,
+    "ayer": true
+   },
+   "ventana": [
+    "18:05",
+    "09:25"
+   ],
+   "mercados": [
+    "HG"
+   ],
+   "stop_atr": null,
+   "filtro": {
+    "senal": "VOLATILIDAD_PROPIA"
+   },
+   "motivo": "Quien compra la descarga de cobre de Nueva York la sostiene hasta que abre Shanghái, el comprador final. Con el cobre agitado esa espera se paga."
+  }
+ ]
+}

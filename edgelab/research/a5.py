@@ -7,11 +7,13 @@ Enmienda `docs/incidents/AMENDMENT_HOLDOUT-A5_2026-11-17.md`; primer uso `tools/
   diferencia(...)         celda − control con bootstrap por sesión (comparten sesiones y a veces eventos)
   calibrar_por_sesion     criterio de M1 contra ticks (`papel_m1_20261115/VALIDACION.md`, el de `atras_m1`)
   bh(ps, q)               Benjamini–Hochberg
+  exigir_sorteos(n, m, q) frena una prueba por azar cuyo p mínimo no alcanza la vara de la corrección
 Los eventos (sin retornos) se calculan de corrido en toda la ventana; los desenlaces de HOLDOUT/EMBARGO sólo con la apertura
 registrada (`holdout_ventanas.registrar_apertura`) y la reserva de LORD++.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from math import erfc, sqrt
 
 import numpy as np
@@ -21,9 +23,13 @@ VISIBLES = ("DESC", "REP")
 MIN_CORR, MIN_SES_COMUNES = 0.5, 30
 
 
+@lru_cache(maxsize=None)
+def _bloque(calcula, s: int): return calcula(s)          # el bloque de un día no cambia; la función va en la clave por si una prueba la reemplaza
+
+
 def bloques(ses) -> np.ndarray:
     from edgelab.holdout import a5_bloque
-    ses = np.asarray(ses); u = np.unique(ses); m = {int(s): a5_bloque(int(s)) for s in u}
+    ses = np.asarray(ses); u = np.unique(ses); m = {int(s): _bloque(a5_bloque, int(s)) for s in u}
     return np.array([m[int(s)] for s in ses])
 
 
@@ -60,6 +66,12 @@ def diferencia(ses_a, r_a, ses_b, r_b, B: int = 2000, seed: int = 7):
 def bh(ps, q: float):
     from edgelab.research.banco_eventos import bh as _bh
     return _bh(list(ps), q)
+
+
+def exigir_sorteos(sorteos: int, pruebas: int, q: float) -> None:
+    """El p mínimo de una prueba por azar es 1/(sorteos+1): si es mayor que q/pruebas, un hallazgo único no puede pasar la corrección por bueno que sea."""
+    if 1 / (sorteos + 1) > q / pruebas:
+        raise ValueError(f"faltan sorteos: con {sorteos} el p mínimo es {1 / (sorteos + 1):.5f} y la corrección sobre {pruebas} pruebas pide {q / pruebas:.5f}; hacen falta {int(np.ceil(pruebas / q)) - 1} o más")
 
 
 def calibrar_por_sesion(t: dict, m: dict) -> dict:

@@ -23,6 +23,29 @@ except ImportError:
 
 import pytest
 
+
+
+def _esconder_datos():
+    """Con EDGELAB_SIN_DATOS=1 los archivos de `data/` que no están en git no existen, igual que en el CI. El 2026-12-30 una prueba leía el oro local: pasaba acá y rompió el CI en tres subidas. Lo prende `tools/cierre.py`."""
+    import subprocess
+    from pathlib import Path
+    import pandas as pd
+    raiz = Path(__file__).resolve().parents[1]; datos = str(raiz / "data") + os.sep
+    subidos = subprocess.run(["git", "ls-files", "data"], cwd=raiz, capture_output=True, text=True).stdout.split("\n"); hay = {str(q) for f in subidos if f for q in (raiz / f, *(raiz / f).parents)}
+    falta = lambda x: isinstance(x, (str, os.PathLike)) and (r := os.path.abspath(os.fspath(x))).startswith(datos) and r not in hay
+
+    def envolver(f, malo):
+        def g(x, *a, **k): return malo(x) if falta(x) else f(x, *a, **k)
+        return g
+
+    def no_esta(x): raise FileNotFoundError(f"{x}: no está en git, en el CI no existe")
+    for n in ("exists", "is_file", "is_dir"): setattr(Path, n, envolver(getattr(Path, n), lambda x: False))
+    for n in ("exists", "isfile", "isdir"): setattr(os.path, n, envolver(getattr(os.path, n), lambda x: False))
+    for n in ("read_parquet", "read_csv"): setattr(pd, n, envolver(getattr(pd, n), no_esta))
+
+
+if os.environ.get("EDGELAB_SIN_DATOS") == "1": _esconder_datos()
+
 _SOLO_POSIX = ("research_ops",)                        # O_NOFOLLOW, descriptores de directorio, symlinks, mkfifo: diseño para el Debian
 
 

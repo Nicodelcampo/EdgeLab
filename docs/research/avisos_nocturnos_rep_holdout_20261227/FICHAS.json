@@ -1,0 +1,259 @@
+{
+ "IBS_SESION": {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": 1.5,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "ventana": [
+   "18:05",
+   "15:55"
+  ],
+  "senal": "IBS10",
+  "id": "IBS_SESION"
+ },
+ "PANICO": {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "tr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "ventana": [
+   "18:05",
+   "15:55"
+  ],
+  "senal": "PANICO",
+  "id": "PANICO"
+ },
+ "SKEW25": {
+  "parametros": {
+   "columna": "skew25"
+  },
+  "entrada": null,
+  "stop_atr": 1.5,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "senal": "OPCIONES",
+  "ventana": [
+   "18:30",
+   "16:35"
+  ],
+  "id": "SKEW25"
+ },
+ "PCR30": {
+  "parametros": {
+   "columna": "pcr_30"
+  },
+  "entrada": null,
+  "stop_atr": 1.5,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "senal": "OPCIONES",
+  "ventana": [
+   "18:30",
+   "16:35"
+  ],
+  "id": "PCR30"
+ },
+ "PRIMA_QQQ": {
+  "parametros": {
+   "columna": "qqq_prima",
+   "memoria": "serie"
+  },
+  "entrada": null,
+  "stop_atr": null,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "senal": "OPCIONES",
+  "ventana": [
+   "18:05",
+   "16:35"
+  ],
+  "id": "PRIMA_QQQ"
+ },
+ "TESTIMONIO": {
+  "parametros": {
+   "tipo": "fed_testimony",
+   "lado": 1
+  },
+  "entrada": null,
+  "stop_atr": 1.5,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "senal": "CALENDARIO_FLUJO",
+  "ventana": [
+   "18:30",
+   "16:35"
+  ],
+  "id": "TESTIMONIO"
+ },
+ "PRE_FOMC": {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": 1.5,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM"
+  ],
+  "senal": "PRE_FOMC",
+  "ventana": [
+   "18:30",
+   "13:55"
+  ],
+  "id": "PRE_FOMC"
+ },
+ "C2VZ": {
+  "parametros": {},
+  "entrada": null,
+  "stop_atr": 0.5,
+  "objetivo_r": null,
+  "condicion": null,
+  "unidad": "atr20",
+  "salida": "apertura",
+  "tolerancia": 15,
+  "relleno": "conservador",
+  "empalme": "excluye",
+  "salida_dias": null,
+  "costo": "fijo",
+  "contrato": "micro",
+  "zona": null,
+  "espera": 0,
+  "invertir": false,
+  "filtro": null,
+  "mercados": [
+   "ES",
+   "NQ",
+   "YM",
+   "RTY"
+  ],
+  "senal": "C2_VZ",
+  "ventana": [
+   "18:05",
+   "09:25"
+  ],
+  "id": "C2VZ"
+ }
+}

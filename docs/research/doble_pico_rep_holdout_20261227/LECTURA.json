@@ -1,0 +1,165 @@
+{
+ "titulo": "Doble pico en oro y plata: falla en REP y HOLDOUT",
+ "fecha": "2026-12-27",
+ "campania": "DOBLE_PICO_REP_HOLDOUT_20261227",
+ "familia": "DOBLE_PICO_METALES",
+ "veredicto": "EN_CONTRA: neto {{NUEVOS/neto}} R por día en REP y HOLDOUT (p {{NUEVOS/p}}) contra {{DESC/neto}} en DESC. LORD++ no rechaza. La regla se descarta.",
+ "gana": "No: {{NUEVOS/R_mes}} R por mes, Sharpe {{NUEVOS/sharpe}}, entre {{NUEVOS/ic90/0}} y {{NUEVOS/ic90/1}}.",
+ "de_donde": "El filtro no separa: las mismas noches sin doble pico dan {{NUEVOS/placebo_neto}} R, igual o mejor (p placebo {{NUEVOS/p_placebo}}).",
+ "tablas": [
+  {
+   "titulo": "En R por día (metales: por operación); decide sólo la primera fila",
+   "encabezado": [
+    "Corte",
+    "N",
+    "Bruto",
+    "Neto",
+    "t",
+    "5 min tarde",
+    "Costo adverso"
+   ],
+   "filas": [
+    [
+     "**REP y HOLDOUT (decide)**",
+     "{{cortes/NUEVOS/dias}}",
+     "{{cortes/NUEVOS/bruto}}",
+     "{{cortes/NUEVOS/neto}}",
+     "{{cortes/NUEVOS/t}}",
+     "{{cortes/NUEVOS/tarde}}",
+     "{{cortes/NUEVOS/adverso}}"
+    ],
+    [
+     "DESC",
+     "{{cortes/DESC/dias}}",
+     "{{cortes/DESC/bruto}}",
+     "{{cortes/DESC/neto}}",
+     "{{cortes/DESC/t}}",
+     "{{cortes/DESC/tarde}}",
+     "{{cortes/DESC/adverso}}"
+    ],
+    [
+     "REP",
+     "{{cortes/REP/dias}}",
+     "{{cortes/REP/bruto}}",
+     "{{cortes/REP/neto}}",
+     "{{cortes/REP/t}}",
+     "{{cortes/REP/tarde}}",
+     "{{cortes/REP/adverso}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{cortes/HOLDOUT/dias}}",
+     "{{cortes/HOLDOUT/bruto}}",
+     "{{cortes/HOLDOUT/neto}}",
+     "{{cortes/HOLDOUT/t}}",
+     "{{cortes/HOLDOUT/tarde}}",
+     "{{cortes/HOLDOUT/adverso}}"
+    ],
+    [
+     "Nuevos, oro",
+     "{{cortes/NUEVOS_oro/dias}}",
+     "{{cortes/NUEVOS_oro/bruto}}",
+     "{{cortes/NUEVOS_oro/neto}}",
+     "{{cortes/NUEVOS_oro/t}}",
+     "{{cortes/NUEVOS_oro/tarde}}",
+     "{{cortes/NUEVOS_oro/adverso}}"
+    ],
+    [
+     "Nuevos, oro desde Shanghái",
+     "{{cortes/NUEVOS_oro Shanghái/dias}}",
+     "{{cortes/NUEVOS_oro Shanghái/bruto}}",
+     "{{cortes/NUEVOS_oro Shanghái/neto}}",
+     "{{cortes/NUEVOS_oro Shanghái/t}}",
+     "{{cortes/NUEVOS_oro Shanghái/tarde}}",
+     "{{cortes/NUEVOS_oro Shanghái/adverso}}"
+    ],
+    [
+     "Nuevos, plata",
+     "{{cortes/NUEVOS_plata/dias}}",
+     "{{cortes/NUEVOS_plata/bruto}}",
+     "{{cortes/NUEVOS_plata/neto}}",
+     "{{cortes/NUEVOS_plata/t}}",
+     "{{cortes/NUEVOS_plata/tarde}}",
+     "{{cortes/NUEVOS_plata/adverso}}"
+    ],
+    [
+     "Nuevos hasta 2015",
+     "{{cortes/NUEVOS_hasta2015/dias}}",
+     "{{cortes/NUEVOS_hasta2015/bruto}}",
+     "{{cortes/NUEVOS_hasta2015/neto}}",
+     "{{cortes/NUEVOS_hasta2015/t}}",
+     "{{cortes/NUEVOS_hasta2015/tarde}}",
+     "{{cortes/NUEVOS_hasta2015/adverso}}"
+    ],
+    [
+     "Nuevos desde 2016",
+     "{{cortes/NUEVOS_desde2016/dias}}",
+     "{{cortes/NUEVOS_desde2016/bruto}}",
+     "{{cortes/NUEVOS_desde2016/neto}}",
+     "{{cortes/NUEVOS_desde2016/t}}",
+     "{{cortes/NUEVOS_desde2016/tarde}}",
+     "{{cortes/NUEVOS_desde2016/adverso}}"
+    ],
+    [
+     "Nuevos desde 2020",
+     "{{cortes/NUEVOS_desde2020/dias}}",
+     "{{cortes/NUEVOS_desde2020/bruto}}",
+     "{{cortes/NUEVOS_desde2020/neto}}",
+     "{{cortes/NUEVOS_desde2020/t}}",
+     "{{cortes/NUEVOS_desde2020/tarde}}",
+     "{{cortes/NUEVOS_desde2020/adverso}}"
+    ],
+    [
+     "Nuevos, comprar",
+     "{{cortes/NUEVOS_comprar/dias}}",
+     "{{cortes/NUEVOS_comprar/bruto}}",
+     "{{cortes/NUEVOS_comprar/neto}}",
+     "{{cortes/NUEVOS_comprar/t}}",
+     "{{cortes/NUEVOS_comprar/tarde}}",
+     "{{cortes/NUEVOS_comprar/adverso}}"
+    ],
+    [
+     "Nuevos, vender",
+     "{{cortes/NUEVOS_vender/dias}}",
+     "{{cortes/NUEVOS_vender/bruto}}",
+     "{{cortes/NUEVOS_vender/neto}}",
+     "{{cortes/NUEVOS_vender/t}}",
+     "{{cortes/NUEVOS_vender/tarde}}",
+     "{{cortes/NUEVOS_vender/adverso}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "El control previo la había aprobado: elegido en unos meses de DESC, el filtro ganaba en los otros, y p 0,0007 contra el azar. No alcanzó. Las dos mitades eran de DESC, donde ya se habían elegido la hora, el metal, el lado y la idea de los picos.",
+  "No es un problema de datos: REP y HOLDOUT tienen la misma cobertura, sesiones limpias y volatilidad que DESC.",
+  "En las 14 reglas principales que el repo llevó de DESC a REP o HOLDOUT queda, en la mediana, cerca de la mitad del efecto; en 3 queda negativo. La potencia hay que calcularla con la mitad del efecto, no con el de DESC.",
+  "Rehecha con otro código, coincide en {{VERIFICACION.json#nuevos/en_comun}} de {{VERIFICACION.json#nuevos/motor}} operaciones nuevas, con diferencia máxima de {{VERIFICACION.json#nuevos/mayor_diferencia_R}} R."
+ ],
+ "limites": [
+  "Potencia declarada: 0,97 con el efecto de DESC, 0,51 con la mitad y 0,24 con un cuarto. Un efecto chico no se descarta.",
+  "Los días del oro eran parte de los que ya leyó ORO_MADRUGADA sin filtro."
+ ],
+ "frecuencia": "{{NUEVOS/ops_mes}} días por mes en REP y HOLDOUT y {{DESC/ops_mes}} en DESC: por debajo del mínimo de 4, con excepción autorizada por Nico.",
+ "diagnostico": "una regla fija; sin elección de parámetros en esta campaña.",
+ "k68": "ajusta — matrices con el salto de contrato quitado; no se opera la sesión del empalme ni la siguiente.",
+ "herramientas": [
+  "edgelab/sdk/regla_fija.py",
+  "docs/research/doble_pico_rep_holdout_20261227/leer.py",
+  "docs/research/doble_pico_rep_holdout_20261227/control.py",
+  "docs/research/doble_pico_rep_holdout_20261227/verificar.py"
+ ],
+ "factor": {
+  "id": "F-DOBLE-PICO-REP-HOLDOUT",
+  "estado": "NO_REPETIR",
+  "reemplaza": "F-ORO-DOBLE-PICO",
+  "factor": "Oro y plata: seguir la noche sólo si hay picos de dos épocas a menos de 0,25 ATR por delante",
+  "efecto": "REP y HOLDOUT {{NUEVOS/neto}} R por día (p {{NUEVOS/p}}); sin doble pico {{NUEVOS/placebo_neto}}; DESC {{DESC/neto}}",
+  "donde": "GC y SI 2010-2026, los tres bloques leídos",
+  "siguiente": "Cerrar los picos como filtro de metales: REP y HOLDOUT gastados"
+ },
+ "medido": "Doble pico en oro y plata, REP y HOLDOUT: en contra.",
+ "no_medido": [
+  "Operación en papel o en vivo."
+ ]
+}

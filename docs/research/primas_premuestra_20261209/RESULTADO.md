@@ -41,3 +41,5 @@ dice que la canasta no depende de 2011–2026. La prueba que falta sigue siendo 
 
 Aporte al referente: la canasta de primas suma un tercer período no usado (2006–2010) con el mismo signo, sin abrir holdout ni esperar
 forward, y queda medido que las familias rotan entre períodos, así que lo operable es la canasta y no la familia ganadora del momento.
+
+> **Corrección 2026-12-30 (K77):** la familia de bonos y metales se midió con cinco fondos en vez de seis (faltaba DBC por un lector mal unido). En DESC eso mueve la canasta de 0,80 a 0,81. Esta cifra no se recalculó.

@@ -1154,6 +1154,17 @@
       "paths": [
         "edgelab/sdk/__init__.py",
         "edgelab/sdk/datos.py",
+        "edgelab/sdk/calendario_japon.py",
+        "edgelab/sdk/causa.py",
+        "edgelab/sdk/vecinas.py",
+        "edgelab/sdk/lectura_ops.py",
+        "edgelab/research/memoria_corta.py",
+        "edgelab/research/por_contenido.py",
+        "edgelab/research/panorama.py",
+        "edgelab/sdk/ya_leidas.py",
+        "edgelab/sdk/competencia.py",
+        "edgelab/sdk/salud_datos.py",
+        "edgelab/sdk/noticias_en_regla.py",
         "edgelab/sdk/stats.py",
         "edgelab/sdk/costos_swap.py",
         "edgelab/sdk/cartera.py",
@@ -1161,6 +1172,7 @@
         "edgelab/sdk/cierre_campana.py",
         "edgelab/sdk/regla_fija.py",
         "edgelab/sdk/indicadores.py",
+        "edgelab/sdk/ticks.py",
         "config/datasets_locales.json"
       ],
       "inputs": [
@@ -1181,7 +1193,8 @@
       "tests": [
         "tests/test_sdk_y_live_swing.py",
         "tests/test_cierre_campana.py",
-        "tests/test_regla_fija.py"
+        "tests/test_regla_fija.py",
+        "tests/test_sdk_ticks.py"
       ]
     },
     {
@@ -1302,7 +1315,12 @@
         "edgelab/live_swing/__init__.py",
         "edgelab/live_swing/senales.py",
         "edgelab/live_swing/sizing_boleta.py",
-        "tools/boleta_diaria_nucleo3p.py"
+        "edgelab/live_swing/ruptura_ny.py",
+        "edgelab/live_swing/devuelve_cierre.py",
+        "edgelab/live_swing/vivo.py",
+        "edgelab/live_swing/boleta_t.py",
+        "tools/boleta_diaria_nucleo3p.py",
+        "tools/boleta_t.py"
       ],
       "inputs": [
         "data/m1nt8",
@@ -1316,7 +1334,9 @@
       ],
       "doc": "docs/research/holdout_a6_div_ort_20261213/IMPLEMENTACION_VENUES_Y_SWAP.md",
       "tests": [
-        "tests/test_sdk_y_live_swing.py"
+        "tests/test_sdk_y_live_swing.py",
+        "tests/test_boleta_viva.py",
+        "tests/test_boleta_t.py"
       ]
     },
     {
@@ -1483,9 +1503,31 @@
       "paths": [
         "edgelab/sdk/fichas.py",
         "edgelab/sdk/senales.py",
+        "config/calendarios/bce.json",
         "edgelab/sdk/disparadores.py",
+        "edgelab/sdk/filtro_estado.py",
+        "edgelab/sdk/filtros.py",
+        "edgelab/sdk/piezas.py",
+        "edgelab/sdk/estrategias.py",
+        "edgelab/sdk/aporte.py",
+        "edgelab/sdk/en_cuenta.py",
+        "edgelab/sdk/variantes.py",
+        "edgelab/sdk/traslado.py",
+        "edgelab/propfirm/rotacion.py",
+        "edgelab/cli_piezas.py",
         "edgelab/sdk/cot.py",
-        "edgelab/sdk/opciones_qqq.py"
+        "edgelab/sdk/fed.py",
+        "edgelab/sdk/flujos_publicos.py",
+        "edgelab/sdk/china.py",
+        "edgelab/sdk/barrido.py",
+        "edgelab/sdk/campanas.py",
+        "edgelab/sdk/contexto_minuto.py",
+        "edgelab/sdk/tanda.py",
+        "edgelab/sdk/opciones_qqq.py",
+        "edgelab/sdk/funding.py",
+        "edgelab/sdk/pasado.py",
+        "edgelab/sdk/acciones_ar.py",
+        "edgelab/sdk/desvio.py"
       ],
       "inputs": [
         "docs/research/<lote>/FICHAS.json",
@@ -1502,7 +1544,10 @@
       "doc": "edgelab/sdk/fichas.py",
       "tests": [
         "tests/test_fichas.py",
-        "tests/test_disparadores.py"
+        "tests/test_disparadores.py",
+        "tests/test_filtros.py",
+        "tests/test_piezas.py",
+        "tests/test_variantes.py"
       ]
     },
     {
@@ -1526,6 +1571,30 @@
       "doc": "docs/FORJA.md",
       "tests": [
         "tests/test_forja.py"
+      ]
+    },
+    {
+      "id": "sinapsis",
+      "name": "Sinapsis: red que aprende de las corridas",
+      "layer": 6,
+      "status": "experimental",
+      "function": "Aprende de las operaciones guardadas en qué estados rinde cada estrategia; se examina y se apaga si reprueba.",
+      "paths": [
+        "edgelab/sinapsis"
+      ],
+      "inputs": [
+        "docs/research/*/OPS*.csv.gz",
+        "config/sinapsis.json"
+      ],
+      "outputs": [
+        "docs/sinapsis"
+      ],
+      "depends_on": [
+        "edgelab-sdk"
+      ],
+      "doc": "docs/SINAPSIS.md",
+      "tests": [
+        "tests/test_sinapsis.py"
       ]
     }
   ],

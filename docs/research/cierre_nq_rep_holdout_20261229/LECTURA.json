@@ -1,0 +1,197 @@
+{
+ "titulo": "Cierre del Nasdaq con VIX alto: afuera gana un tercio y no concluye",
+ "fecha": "2026-12-29",
+ "campania": "CIERRE_NQ_REP_HOLDOUT_20261229",
+ "familia": "CIERRE_NQ_CON_TENSION",
+ "veredicto": "NO_CONCLUYE: en REP y HOLDOUT juntos deja {{NUEVOS/neto}} USD netos por micro (p {{NUEVOS/p}}; se pedía 0,05), 36 % de lo que daba en DESC ({{DESC/neto}}). No se suma a T y ORB_NQ.",
+ "gana": "Poco y sin certeza: {{NUEVOS/neto}} USD por operación, t {{NUEVOS/t}}; {{NUEVOS/adverso}} con costo adverso y {{NUEVOS/sin_5_mejores}} sin las cinco mejores.",
+ "de_donde": "La tensión vuelve a separar para el mismo lado, sin alcanzar el corte: sin tensión pierde {{NUEVOS/sin_tension}}, diferencia {{NUEVOS/diferencia}} (p {{NUEVOS/p_diferencia}}; a igual año y tamaño, {{VERIFICACION.json#p_barajando_a_igual_anio_y_tamano}}).",
+ "tablas": [
+  {
+   "titulo": "USD netos por operación, un micro",
+   "encabezado": [
+    "Corte",
+    "Operaciones",
+    "Neto",
+    "t",
+    "p",
+    "Sin tensión",
+    "Diferencia",
+    "p de la diferencia"
+   ],
+   "filas": [
+    [
+     "REP y HOLDOUT desde 2020 (decide)",
+     "{{NUEVOS/ops}}",
+     "{{NUEVOS/neto}}",
+     "{{NUEVOS/t}}",
+     "{{NUEVOS/p}}",
+     "{{NUEVOS/sin_tension}}",
+     "{{NUEVOS/diferencia}}",
+     "{{NUEVOS/p_diferencia}}"
+    ],
+    [
+     "REP",
+     "{{REP/ops}}",
+     "{{REP/neto}}",
+     "{{REP/t}}",
+     "{{REP/p}}",
+     "{{REP/sin_tension}}",
+     "{{REP/diferencia}}",
+     "{{REP/p_diferencia}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/ops}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/t}}",
+     "{{HOLDOUT/p}}",
+     "{{HOLDOUT/sin_tension}}",
+     "{{HOLDOUT/diferencia}}",
+     "{{HOLDOUT/p_diferencia}}"
+    ],
+    [
+     "DESC (donde se encontró)",
+     "{{DESC/ops}}",
+     "{{DESC/neto}}",
+     "{{DESC/t}}",
+     "{{DESC/p}}",
+     "{{DESC/sin_tension}}",
+     "{{DESC/diferencia}}",
+     "{{DESC/p_diferencia}}"
+    ],
+    [
+     "Nuevos, 2020-2022",
+     "{{de_2020_a_2022/ops}}",
+     "{{de_2020_a_2022/neto}}",
+     "{{de_2020_a_2022/t}}",
+     "{{de_2020_a_2022/p}}",
+     "{{de_2020_a_2022/sin_tension}}",
+     "{{de_2020_a_2022/diferencia}}",
+     "{{de_2020_a_2022/p_diferencia}}"
+    ],
+    [
+     "Nuevos, desde 2023",
+     "{{desde_2023/ops}}",
+     "{{desde_2023/neto}}",
+     "{{desde_2023/t}}",
+     "{{desde_2023/p}}",
+     "{{desde_2023/sin_tension}}",
+     "{{desde_2023/diferencia}}",
+     "{{desde_2023/p_diferencia}}"
+    ],
+    [
+     "Nuevos, 2012-2019",
+     "{{antes_2020/ops}}",
+     "{{antes_2020/neto}}",
+     "{{antes_2020/t}}",
+     "{{antes_2020/p}}",
+     "{{antes_2020/sin_tension}}",
+     "{{antes_2020/diferencia}}",
+     "{{antes_2020/p_diferencia}}"
+    ],
+    [
+     "Nuevos, compras",
+     "{{compras/ops}}",
+     "{{compras/neto}}",
+     "{{compras/t}}",
+     "{{compras/p}}",
+     "{{compras/sin_tension}}",
+     "{{compras/diferencia}}",
+     "{{compras/p_diferencia}}"
+    ],
+    [
+     "Nuevos, ventas",
+     "{{ventas/ops}}",
+     "{{ventas/neto}}",
+     "{{ventas/t}}",
+     "{{ventas/p}}",
+     "{{ventas/sin_tension}}",
+     "{{ventas/diferencia}}",
+     "{{ventas/p_diferencia}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Por año, REP y HOLDOUT",
+   "encabezado": [
+    "Año",
+    "Operaciones",
+    "Neto"
+   ],
+   "filas": [
+    [
+     "2020",
+     "{{por_anio/2020/ops}}",
+     "{{por_anio/2020/neto}}"
+    ],
+    [
+     "2021",
+     "{{por_anio/2021/ops}}",
+     "{{por_anio/2021/neto}}"
+    ],
+    [
+     "2022",
+     "{{por_anio/2022/ops}}",
+     "{{por_anio/2022/neto}}"
+    ],
+    [
+     "2023",
+     "{{por_anio/2023/ops}}",
+     "{{por_anio/2023/neto}}"
+    ],
+    [
+     "2024",
+     "{{por_anio/2024/ops}}",
+     "{{por_anio/2024/neto}}"
+    ],
+    [
+     "2025",
+     "{{por_anio/2025/ops}}",
+     "{{por_anio/2025/neto}}"
+    ],
+    [
+     "2026",
+     "{{por_anio/2026/ops}}",
+     "{{por_anio/2026/neto}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Desde 2023 fuera de DESC no gana ({{desde_2023/neto}} USD, {{desde_2023/ops}} operaciones): casi todo lo ganado es de 2020 y principios de 2021.",
+  "En DESC las ventas ganaban casi el triple que las compras; afuera es al revés ({{ventas/neto}} contra {{compras/neto}}). Ese reparto era ruido.",
+  "Al lado de T y ORB_NQ, en los mismos meses: de 832 a 889 USD por mes y Sharpe de 2,32 a 2,38. Descontadas las dos quedan 7,07 USD por operación, t 0,9.",
+  "Medida en rangos diarios en vez de USD conserva más (0,0217 contra 0,0330; t 1,8). La unidad escrita antes era USD: no cambia la decisión.",
+  "El verificador, desde velas y VIX crudos, da las mismas operaciones y el mismo neto."
+ ],
+ "limites": [
+  "Hubo 236 operaciones y no las 285 esperadas: menos días con VIX alto en esos meses. La potencia real fue algo menor que la declarada.",
+  "Con la mitad de la ventaja, el plan daba 51 % de chance de no concluir: esto no prueba que valga cero, prueba que no alcanza para operarla.",
+  "La suma con T y ORB_NQ es descriptiva: las dos ya se habían leído en estos meses."
+ ],
+ "frecuencia": "{{NUEVOS/ops}} operaciones en 35 meses de REP y HOLDOUT: 6,7 por mes.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — la sesión de un empalme y la siguiente.",
+ "herramientas": [
+  "docs/research/cierre_nq_rep_holdout_20261229/leer.py",
+  "docs/research/cierre_nq_rep_holdout_20261229/verificar.py"
+ ],
+ "factor": {
+  "id": "F-CIERRE-NQ-CON-TENSION-REP-HOLDOUT-NO-CONCLUYE",
+  "estado": "NO_REPETIR",
+  "factor": "Seguir al Nasdaq de 15:02 a 15:55 para el lado del día cuando el VIX previo cerró sobre 22 o VIX9D sobre VIX",
+  "efecto": "REP y HOLDOUT desde 2020: {{NUEVOS/ops}} operaciones, {{NUEVOS/neto}} USD netos por micro (p {{NUEVOS/p}}), 36 % de DESC; sin tensión {{NUEVOS/sin_tension}}. Desde 2023 {{desde_2023/neto}}. Al lado de T y ORB_NQ suma 57 USD por mes",
+  "donde": "NQ; REP y HOLDOUT gastados para esta regla",
+  "siguiente": "No operarla ni ajustar nivel u hora sobre estos meses. El signo de la tensión se repite: sirve como contexto, no como regla sola",
+  "evidencia": [
+   "docs/research/cierre_nq_con_tension_20261229/EXPLORACION.md"
+  ],
+  "reemplaza": "F-CIERRE-NQ-CON-TENSION-SUMA-A-T-Y-ORB"
+ },
+ "medido": "Cierre del Nasdaq con VIX alto en REP y HOLDOUT: +8,46 USD por micro (DESC +23,36), p 0,15; no concluye.",
+ "no_medido": [
+  "Último holdout (desde el 2026-10-01): sellado hasta que Nico lo diga.",
+  "Otros niveles, horas o mercados: no se miden sobre estos datos."
+ ]
+}

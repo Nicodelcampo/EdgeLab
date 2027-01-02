@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Frena la subida si los índices generados están viejos o sin commitear: es lo primero que falla en el CI (pasó el 2026-12-29).
+# Se activa una vez por copia: git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 0
+py=""; for p in .venv/bin/python .venv/Scripts/python.exe; do [ -x "$p" ] && py="$p" && break; done
+[ -n "$py" ] || { echo "pre-push: no hay .venv, no se revisan los índices"; exit 0; }
+if ! PYTHONUTF8=1 "$py" tools/indices.py --check; then echo "SUBIDA FRENADA: correr tools/indices.py --write y commitear"; exit 1; fi
+if ! git diff --quiet HEAD -- docs/INDEX.md docs/INDEX.csv; then echo "SUBIDA FRENADA: los índices están al día pero sin commitear"; exit 1; fi

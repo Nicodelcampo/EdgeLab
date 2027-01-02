@@ -1,0 +1,23 @@
+control,regla,diferencia,p_corrida,n
+base,T,0.0337,0.0471,1734
+base,ORB_NQ,0.0394,0.0218,1545
+base,RUPTURA_PREVIA,0.0249,0.1632,1155
+ventana 52 semanas,ORB_NQ,0.0252,0.116,1658
+ventana 104 semanas,ORB_NQ,0.0358,0.0409,1602
+ventana 208 semanas,ORB_NQ,0.043,0.0167,1493
+corte 0.2,ORB_NQ,0.032,0.0966,1545
+corte 0.25,ORB_NQ,0.041,0.0368,1545
+corte 0.4,ORB_NQ,0.0493,0.0069,1545
+corte 0.5,ORB_NQ,0.039,0.0115,1545
+placebo: gestores de activos en NQ,ORB_NQ,-0.0147,0.8023,1545
+placebo: fondos en ES,ORB_NQ,0.0149,0.2506,1545
+placebo: fondos en YM,ORB_NQ,0.0062,0.4023,1545
+placebo: fondos en RTY,ORB_NQ,-0.0096,0.723,1545
+placebo: fondos en GC,ORB_NQ,-0.0183,0.7609,1545
+placebo: fondos en 6E,ORB_NQ,-0.0177,0.8276,1545
+tercio 0.00-0.33,ORB_NQ,0.0529,,577
+tercio 0.33-0.67,ORB_NQ,0.0604,,416
+tercio 0.67-1.01,ORB_NQ,0.0092,,542
+Sharpe anual tamaño parejo,ORB_NQ,1.0943,,1545
+Sharpe anual con doble en atrapa,ORB_NQ,1.1228,,1545
+Sharpe anual con mitad en acompaña,ORB_NQ,1.2027,,1545

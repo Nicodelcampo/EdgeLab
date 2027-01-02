@@ -164,12 +164,21 @@ def alfa_a6(i_lectura: int, alfa: float | None = None) -> float:
     return float(A6_ALFA_BASE if alfa is None else alfa) / 2 ** (int(i_lectura) - 1)
 
 
+def excepcion_firmada(ruta: str | None, familia: str, cid: str) -> bool:
+    """True si `ruta` (relativa al repo) es una excepción firmada por Nico para ESA familia y ESE cid. No sirve para otra lectura."""
+    if not ruta: return False
+    f = Path(__file__).resolve().parents[2] / ruta
+    t = f.read_text(encoding="utf-8") if f.exists() else ""
+    return "Estado: VIGENTE — FIRMADA por Nico" in t and f"familia: `{familia}`" in t and f"cid: `{cid}`" in t
+
+
 def registrar_apertura_a6(familia: str, cid: str, desde: int, n_fijo: int, *, plan: dict, ancestros: tuple = (),
                           motivo_k: str | None = None, informativa: bool = False, libro: Path | None = None,
-                          errores: Path | None = None, ahora=None) -> dict:
+                          errores: Path | None = None, ahora=None, excepcion: str | None = None) -> dict:
     """Registra una lectura bajo A6 ANTES de calcular. Primera lectura: sólo si `informativa` (A6-2; si no, `registrar_apertura`).
     Relectura (hay lecturas previas en la familia o sus ancestros): exige `motivo_k` registrado en `errores_afectados.json` con la
-    familia (o un ancestro) en `familias`, a lo sumo A6_RELECTURAS_MAX relecturas, y `plan['alfa']` ≤ α / 2^(i-1)."""
+    familia (o un ancestro) en `familias`, a lo sumo A6_RELECTURAS_MAX relecturas, y `plan['alfa']` ≤ α / 2^(i-1).
+    `excepcion`: documento firmado por Nico para una familia y un cid; reemplaza sólo al `motivo_k`, no al tope ni al α."""
     libro = LIBRO if libro is None else libro
     errores = ERRORES_AFECTADOS if errores is None else errores
     if any(r["cid"] == cid for r in aperturas_vigentes(familia, libro)):
@@ -182,7 +191,7 @@ def registrar_apertura_a6(familia: str, cid: str, desde: int, n_fijo: int, *, pl
         import json as _j
         reg = _j.loads(Path(errores).read_text(encoding="utf-8")) if Path(errores).exists() else {}
         k = reg.get(motivo_k or "", {})
-        if not k or not set(k.get("familias", [])) & {familia, *ancestros}:
+        if not excepcion_firmada(excepcion, familia, cid) and (not k or not set(k.get("familias", [])) & {familia, *ancestros}):
             raise ValueError(f"{familia}: relectura sin un K de errores_afectados.json que afecte a la familia (A6-1); motivo {motivo_k!r}")
     elif not informativa:
         raise ValueError(f"{familia}: primera lectura sin potencia: usar registrar_apertura (E8) o declararla informativa (A6-2)")
@@ -193,7 +202,8 @@ def registrar_apertura_a6(familia: str, cid: str, desde: int, n_fijo: int, *, pl
     row = dict(tipo="apertura", familia=familia, cid=cid, desde=int(desde), n_fijo=int(n_fijo), ts=ahora or time.time(),
                plan={k: v for k, v in plan.items() if k != "problemas"},
                a6=dict(lectura=i, motivo_k=motivo_k, informativa=bool(informativa), ancestros=list(ancestros),
-                       h_extra=round(A6_H_POR_RELECTURA * (i - 1), 3), problemas_aceptados=list(plan.get("problemas", []))))
+                       h_extra=round(A6_H_POR_RELECTURA * (i - 1), 3), problemas_aceptados=list(plan.get("problemas", [])),
+                       **({"excepcion": excepcion} if excepcion else {})))
     Path(libro).parent.mkdir(parents=True, exist_ok=True)
     with Path(libro).open("a", encoding="utf-8", newline="\n") as f: f.write(json.dumps(row, ensure_ascii=False) + "\n")
     return row

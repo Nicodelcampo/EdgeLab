@@ -3,7 +3,7 @@
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup|resume|clear",
+        "matcher": "startup|resume|clear|compact",
         "hooks": [
           {
             "type": "command",
@@ -11,6 +11,27 @@
             "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; export PYTHONUTF8=1 PYTHONIOENCODING=utf-8; for p in .venv/Scripts/python.exe .venv/Scripts/python .venv/bin/python E:/EdgeLab/.venv/Scripts/python.exe python3 python; do [ -x \"$p\" ] || command -v \"$p\" >/dev/null 2>&1 || continue; echo '[python -m edgelab inicio, corrido por el hook de sesion]'; \"$p\" -m edgelab inicio 2>/dev/null || echo 'inicio no pudo correr: ejecutalo a mano con python -m edgelab inicio'; exit 0; done; echo 'EdgeLab: no hay Python para correr inicio'; exit 0",
             "timeout": 60,
             "statusMessage": "EdgeLab: estado del proyecto"
+          },
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; export PYTHONUTF8=1 PYTHONIOENCODING=utf-8; for p in .venv/Scripts/python.exe .venv/Scripts/python .venv/bin/python E:/EdgeLab/.venv/Scripts/python.exe python3 python; do [ -x \"$p\" ] || command -v \"$p\" >/dev/null 2>&1 || continue; \"$p\" tools/panorama.py --parte estrategias 2>/dev/null || echo \"leer docs/PANORAMA.md\"; exit 0; done; exit 0",
+            "timeout": 20,
+            "statusMessage": "EdgeLab: panorama, estrategias"
+          },
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; export PYTHONUTF8=1 PYTHONIOENCODING=utf-8; for p in .venv/Scripts/python.exe .venv/Scripts/python .venv/bin/python E:/EdgeLab/.venv/Scripts/python.exe python3 python; do [ -x \"$p\" ] || command -v \"$p\" >/dev/null 2>&1 || continue; \"$p\" tools/panorama.py --parte datos 2>/dev/null || echo \"leer docs/PANORAMA.md\"; exit 0; done; exit 0",
+            "timeout": 20,
+            "statusMessage": "EdgeLab: panorama, datos"
+          },
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; export PYTHONUTF8=1 PYTHONIOENCODING=utf-8; for p in .venv/Scripts/python.exe .venv/Scripts/python .venv/bin/python E:/EdgeLab/.venv/Scripts/python.exe python3 python; do [ -x \"$p\" ] || command -v \"$p\" >/dev/null 2>&1 || continue; \"$p\" tools/panorama.py --parte probado 2>/dev/null || echo \"leer docs/PANORAMA.md\"; exit 0; done; exit 0",
+            "timeout": 20,
+            "statusMessage": "EdgeLab: panorama, ya probado"
           }
         ]
       }
@@ -38,6 +59,19 @@
             "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; export PYTHONUTF8=1 PYTHONIOENCODING=utf-8; for p in .venv/Scripts/python.exe .venv/Scripts/python .venv/bin/python E:/EdgeLab/.venv/Scripts/python.exe python3 python; do [ -x \"$p\" ] || command -v \"$p\" >/dev/null 2>&1 || continue; exec \"$p\" -m edgelab sueltos --gancho; done; exit 0",
             "timeout": 20,
             "statusMessage": "EdgeLab: corridas sin cerrar"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" || exit 0; export PYTHONUTF8=1 PYTHONIOENCODING=utf-8; for p in .venv/Scripts/python.exe .venv/Scripts/python .venv/bin/python E:/EdgeLab/.venv/Scripts/python.exe python3 python; do [ -x \"$p\" ] || command -v \"$p\" >/dev/null 2>&1 || continue; exec \"$p\" tools/enfoque.py UserPromptSubmit; done; exit 0",
+            "timeout": 10,
+            "statusMessage": "EdgeLab: enfoque de Nico"
           }
         ]
       }

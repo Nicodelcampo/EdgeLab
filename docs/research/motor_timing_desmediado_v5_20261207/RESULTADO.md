@@ -37,3 +37,5 @@ Criterio causal en `DESC`: `Sh > 0,15`, `Sh_2x > 0`, `|corr_cola_izq_5%| <= 0,25
 - **`FAM_MOTOR_TIMING_DESM_NO_EQ` (`10`):** `RSI2_S__NG` (`t=2.1`), `PB_SMA20_L__TLT` (`t=2.07`), `HIGHVOL_MR_S__NG` (`t=2.01`), `EMA20_100_LS__SHY` (`t=1.95`), `TSMOM126_LS__SI` (`t=1.92`), `TSMOM126_LS__GLD` (`t=1.91`), `RSI5_S__IEF` (`t=1.88`), `TSMOM126_LS__GC` (`t=1.87`), `NR_BO_LS__ZN` (`t=1.8`), `TOM_L__HYG` (`t=1.62`).
 
 **Aporte al referente:** somete a prueba empírica la hipótesis abierta de `MOTOR_V3` operando la señal desmediada causal (`pos - E_causal[pos]`) al ~`100%` de participación diaria sobre `42` series D1 (`veredicto=NO_CONFIRMA`).
+
+> **Corrección 2026-12-30 (K77):** el motor pedía 44 series y corrió 42: faltaban DBC e IEI por el lector. No se remidió; el veredicto era NO_CONFIRMA.

@@ -7,6 +7,8 @@ import re
 import sys
 from pathlib import Path
 
+from edgelab.research.por_contenido import analizar
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "config/imports_baseline.json"
 ALIAS = {"pyyaml": "yaml", "scikit-learn": "sklearn", "python-dateutil": "dateutil", "beautifulsoup4": "bs4", "pillow": "PIL",
@@ -23,22 +25,29 @@ def permitidos() -> set:
     return p
 
 
-def imports() -> set:
-    """(archivo, módulo de primer nivel) de edgelab/ y tools/ (sin kernels generados ni dependencias opcionales en try/except)."""
-    out = set()
+def _de_texto(texto: str) -> list:
+    """Módulos de primer nivel que importa un archivo, sin las dependencias opcionales en try/except."""
+    try: tree = ast.parse(texto)
+    except SyntaxError: return []
+    opcionales = {id(n) for t in ast.walk(tree) if isinstance(t, ast.Try) for b in t.body for n in ast.walk(b)}; q = set()
+    for n in ast.walk(tree):
+        if id(n) in opcionales: continue
+        if isinstance(n, ast.Import): q |= {a.name.split(".")[0] for a in n.names}
+        elif isinstance(n, ast.ImportFrom) and not n.level and n.module: q.add(n.module.split(".")[0])
+    return sorted(q)
+
+
+def _archivos():
     for f in list((ROOT / "edgelab").rglob("*.py")) + list((ROOT / "tools").rglob("*.py")):
         rel = f.relative_to(ROOT).as_posix()
         if "/kernel_" in rel or "/tablas/" in rel or "_pkg_kernel" in rel: continue
-        try: tree = ast.parse(f.read_text(encoding="utf-8-sig"))
-        except (SyntaxError, UnicodeDecodeError): continue
-        opcionales = {id(n) for t in ast.walk(tree) if isinstance(t, ast.Try) for b in t.body for n in ast.walk(b)}
-        for n in ast.walk(tree):
-            if id(n) in opcionales: continue
-            if isinstance(n, ast.Import): mods = [a.name for a in n.names]
-            elif isinstance(n, ast.ImportFrom) and not n.level and n.module: mods = [n.module]
-            else: continue
-            for m in mods: out.add((rel, m.split(".")[0]))
-    return out
+        try: yield rel, f.read_text(encoding="utf-8-sig")
+        except UnicodeDecodeError: continue
+
+
+def imports() -> set:
+    """(archivo, módulo de primer nivel) de edgelab/ y tools/ (sin kernels generados ni dependencias opcionales en try/except)."""
+    return {(rel, m) for rel, q in analizar("imports_lock", _archivos(), _de_texto, Path(__file__)).items() for m in q}
 
 
 def faltantes() -> list:

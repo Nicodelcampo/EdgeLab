@@ -36,6 +36,8 @@ import subprocess
 from collections import defaultdict, deque
 from pathlib import Path
 
+from edgelab.research.por_contenido import analizar
+
 ROOT = Path(__file__).resolve().parents[2]
 RESEARCH = "docs/research"
 ERRORES = "config/errores_afectados.json"
@@ -74,27 +76,24 @@ def _modulo_a_ruta(mod: str, root: Path, desde: Path | None = None) -> str | Non
     return None
 
 
-def imports_locales(ruta: str, root: Path | None = None) -> set[str]:
-    """Archivos del repo que `ruta` importa (directo). Un archivo que no parsea no aporta aristas (se informa en `grafo`)."""
-    root = ROOT if root is None else root
-    f = root / ruta
-    try:
-        arbol = ast.parse(f.read_text(encoding="utf-8", errors="ignore"))
-    except (SyntaxError, ValueError):
-        return set()
-    out: set[str] = set()
+def _importados(texto: str) -> list[str]:
+    """Los módulos que nombra un archivo, sin mirar si existen. Uno que no parsea no aporta aristas (se informa en `grafo`)."""
+    try: arbol = ast.parse(texto)
+    except (SyntaxError, ValueError): return []
+    q: list[str] = []
     for n in ast.walk(arbol):
-        mods: list[str] = []
-        if isinstance(n, ast.Import):
-            mods = [a.name for a in n.names]
-        elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0:
-            mods = [n.module] + [f"{n.module}.{a.name}" for a in n.names]
-        for m in mods:
-            if m.split(".")[0] in ("edgelab", "tools") or (f.parent.name == "tools" and "." not in m):
-                r = _modulo_a_ruta(m, root, desde=f)
-                if r and r != ruta:
-                    out.add(r)
-    return out
+        if isinstance(n, ast.Import): q += [a.name for a in n.names]
+        elif isinstance(n, ast.ImportFrom) and n.module and n.level == 0: q += [n.module] + [f"{n.module}.{a.name}" for a in n.names]
+    return list(dict.fromkeys(q))
+
+
+def _resolver(ruta: str, mods: list[str], root: Path) -> set[str]:
+    f = root / ruta; r = {_modulo_a_ruta(m, root, desde=f) for m in mods if m.split(".")[0] in ("edgelab", "tools") or (f.parent.name == "tools" and "." not in m)}; return {x for x in r if x and x != ruta}
+
+
+def imports_locales(ruta: str, root: Path | None = None) -> set[str]:
+    """Archivos del repo que `ruta` importa (directo)."""
+    root = ROOT if root is None else root; return _resolver(ruta, _importados((root / ruta).read_text(encoding="utf-8", errors="ignore")), root)
 
 
 def cierre_codigo(rutas: set[str], root: Path | None = None, cache: dict | None = None) -> set[str]:
@@ -106,7 +105,7 @@ def cierre_codigo(rutas: set[str], root: Path | None = None, cache: dict | None 
         if r in vistos or not (root / r).is_file():
             continue
         vistos.add(r)
-        if r not in cache:
+        if r not in cache and not isinstance(cache, _Perezoso):
             cache[r] = imports_locales(r, root)
         cola.extend(sorted(cache[r] - vistos))
     return vistos
@@ -145,36 +144,48 @@ def corredores_por_nombre(carpeta: str, root: Path | None = None) -> set[str]:
     return {c for c in cands if (root / c).is_file()}
 
 
-def dependencias_directas(carpeta: str, root: Path | None = None, todas: set[str] | None = None) -> dict:
-    """Lo que una carpeta de resultado cita: código (sin cierre), datos y otras carpetas de resultado."""
-    root = ROOT if root is None else root
-    d = root / RESEARCH / carpeta
-    t = _textos(d)
-    codigo = {c for c in RX_CODIGO.findall(t) if (root / c).is_file()} | corredores_por_nombre(carpeta, root)
-    for m in RX_MODULO.findall(t):
+def _citas(t: str, nombres: list[str]) -> dict[str, list[str]]:
+    """Lo que un texto nombra: código, módulos, datos y carpetas, sin mirar si existen."""
+    u = lambda rx: list(dict.fromkeys(rx.findall(t))); return dict(codigo=u(RX_CODIGO), modulos=u(RX_MODULO), kaggle=u(RX_KAGGLE), cache=u(RX_CACHE), carpetas=u(RX_CARPETA), nombres=[n for n in nombres if re.search(rf"\b{n}\b", t)])
+
+
+def _dependencias(carpeta: str, root: Path, todas: set[str], ci: dict[str, list[str]], ds: dict[str, str]) -> dict:
+    codigo = {c for c in ci["codigo"] if (root / c).is_file()} | corredores_por_nombre(carpeta, root)
+    for m in ci["modulos"]:
         while m.count(".") >= 1:
             r = _modulo_a_ruta(m, root)
             if r:
                 codigo.add(r)
                 break
             m = m.rsplit(".", 1)[0]
-    ds = _datasets_conocidos(root)
-    datos = {f"kaggle:{s}" for s in RX_KAGGLE.findall(t)}
-    datos |= {f"kaggle:{slug}" for nombre, slug in ds.items() if re.search(rf"\b{nombre}\b", t)}
-    datos |= {f"cache:{c}" for c in RX_CACHE.findall(t)}
-    todas = set(carpetas_resultado(root)) if todas is None else todas
-    citas = {c for c in RX_CARPETA.findall(t) if c in todas and c != carpeta}
-    return dict(codigo=sorted(codigo), datos=sorted(datos), resultados=sorted(citas))
+    datos = {f"kaggle:{s}" for s in ci["kaggle"]} | {f"kaggle:{ds[n]}" for n in ci["nombres"]} | {f"cache:{c}" for c in ci["cache"]}
+    return dict(codigo=sorted(codigo), datos=sorted(datos), resultados=sorted({c for c in ci["carpetas"] if c in todas and c != carpeta}))
+
+
+def dependencias_directas(carpeta: str, root: Path | None = None, todas: set[str] | None = None) -> dict:
+    """Lo que una carpeta de resultado cita: código (sin cierre), datos y otras carpetas de resultado."""
+    root = ROOT if root is None else root; ds = _datasets_conocidos(root); return _dependencias(carpeta, root, set(carpetas_resultado(root)) if todas is None else todas, _citas(_textos(root / RESEARCH / carpeta), list(ds)), ds)
+
+
+class _Perezoso(dict):
+    """Diccionario que calcula lo que falta la primera vez que se pide."""
+
+    def __init__(self, calcula) -> None: super().__init__(); self.calcula = calcula
+
+    def __missing__(self, k): self[k] = self.calcula(k); return self[k]
 
 
 def grafo(root: Path | None = None) -> dict:
     """{carpeta: {codigo (cierre transitivo), codigo_citado, datos, resultados}} para todas las carpetas con RESULTADO."""
     root = ROOT if root is None else root
-    todas = set(carpetas_resultado(root))
-    cache: dict = {}
+    todas = set(carpetas_resultado(root)); ds = _datasets_conocidos(root); aqui = Path(__file__)
+    citas = analizar("grafo_citas", ((c, _textos(root / RESEARCH / c)) for c in sorted(todas)), lambda t: _citas(t, list(ds)), aqui, json.dumps(ds, sort_keys=True), root)
+    py = [_rel(p, root) for r in ("edgelab", "tools") if (root / r).is_dir() for p in sorted((root / r).rglob("*.py"))]
+    mods = analizar("grafo_imports", ((r, (root / r).read_text(encoding="utf-8", errors="ignore")) for r in py), _importados, aqui, raiz=root)
+    cache: dict = _Perezoso(lambda r: _resolver(r, mods[r], root) if r in mods else imports_locales(r, root))
     g = {}
     for c in sorted(todas):
-        dd = dependencias_directas(c, root, todas)
+        dd = _dependencias(c, root, todas, citas[c], ds)
         g[c] = dict(codigo=sorted(cierre_codigo(set(dd["codigo"]), root, cache)), codigo_citado=dd["codigo"],
                     datos=dd["datos"], resultados=dd["resultados"])
     return g

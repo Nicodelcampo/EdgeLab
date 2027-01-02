@@ -1,0 +1,13 @@
+{
+ "nota": "Cada familia junta estrategias que ganan por la misma razón: cuentan como una sola apuesta. Una estrategia va en una familia. Lo usa `python -m edgelab aporte`.",
+ "familias": {
+  "caida_en_indices": {"razon": "Después de una caída con ventas apuradas, los índices de EE. UU. rebotan en uno a cinco días", "estrategias": ["IBS_US2", "IBS_CON_MIEDO", "NOCHE_ARRIBA_CON_MIEDO", "PANICO", "REVERSION_DE_DIA", "DEVUELVE_CON_MIEDO"]},
+  "opciones": {"razon": "Quien vende seguros cobra de más cuando hay miedo", "estrategias": ["SKEW25", "PCR30", "PRIMA_QQQ", "C2VZ"]},
+  "fed": {"razon": "Se paga por aguantar la espera del anuncio y el precio sigue después", "estrategias": ["PRE_FOMC", "TESTIMONIO", "SIGUE_FED"]},
+  "calendario": {"razon": "Fondos obligados a comprar o vender en una fecha", "estrategias": ["TERCER_VIERNES", "TESOROS_FIN_MES"]},
+  "rupturas": {"razon": "Días de tendencia: el que rompe el rango de la apertura sigue", "estrategias": ["ORB_NQ", "RUPTURA_PREVIA"]},
+  "metales_y_oro": {"razon": "Flujos de Asia y Londres en horas sin Nueva York", "estrategias": ["ORO_MADRUGADA", "METALES_02", "METALES_03"]},
+  "energia": {"razon": "Con volatilidad alta la energía deshace el día anterior", "estrategias": ["ENERGIA_AL_REVES"]},
+  "yen_en_dia_de_pago": {"razon": "Los importadores japoneses terminan de comprar sus dólares y el yen se recupera", "estrategias": ["YEN_PAGO"]}
+ }
+}

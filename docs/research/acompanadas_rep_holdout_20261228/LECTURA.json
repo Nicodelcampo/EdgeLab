@@ -1,0 +1,304 @@
+{
+ "titulo": "T y ORB_NQ acompañadas: rinden más que solas, pero mucho menos que en DESC, y las solas también ganan (no concluye)",
+ "fecha": "2026-12-28",
+ "campania": "ACOMPANADAS_REP_HOLDOUT_20261228",
+ "familia": "RUPTURAS_ACOMPANADAS",
+ "veredicto": "NO_CONCLUYE: en REP y HOLDOUT juntos las acompañadas dejan {{NUEVOS/neto}} rangos netos y las solas {{NUEVOS/solas}}. La diferencia, {{NUEVOS/diferencia}}, es 35 % de la de DESC ({{DESC/diferencia}}) y no llega al corte escrito antes (p {{NUEVOS/p_diferencia}}; se pedía 0,05). No se usa para saltear operaciones.",
+ "gana": "Sí: {{NUEVOS/neto}} rangos por operación, t {{NUEVOS/t}}, p {{NUEVOS/p}}; {{NUEVOS/adverso}} con costo adverso y {{NUEVOS/sin_5_mejores}} sin las cinco mejores. No es noticia: T y ORB_NQ ya se habían leído ahí.",
+ "de_donde": "Casi todo de las reglas mismas: operando siempre dejan {{NUEVOS/todas}}. Estar acompañada suma {{NUEVOS/diferencia}} (p {{NUEVOS/p_diferencia}}; barajando dentro del año, {{VERIFICACION.json#p_barajando_dentro_del_anio}}).",
+ "tablas": [
+  {
+   "titulo": "Rangos netos por operación, T y ORB_NQ",
+   "encabezado": [
+    "Corte",
+    "Acompañadas",
+    "Neto",
+    "t",
+    "Solas",
+    "Neto de las solas",
+    "Diferencia",
+    "p de la diferencia"
+   ],
+   "filas": [
+    [
+     "REP y HOLDOUT (decide)",
+     "{{NUEVOS/ops}}",
+     "{{NUEVOS/neto}}",
+     "{{NUEVOS/t}}",
+     "{{NUEVOS/solas_ops}}",
+     "{{NUEVOS/solas}}",
+     "{{NUEVOS/diferencia}}",
+     "{{NUEVOS/p_diferencia}}"
+    ],
+    [
+     "REP",
+     "{{REP/ops}}",
+     "{{REP/neto}}",
+     "{{REP/t}}",
+     "{{REP/solas_ops}}",
+     "{{REP/solas}}",
+     "{{REP/diferencia}}",
+     "{{REP/p_diferencia}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/ops}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/t}}",
+     "{{HOLDOUT/solas_ops}}",
+     "{{HOLDOUT/solas}}",
+     "{{HOLDOUT/diferencia}}",
+     "{{HOLDOUT/p_diferencia}}"
+    ],
+    [
+     "DESC (donde se encontró)",
+     "{{DESC/ops}}",
+     "{{DESC/neto}}",
+     "{{DESC/t}}",
+     "{{DESC/solas_ops}}",
+     "{{DESC/solas}}",
+     "{{DESC/diferencia}}",
+     "{{DESC/p_diferencia}}"
+    ],
+    [
+     "Nuevos, desde 2018",
+     "{{desde_2018/ops}}",
+     "{{desde_2018/neto}}",
+     "{{desde_2018/t}}",
+     "{{desde_2018/solas_ops}}",
+     "{{desde_2018/solas}}",
+     "{{desde_2018/diferencia}}",
+     "{{desde_2018/p_diferencia}}"
+    ],
+    [
+     "Nuevos, antes de 2018",
+     "{{antes_2018/ops}}",
+     "{{antes_2018/neto}}",
+     "{{antes_2018/t}}",
+     "{{antes_2018/solas_ops}}",
+     "{{antes_2018/solas}}",
+     "{{antes_2018/diferencia}}",
+     "{{antes_2018/p_diferencia}}"
+    ],
+    [
+     "Nuevos, sólo T",
+     "{{T/ops}}",
+     "{{T/neto}}",
+     "{{T/t}}",
+     "{{T/solas_ops}}",
+     "{{T/solas}}",
+     "{{T/diferencia}}",
+     "{{T/p_diferencia}}"
+    ],
+    [
+     "Nuevos, sólo ORB_NQ",
+     "{{ORB_NQ/ops}}",
+     "{{ORB_NQ/neto}}",
+     "{{ORB_NQ/t}}",
+     "{{ORB_NQ/solas_ops}}",
+     "{{ORB_NQ/solas}}",
+     "{{ORB_NQ/diferencia}}",
+     "{{ORB_NQ/p_diferencia}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Lo que cuesta saltear las solas: t de la suma por día",
+   "encabezado": [
+    "Corte",
+    "Operar siempre",
+    "Sólo acompañadas"
+   ],
+   "filas": [
+    [
+     "REP y HOLDOUT",
+     "{{NUEVOS/t_todas_dia}}",
+     "{{NUEVOS/t_acompanadas_dia}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/t_todas_dia}}",
+     "{{HOLDOUT/t_acompanadas_dia}}"
+    ],
+    [
+     "DESC",
+     "{{DESC/t_todas_dia}}",
+     "{{DESC/t_acompanadas_dia}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Por año, REP y HOLDOUT",
+   "encabezado": [
+    "Año",
+    "Acompañadas",
+    "Neto",
+    "Neto de las solas"
+   ],
+   "filas": [
+    [
+     "2006",
+     "{{por_anio/2006/ops}}",
+     "{{por_anio/2006/con}}",
+     "{{por_anio/2006/solas}}"
+    ],
+    [
+     "2007",
+     "{{por_anio/2007/ops}}",
+     "{{por_anio/2007/con}}",
+     "{{por_anio/2007/solas}}"
+    ],
+    [
+     "2008",
+     "{{por_anio/2008/ops}}",
+     "{{por_anio/2008/con}}",
+     "{{por_anio/2008/solas}}"
+    ],
+    [
+     "2009",
+     "{{por_anio/2009/ops}}",
+     "{{por_anio/2009/con}}",
+     "{{por_anio/2009/solas}}"
+    ],
+    [
+     "2010",
+     "{{por_anio/2010/ops}}",
+     "{{por_anio/2010/con}}",
+     "{{por_anio/2010/solas}}"
+    ],
+    [
+     "2011",
+     "{{por_anio/2011/ops}}",
+     "{{por_anio/2011/con}}",
+     "{{por_anio/2011/solas}}"
+    ],
+    [
+     "2012",
+     "{{por_anio/2012/ops}}",
+     "{{por_anio/2012/con}}",
+     "{{por_anio/2012/solas}}"
+    ],
+    [
+     "2013",
+     "{{por_anio/2013/ops}}",
+     "{{por_anio/2013/con}}",
+     "{{por_anio/2013/solas}}"
+    ],
+    [
+     "2014",
+     "{{por_anio/2014/ops}}",
+     "{{por_anio/2014/con}}",
+     "{{por_anio/2014/solas}}"
+    ],
+    [
+     "2015",
+     "{{por_anio/2015/ops}}",
+     "{{por_anio/2015/con}}",
+     "{{por_anio/2015/solas}}"
+    ],
+    [
+     "2016",
+     "{{por_anio/2016/ops}}",
+     "{{por_anio/2016/con}}",
+     "{{por_anio/2016/solas}}"
+    ],
+    [
+     "2017",
+     "{{por_anio/2017/ops}}",
+     "{{por_anio/2017/con}}",
+     "{{por_anio/2017/solas}}"
+    ],
+    [
+     "2018",
+     "{{por_anio/2018/ops}}",
+     "{{por_anio/2018/con}}",
+     "{{por_anio/2018/solas}}"
+    ],
+    [
+     "2019",
+     "{{por_anio/2019/ops}}",
+     "{{por_anio/2019/con}}",
+     "{{por_anio/2019/solas}}"
+    ],
+    [
+     "2020",
+     "{{por_anio/2020/ops}}",
+     "{{por_anio/2020/con}}",
+     "{{por_anio/2020/solas}}"
+    ],
+    [
+     "2021",
+     "{{por_anio/2021/ops}}",
+     "{{por_anio/2021/con}}",
+     "{{por_anio/2021/solas}}"
+    ],
+    [
+     "2022",
+     "{{por_anio/2022/ops}}",
+     "{{por_anio/2022/con}}",
+     "{{por_anio/2022/solas}}"
+    ],
+    [
+     "2023",
+     "{{por_anio/2023/ops}}",
+     "{{por_anio/2023/con}}",
+     "{{por_anio/2023/solas}}"
+    ],
+    [
+     "2024",
+     "{{por_anio/2024/ops}}",
+     "{{por_anio/2024/con}}",
+     "{{por_anio/2024/solas}}"
+    ],
+    [
+     "2025",
+     "{{por_anio/2025/ops}}",
+     "{{por_anio/2025/con}}",
+     "{{por_anio/2025/solas}}"
+    ],
+    [
+     "2026",
+     "{{por_anio/2026/ops}}",
+     "{{por_anio/2026/con}}",
+     "{{por_anio/2026/solas}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Las solas, que en DESC perdían ({{DESC/solas}}), afuera ganan {{NUEVOS/solas}}, y en HOLDOUT {{HOLDOUT/solas}}: saltearlas quita plata y no mejora el t por día.",
+  "La diferencia tiene el mismo signo en REP, en HOLDOUT, antes y desde 2018, y en 16 de 21 años; desde 2018, en 5 de 9.",
+  "En T casi desaparece ({{T/diferencia}}, p {{T/p_diferencia}}). En ORB_NQ queda {{ORB_NQ/diferencia}} (p {{ORB_NQ/p_diferencia}}), pero mirar una sola regla no era la decisión y no cuenta como confirmación.",
+  "Las propias T y ORB_NQ salen bien paradas: juntas, sin filtro, {{NUEVOS/todas}} rangos netos por operación fuera de DESC, más que en DESC ({{DESC/todas}}).",
+  "El verificador, desde velas crudas, da la misma cantidad, el mismo neto y la misma diferencia."
+ ],
+ "limites": [
+  "T, ORB_NQ y las compañeras ya se habían leído enteras en estos meses; lo único nuevo era la diferencia.",
+  "Las dos reglas se eligieron entre ocho tablas por ser las que más mejoraban en DESC: era esperable que la diferencia se achicara.",
+  "No se agrega a `config/conservacion.json`: estos meses no eran vírgenes."
+ ],
+ "frecuencia": "{{NUEVOS/ops}} operaciones acompañadas en 105 meses de REP y HOLDOUT: 16 por mes; sin filtro, 25.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — la sesión de un empalme y la siguiente.",
+ "herramientas": [
+  "docs/research/acompanadas_rep_holdout_20261228/leer.py",
+  "docs/research/acompanadas_rep_holdout_20261228/verificar.py"
+ ],
+ "factor": {
+  "id": "F-T-Y-ORB-ACOMPANADAS-REP-HOLDOUT-NO-CONCLUYE",
+  "estado": "NO_REPETIR",
+  "factor": "Operar T y ORB_NQ sólo cuando otra regla del grupo ya está abierta para el mismo lado",
+  "efecto": "REP y HOLDOUT: acompañadas {{NUEVOS/neto}} rangos netos, solas {{NUEVOS/solas}}; diferencia {{NUEVOS/diferencia}} (p {{NUEVOS/p_diferencia}}), 35 % de la de DESC. Las solas también ganan: saltearlas quita plata",
+  "donde": "NQ; REP y HOLDOUT gastados para esta separación",
+  "siguiente": "Operar T y ORB_NQ siempre. No probar otras compañeras sobre estos meses",
+  "evidencia": [
+   "docs/research/grupo_rupturas_20261228/EXPLORACION.md"
+  ],
+  "reemplaza": "F-T-Y-ORB-ACOMPANADAS"
+ },
+ "medido": "T y ORB_NQ acompañadas en REP y HOLDOUT: +0,040 rangos contra +0,020 solas; no concluye (p 0,059).",
+ "no_medido": [
+  "Último holdout (desde el 2026-10-01): sellado hasta que Nico lo diga.",
+  "Otras compañeras u otras reglas: no se miden sobre estos datos."
+ ]
+}

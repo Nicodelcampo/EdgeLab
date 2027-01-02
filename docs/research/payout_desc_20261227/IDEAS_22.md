@@ -1,0 +1,3 @@
+# ¿Hay una perturbación energética o simplemente volatilidad de bolsa?
+
+Estado: diagnóstico posterior a observar el peso de 2022. Sólo DESC. K68: intrasesión. Si el mercado descuenta un shock de costos de energía, la oposición entre presiones de NQ y CL debería importar sobre todo cuando el rango de CL de 09:30 a 10:29 supera 1 % de su apertura. Repetir la comparación frente a NQ solo por encima y por debajo. Controlar por rango simultáneo de ES sobre 0,5 % para distinguir volatilidad común. Sin optimizar umbrales. Desglosar 2008–19, 2020–22 y 2023 en adelante, y excluir 2022. Ningún resultado sube de DESC.

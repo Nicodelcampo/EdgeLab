@@ -1,0 +1,232 @@
+{
+ "titulo": "Las diez mejores que no pasaron el azar: afuera queda un tercio, no concluye",
+ "fecha": "2026-12-29",
+ "campania": "DIEZ_MEJORES_REP_HOLDOUT_20261229",
+ "familia": "DIEZ_MEJORES_TRASLADO",
+ "veredicto": "NO_CONCLUYE: juntas dejan {{NUEVOS/neto}} desvíos netos por operación en REP y HOLDOUT, 34 % de lo que daban en DESC ({{DESC/neto}}). Le ganan al placebo (p {{NUEVOS/p_placebo}}) pero no alcanzan a probar que ganan neto (p {{NUEVOS/p}}; se pedía 0,05).",
+ "gana": "Probablemente algo, sin prueba: t {{NUEVOS/t}}, {{ganan}} de 10 con neto positivo; sin sus cinco mejores días queda {{VERIFICACION.json#sin_sus_5_mejores_dias}}.",
+ "de_donde": "De la señal más que de estar comprado: los mismos lados en otras fechas dan {{NUEVOS/placebo}}.",
+ "tablas": [
+  {
+   "titulo": "Las diez juntas, en desvíos por operación",
+   "encabezado": [
+    "Corte",
+    "Operaciones",
+    "Bruto",
+    "Neto",
+    "t",
+    "p",
+    "Placebo",
+    "p contra placebo",
+    "Conserva"
+   ],
+   "filas": [
+    [
+     "REP y HOLDOUT (decide)",
+     "{{NUEVOS/ops}}",
+     "{{NUEVOS/bruto}}",
+     "{{NUEVOS/neto}}",
+     "{{NUEVOS/t}}",
+     "{{NUEVOS/p}}",
+     "{{NUEVOS/placebo}}",
+     "{{NUEVOS/p_placebo}}",
+     "{{NUEVOS/conserva}}"
+    ],
+    [
+     "Sólo REP",
+     "{{REP/ops}}",
+     "{{REP/bruto}}",
+     "{{REP/neto}}",
+     "{{REP/t}}",
+     "{{REP/p}}",
+     "{{REP/placebo}}",
+     "{{REP/p_placebo}}",
+     "{{REP/conserva}}"
+    ],
+    [
+     "Sólo HOLDOUT",
+     "{{HOLDOUT/ops}}",
+     "{{HOLDOUT/bruto}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/t}}",
+     "{{HOLDOUT/p}}",
+     "{{HOLDOUT/placebo}}",
+     "{{HOLDOUT/p_placebo}}",
+     "{{HOLDOUT/conserva}}"
+    ],
+    [
+     "REP y HOLDOUT desde 2020",
+     "{{desde_2020/ops}}",
+     "{{desde_2020/bruto}}",
+     "{{desde_2020/neto}}",
+     "{{desde_2020/t}}",
+     "{{desde_2020/p}}",
+     "{{desde_2020/placebo}}",
+     "{{desde_2020/p_placebo}}",
+     "{{desde_2020/conserva}}"
+    ],
+    [
+     "Cuatro de familias nunca leídas",
+     "{{familia_nunca_leida/ops}}",
+     "{{familia_nunca_leida/bruto}}",
+     "{{familia_nunca_leida/neto}}",
+     "{{familia_nunca_leida/t}}",
+     "{{familia_nunca_leida/p}}",
+     "{{familia_nunca_leida/placebo}}",
+     "{{familia_nunca_leida/p_placebo}}",
+     "{{familia_nunca_leida/conserva}}"
+    ],
+    [
+     "Seis de familias ya leídas",
+     "{{familia_ya_leida/ops}}",
+     "{{familia_ya_leida/bruto}}",
+     "{{familia_ya_leida/neto}}",
+     "{{familia_ya_leida/t}}",
+     "{{familia_ya_leida/p}}",
+     "{{familia_ya_leida/placebo}}",
+     "{{familia_ya_leida/p_placebo}}",
+     "{{familia_ya_leida/conserva}}"
+    ],
+    [
+     "DESC (donde se eligieron)",
+     "{{DESC/ops}}",
+     "{{DESC/bruto}}",
+     "{{DESC/neto}}",
+     "{{DESC/t}}",
+     "{{DESC/p}}",
+     "{{DESC/placebo}}",
+     "{{DESC/p_placebo}}",
+     "{{DESC/conserva}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Una por una, en rangos medios (descriptivo)",
+   "encabezado": [
+    "Regla",
+    "Mercado",
+    "Operaciones",
+    "DESC neto",
+    "Afuera neto",
+    "t"
+   ],
+   "filas": [
+    [
+     "Seguir el día extremo en la última media hora",
+     "{{celdas/0/mercado}}",
+     "{{celdas/0/ops}}",
+     "{{celdas/0/desc}}",
+     "{{celdas/0/neto}}",
+     "{{celdas/0/t}}"
+    ],
+    [
+     "Previa de la Fed, noche",
+     "{{celdas/1/mercado}}",
+     "{{celdas/1/ops}}",
+     "{{celdas/1/desc}}",
+     "{{celdas/1/neto}}",
+     "{{celdas/1/t}}"
+    ],
+    [
+     "Compras por rebalanceo sin rebote de cierre bajo",
+     "{{celdas/2/mercado}}",
+     "{{celdas/2/ops}}",
+     "{{celdas/2/desc}}",
+     "{{celdas/2/neto}}",
+     "{{celdas/2/t}}"
+    ],
+    [
+     "Cierre bajo ayer, con barrida",
+     "{{celdas/3/mercado}}",
+     "{{celdas/3/ops}}",
+     "{{celdas/3/desc}}",
+     "{{celdas/3/neto}}",
+     "{{celdas/3/t}}"
+    ],
+    [
+     "Sesgo de opciones del Nasdaq",
+     "{{celdas/4/mercado}}",
+     "{{celdas/4/ops}}",
+     "{{celdas/4/desc}}",
+     "{{celdas/4/neto}}",
+     "{{celdas/4/t}}"
+    ],
+    [
+     "Compras por rebalanceo de índices",
+     "{{celdas/5/mercado}}",
+     "{{celdas/5/ops}}",
+     "{{celdas/5/desc}}",
+     "{{celdas/5/neto}}",
+     "{{celdas/5/t}}"
+    ],
+    [
+     "Caída fuerte con umbral propio",
+     "{{celdas/6/mercado}}",
+     "{{celdas/6/ops}}",
+     "{{celdas/6/desc}}",
+     "{{celdas/6/neto}}",
+     "{{celdas/6/t}}"
+    ],
+    [
+     "Testimonio de la Fed",
+     "{{celdas/7/mercado}}",
+     "{{celdas/7/ops}}",
+     "{{celdas/7/desc}}",
+     "{{celdas/7/neto}}",
+     "{{celdas/7/t}}"
+    ],
+    [
+     "Volatilidad que se desinfla, noche",
+     "{{celdas/8/mercado}}",
+     "{{celdas/8/ops}}",
+     "{{celdas/8/desc}}",
+     "{{celdas/8/neto}}",
+     "{{celdas/8/t}}"
+    ],
+    [
+     "Previa de la Fed",
+     "{{celdas/9/mercado}}",
+     "{{celdas/9/ops}}",
+     "{{celdas/9/desc}}",
+     "{{celdas/9/neto}}",
+     "{{celdas/9/t}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "La vara de la mejor t contra el azar contesta «¿está probada esta celda?», y ahí acertó: ninguna llega sola a t 2 afuera (la mejor, 1,45).",
+  "No contesta «¿vale cero?». Como grupo, las primeras de la lista conservan más que el 6 a 14 % que estimaba el traslado con años cruzados de DESC, aunque el margen es enorme: entre −2 % y 74 %.",
+  "Las cuatro armadas a partir de otras fichas conservan 9 %; las seis con familia propia, 44 %. Va en el sentido de «lo que tiene motivo conserva más», pero seis ya se habían leído con otra ficha.",
+  "Rehecho desde velas crudas en las tres sin stop: mismo signo en todas las operaciones."
+ ],
+ "limites": [
+  "Diez reglas, 104 meses: no alcanza para decidir si hay que cambiar la vara.",
+  "Nueve son en índices (el pre-registro decía siete, por error de cuenta) y seis de las diez son de familias que ya se habían leído en estos meses con otra ficha o mercado.",
+  "No se rescata ninguna regla suelta."
+ ],
+ "frecuencia": "{{NUEVOS/ops}} operaciones en {{NUEVOS/meses}} meses de REP y HOLDOUT: 13 por mes entre las diez.",
+ "diagnostico": "diez fichas fijas; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — la sesión de un empalme y la siguiente.",
+ "herramientas": [
+  "docs/research/diez_mejores_rep_holdout_20261229/elegir.py",
+  "docs/research/diez_mejores_rep_holdout_20261229/leer.py",
+  "docs/research/diez_mejores_rep_holdout_20261229/verificar.py"
+ ],
+ "factor": {
+  "id": "F-DIEZ-MEJORES-BAJO-EL-AZAR-CONSERVAN-UN-TERCIO",
+  "estado": "EN_SEGUIMIENTO",
+  "factor": "Leer afuera las diez mejores celdas de una búsqueda aunque ninguna supere el máximo del azar",
+  "efecto": "REP y HOLDOUT: neto {{NUEVOS/neto}} desvíos (t {{NUEVOS/t}}), 34 % de DESC; placebo {{NUEVOS/placebo}} (p {{NUEVOS/p_placebo}}); 8 de 10 positivas y ninguna probada",
+  "donde": "EMD RTY YM ES 6B; REP y HOLDOUT gastados para estas diez",
+  "siguiente": "Para cambiar la vara hace falta la curva entera: cuánto conserva cada nivel de t en todas las celdas trasladadas, publicando sólo totales",
+  "evidencia": [
+   "docs/research/traslado_nq_20261228/EXPLORACION.md"
+  ]
+ },
+ "medido": "Diez mejores del traslado en REP y HOLDOUT: +0,053 desvíos netos, un tercio de DESC; no concluye (p 0,075).",
+ "no_medido": [
+  "Último holdout (desde el 2026-10-01): sellado.",
+  "Las demás celdas del traslado en REP y HOLDOUT: no autorizado."
+ ]
+}

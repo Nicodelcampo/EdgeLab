@@ -1,0 +1,179 @@
+{
+ "titulo": "Oro de las 03:01, versión más pareja: afuera no gana",
+ "fecha": "2026-12-30",
+ "campania": "ORO_0301_REP_HOLDOUT_20261230",
+ "familia": "ORO_REFUGIO_0301",
+ "veredicto": "EN_CONTRA: en REP y HOLDOUT juntos deja {{NUEVOS/neto}} rangos netos por operación (p {{NUEVOS/p}}); en DESC daba {{DESC/neto}}. La regla se descarta.",
+ "gana": "No: {{NUEVOS/ops}} operaciones, bruto {{NUEVOS/bruto}}, neto {{NUEVOS/neto}}, t {{NUEVOS/t}}. Ni siquiera sin costos.",
+ "de_donde": "De ningún lado: elegir el lado con el modelo da {{REPASO.json#NUEVOS/sobre_placebo}} contra los mismos días con los lados barajados (p {{REPASO.json#NUEVOS/p_placebo}}). En DESC esa diferencia era {{REPASO.json#DESC/sobre_placebo}}.",
+ "tablas": [
+  {
+   "titulo": "Rangos netos por operación",
+   "encabezado": [
+    "Corte",
+    "Operaciones",
+    "Neto",
+    "t",
+    "p",
+    "USD por micro",
+    "Contra lados barajados",
+    "p"
+   ],
+   "filas": [
+    [
+     "REP y HOLDOUT desde 2020 (decide)",
+     "{{NUEVOS/ops}}",
+     "{{NUEVOS/neto}}",
+     "{{NUEVOS/t}}",
+     "{{NUEVOS/p}}",
+     "{{NUEVOS/usd_por_micro}}",
+     "{{REPASO.json#NUEVOS/sobre_placebo}}",
+     "{{REPASO.json#NUEVOS/p_placebo}}"
+    ],
+    [
+     "REP",
+     "{{REP/ops}}",
+     "{{REP/neto}}",
+     "{{REP/t}}",
+     "{{REP/p}}",
+     "{{REP/usd_por_micro}}",
+     "{{REPASO.json#REP/sobre_placebo}}",
+     "{{REPASO.json#REP/p_placebo}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/ops}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/t}}",
+     "{{HOLDOUT/p}}",
+     "{{HOLDOUT/usd_por_micro}}",
+     "{{REPASO.json#HOLDOUT/sobre_placebo}}",
+     "{{REPASO.json#HOLDOUT/p_placebo}}"
+    ],
+    [
+     "DESC (donde se encontró)",
+     "{{DESC/ops}}",
+     "{{DESC/neto}}",
+     "{{DESC/t}}",
+     "{{DESC/p}}",
+     "{{DESC/usd_por_micro}}",
+     "{{REPASO.json#DESC/sobre_placebo}}",
+     "{{REPASO.json#DESC/p_placebo}}"
+    ],
+    [
+     "Nuevos, 2020-2022",
+     "{{de_2020_a_2022/ops}}",
+     "{{de_2020_a_2022/neto}}",
+     "{{de_2020_a_2022/t}}",
+     "{{de_2020_a_2022/p}}",
+     "{{de_2020_a_2022/usd_por_micro}}",
+     "{{de_2020_a_2022/sobre_placebo}}",
+     "{{de_2020_a_2022/p_placebo}}"
+    ],
+    [
+     "Nuevos, desde 2023",
+     "{{desde_2023/ops}}",
+     "{{desde_2023/neto}}",
+     "{{desde_2023/t}}",
+     "{{desde_2023/p}}",
+     "{{desde_2023/usd_por_micro}}",
+     "{{REPASO.json#desde_2023/sobre_placebo}}",
+     "{{REPASO.json#desde_2023/p_placebo}}"
+    ],
+    [
+     "Nuevos, antes de 2020",
+     "{{antes_2020/ops}}",
+     "{{antes_2020/neto}}",
+     "{{antes_2020/t}}",
+     "{{antes_2020/p}}",
+     "{{antes_2020/usd_por_micro}}",
+     "{{antes_2020/sobre_placebo}}",
+     "{{antes_2020/p_placebo}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Por año, REP y HOLDOUT",
+   "encabezado": [
+    "Año",
+    "Operaciones",
+    "Neto"
+   ],
+   "filas": [
+    [
+     "2020",
+     "{{por_anio/2020/ops}}",
+     "{{por_anio/2020/neto}}"
+    ],
+    [
+     "2021",
+     "{{por_anio/2021/ops}}",
+     "{{por_anio/2021/neto}}"
+    ],
+    [
+     "2022",
+     "{{por_anio/2022/ops}}",
+     "{{por_anio/2022/neto}}"
+    ],
+    [
+     "2023",
+     "{{por_anio/2023/ops}}",
+     "{{por_anio/2023/neto}}"
+    ],
+    [
+     "2024",
+     "{{por_anio/2024/ops}}",
+     "{{por_anio/2024/neto}}"
+    ],
+    [
+     "2025",
+     "{{por_anio/2025/ops}}",
+     "{{por_anio/2025/neto}}"
+    ],
+    [
+     "2026",
+     "{{por_anio/2026/ops}}",
+     "{{por_anio/2026/neto}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "Las nueve horas vecinas que ganaban juntas en DESC equivalen a {{REPASO.json#pruebas_distintas}} pruebas distintas: comparten casi todo el día. Parecían nueve confirmaciones y no lo eran.",
+  "En DESC ganaban los siete años; afuera, en esos mismos años, ganan dos. Que todos los años salgan bien donde se eligió la regla no protege.",
+  "El saldo en USD es positivo ({{NUEVOS/usd_por_micro}} por micro) sólo porque 2026 ganó con el oro mucho más caro. No es una pista: es un año de siete.",
+  "La vara de azar de DESC (p 0,01) sorteó el modelo ya armado. No descontaba la hora, el año de inicio, el stop ni el tamaño, elegidos mirando los mismos días.",
+  "El verificador rehízo modelo, lado, tamaño y precios con otra cuenta: las mismas operaciones y el mismo neto."
+ ],
+ "limites": [
+  "Un día de REP (2025-01-20, feriado) no tenía el resultado del lado contrario y dejó vacío el placebo en RESULTADO.json. La tabla usa REPASO.json, con ese día completado; la decisión ya era EN_CONTRA por el neto.",
+  "El modelo aprendió sólo de días DESC de años anteriores, como se escribió antes. Con más días podría aprender algo distinto; no se prueba sobre estos meses.",
+  "La versión original (LA FIJA) no se leyó, pero usa los mismos factores y casi los mismos días."
+ ],
+ "frecuencia": "{{NUEVOS/ops}} operaciones en {{NUEVOS/meses}} meses de REP y HOLDOUT: unas 10 por mes.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "ajusta — matrices sin escalones de contrato; no opera la sesión del empalme ni la siguiente.",
+ "herramientas": [
+  "docs/research/oro_0301_rep_holdout_20261230/leer.py",
+  "docs/research/oro_0301_rep_holdout_20261230/verificar.py",
+  "docs/research/oro_0301_rep_holdout_20261230/repaso.py"
+ ],
+ "factor": {
+  "id": "F-ORO-0301-REP-HOLDOUT-NO",
+  "estado": "NO_REPETIR",
+  "factor": "Oro a las 03:01 de Nueva York con unos 250 factores juntos, promedio de cinco horas, tamaño por fuerza y stop de 0,75 rangos",
+  "efecto": "REP y HOLDOUT desde 2020: {{NUEVOS/ops}} operaciones, {{NUEVOS/neto}} rangos netos (p {{NUEVOS/p}}) contra {{DESC/neto}} en DESC. El lado elegido no vale más que uno al azar",
+  "donde": "MGC, 03:01 a 15:55 NY; REP y HOLDOUT gastados",
+  "siguiente": "No reajustar hora, stop ni factores sobre estos meses, ni leer LA FIJA",
+  "evidencia": [
+   "docs/research/oro_0301_aprende_20261230/EXPLORACION.md",
+   "docs/research/oro_refugio_20261230/EXPLORACION.md"
+  ],
+  "reemplaza": "F-ORO-0301-MENOS-RUIDO"
+ },
+ "medido": "Oro de las 03:01 en REP y HOLDOUT: {{NUEVOS/neto}} rangos netos (DESC {{DESC/neto}}); no gana.",
+ "no_medido": [
+  "Último holdout (desde el 2026-10-01): sellado hasta que Nico lo diga.",
+  "La versión original y las otras horas: no se leen."
+ ]
+}

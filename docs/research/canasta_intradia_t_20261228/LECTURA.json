@@ -1,0 +1,282 @@
+{
+ "titulo": "T, R y Z juntas aguantan fuera de DESC; en una cuenta de 50K conviene T original (resultado a favor)",
+ "fecha": "2026-12-28",
+ "campania": "CANASTA_INTRADIA_T_20261228",
+ "familia": "CANASTA_TRZ",
+ "veredicto": "A_FAVOR: con un micro de NQ por regla, T+R+Z deja {{NUEVOS/TRZ/usd_mes}} USD por mes en REP y HOLDOUT desde 2020 (en DESC, {{DESC/TRZ/usd_mes}}). Cumple el criterio escrito antes de leer. Dentro de la canasta, en una Lucid Flex 50K, T original; T con causas cuando va sola o con más colchón.",
+ "gana": "Sí: {{NUEVOS/TRZ/usd_mes}} USD por mes, t {{NUEVOS/TRZ/t}}, p {{NUEVOS/TRZ/p}}; {{NUEVOS/TRZ/adverso_mes}} con costo adverso y {{NUEVOS/TRZ/sin_5_mejores_mes}} sin los cinco mejores días.",
+ "de_donde": "T pone {{VERIFICACION.json#pone/T}} USD por mes, R {{VERIFICACION.json#pone/R}} y Z {{VERIFICACION.json#pone/Z}}. Juntas son más parejas que T sola: Sharpe {{NUEVOS/TRZ/sharpe}} contra {{NUEVOS/T/sharpe}}. Con las mismas entradas y salidas y el lado al azar da {{VERIFICACION.json#lado_al_azar_usd_mes}} USD por mes (p {{VERIFICACION.json#p_lado_al_azar}}).",
+ "tablas": [
+  {
+   "titulo": "REP y HOLDOUT desde 2020, un micro por regla (la cuenta va con la mitad de la ventaja)",
+   "encabezado": [
+    "Qué",
+    "USD por mes",
+    "t",
+    "Sharpe",
+    "Mayor caída",
+    "Trimestres ganados",
+    "Cuenta 12 meses",
+    "Pierde"
+   ],
+   "filas": [
+    [
+     "T+R+Z (decide)",
+     "{{NUEVOS/TRZ/usd_mes}}",
+     "{{NUEVOS/TRZ/t}}",
+     "{{NUEVOS/TRZ/sharpe}}",
+     "{{NUEVOS/TRZ/caida}}",
+     "{{NUEVOS/TRZ/trimestres_ganados}}",
+     "{{NUEVOS/TRZ/cuenta_mitad}}",
+     "{{NUEVOS/TRZ/pierde_mitad}}"
+    ],
+    [
+     "T+R+Z, T con causas",
+     "{{NUEVOS/TRZ_CAUSAS/usd_mes}}",
+     "{{NUEVOS/TRZ_CAUSAS/t}}",
+     "{{NUEVOS/TRZ_CAUSAS/sharpe}}",
+     "{{NUEVOS/TRZ_CAUSAS/caida}}",
+     "{{NUEVOS/TRZ_CAUSAS/trimestres_ganados}}",
+     "{{NUEVOS/TRZ_CAUSAS/cuenta_mitad}}",
+     "{{NUEVOS/TRZ_CAUSAS/pierde_mitad}}"
+    ],
+    [
+     "T original",
+     "{{NUEVOS/T/usd_mes}}",
+     "{{NUEVOS/T/t}}",
+     "{{NUEVOS/T/sharpe}}",
+     "{{NUEVOS/T/caida}}",
+     "{{NUEVOS/T/trimestres_ganados}}",
+     "{{NUEVOS/T/cuenta_mitad}}",
+     "{{NUEVOS/T/pierde_mitad}}"
+    ],
+    [
+     "T con causas",
+     "{{NUEVOS/T_CAUSAS/usd_mes}}",
+     "{{NUEVOS/T_CAUSAS/t}}",
+     "{{NUEVOS/T_CAUSAS/sharpe}}",
+     "{{NUEVOS/T_CAUSAS/caida}}",
+     "{{NUEVOS/T_CAUSAS/trimestres_ganados}}",
+     "{{NUEVOS/T_CAUSAS/cuenta_mitad}}",
+     "{{NUEVOS/T_CAUSAS/pierde_mitad}}"
+    ],
+    [
+     "R",
+     "{{NUEVOS/R/usd_mes}}",
+     "{{NUEVOS/R/t}}",
+     "{{NUEVOS/R/sharpe}}",
+     "{{NUEVOS/R/caida}}",
+     "{{NUEVOS/R/trimestres_ganados}}",
+     "{{NUEVOS/R/cuenta_mitad}}",
+     "{{NUEVOS/R/pierde_mitad}}"
+    ],
+    [
+     "Z",
+     "{{NUEVOS/Z/usd_mes}}",
+     "{{NUEVOS/Z/t}}",
+     "{{NUEVOS/Z/sharpe}}",
+     "{{NUEVOS/Z/caida}}",
+     "{{NUEVOS/Z/trimestres_ganados}}",
+     "{{NUEVOS/Z/cuenta_mitad}}",
+     "{{NUEVOS/Z/pierde_mitad}}"
+    ],
+    [
+     "Las ocho juntas",
+     "{{NUEVOS/OCHO/usd_mes}}",
+     "{{NUEVOS/OCHO/t}}",
+     "{{NUEVOS/OCHO/sharpe}}",
+     "{{NUEVOS/OCHO/caida}}",
+     "{{NUEVOS/OCHO/trimestres_ganados}}",
+     "{{NUEVOS/OCHO/cuenta_mitad}}",
+     "{{NUEVOS/OCHO/pierde_mitad}}"
+    ],
+    [
+     "Som",
+     "{{NUEVOS/SOM/usd_mes}}",
+     "{{NUEVOS/SOM/t}}",
+     "{{NUEVOS/SOM/sharpe}}",
+     "{{NUEVOS/SOM/caida}}",
+     "{{NUEVOS/SOM/trimestres_ganados}}",
+     "{{NUEVOS/SOM/cuenta_mitad}}",
+     "{{NUEVOS/SOM/pierde_mitad}}"
+    ],
+    [
+     "Franklin",
+     "{{NUEVOS/FRANKLIN/usd_mes}}",
+     "{{NUEVOS/FRANKLIN/t}}",
+     "{{NUEVOS/FRANKLIN/sharpe}}",
+     "{{NUEVOS/FRANKLIN/caida}}",
+     "{{NUEVOS/FRANKLIN/trimestres_ganados}}",
+     "{{NUEVOS/FRANKLIN/cuenta_mitad}}",
+     "{{NUEVOS/FRANKLIN/pierde_mitad}}"
+    ],
+    [
+     "V",
+     "{{NUEVOS/V/usd_mes}}",
+     "{{NUEVOS/V/t}}",
+     "{{NUEVOS/V/sharpe}}",
+     "{{NUEVOS/V/caida}}",
+     "{{NUEVOS/V/trimestres_ganados}}",
+     "{{NUEVOS/V/cuenta_mitad}}",
+     "{{NUEVOS/V/pierde_mitad}}"
+    ],
+    [
+     "ORB_NQ",
+     "{{NUEVOS/ORB_NQ/usd_mes}}",
+     "{{NUEVOS/ORB_NQ/t}}",
+     "{{NUEVOS/ORB_NQ/sharpe}}",
+     "{{NUEVOS/ORB_NQ/caida}}",
+     "{{NUEVOS/ORB_NQ/trimestres_ganados}}",
+     "{{NUEVOS/ORB_NQ/cuenta_mitad}}",
+     "{{NUEVOS/ORB_NQ/pierde_mitad}}"
+    ],
+    [
+     "RUPTURA_PREVIA",
+     "{{NUEVOS/RUPTURA_PREVIA/usd_mes}}",
+     "{{NUEVOS/RUPTURA_PREVIA/t}}",
+     "{{NUEVOS/RUPTURA_PREVIA/sharpe}}",
+     "{{NUEVOS/RUPTURA_PREVIA/caida}}",
+     "{{NUEVOS/RUPTURA_PREVIA/trimestres_ganados}}",
+     "{{NUEVOS/RUPTURA_PREVIA/cuenta_mitad}}",
+     "{{NUEVOS/RUPTURA_PREVIA/pierde_mitad}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "T+R+Z por tramo",
+   "encabezado": [
+    "Tramo",
+    "USD por mes",
+    "t",
+    "Sharpe",
+    "Mayor caída",
+    "Trimestres ganados",
+    "Cuenta 12 meses",
+    "Pierde"
+   ],
+   "filas": [
+    [
+     "REP",
+     "{{REP/TRZ/usd_mes}}",
+     "{{REP/TRZ/t}}",
+     "{{REP/TRZ/sharpe}}",
+     "{{REP/TRZ/caida}}",
+     "{{REP/TRZ/trimestres_ganados}}",
+     "{{REP/TRZ/cuenta_mitad}}",
+     "{{REP/TRZ/pierde_mitad}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/TRZ/usd_mes}}",
+     "{{HOLDOUT/TRZ/t}}",
+     "{{HOLDOUT/TRZ/sharpe}}",
+     "{{HOLDOUT/TRZ/caida}}",
+     "{{HOLDOUT/TRZ/trimestres_ganados}}",
+     "{{HOLDOUT/TRZ/cuenta_mitad}}",
+     "{{HOLDOUT/TRZ/pierde_mitad}}"
+    ],
+    [
+     "DESC (donde se eligió)",
+     "{{DESC/TRZ/usd_mes}}",
+     "{{DESC/TRZ/t}}",
+     "{{DESC/TRZ/sharpe}}",
+     "{{DESC/TRZ/caida}}",
+     "{{DESC/TRZ/trimestres_ganados}}",
+     "{{DESC/TRZ/cuenta_mitad}}",
+     "{{DESC/TRZ/pierde_mitad}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "USD por año, REP y HOLDOUT",
+   "encabezado": [
+    "Año",
+    "T+R+Z",
+    "Con causas",
+    "Las ocho"
+   ],
+   "filas": [
+    [
+     "2020",
+     "{{por_anio/2020/TRZ}}",
+     "{{por_anio/2020/TRZ_CAUSAS}}",
+     "{{por_anio/2020/OCHO}}"
+    ],
+    [
+     "2021",
+     "{{por_anio/2021/TRZ}}",
+     "{{por_anio/2021/TRZ_CAUSAS}}",
+     "{{por_anio/2021/OCHO}}"
+    ],
+    [
+     "2022",
+     "{{por_anio/2022/TRZ}}",
+     "{{por_anio/2022/TRZ_CAUSAS}}",
+     "{{por_anio/2022/OCHO}}"
+    ],
+    [
+     "2023",
+     "{{por_anio/2023/TRZ}}",
+     "{{por_anio/2023/TRZ_CAUSAS}}",
+     "{{por_anio/2023/OCHO}}"
+    ],
+    [
+     "2024",
+     "{{por_anio/2024/TRZ}}",
+     "{{por_anio/2024/TRZ_CAUSAS}}",
+     "{{por_anio/2024/OCHO}}"
+    ],
+    [
+     "2025",
+     "{{por_anio/2025/TRZ}}",
+     "{{por_anio/2025/TRZ_CAUSAS}}",
+     "{{por_anio/2025/OCHO}}"
+    ],
+    [
+     "2026",
+     "{{por_anio/2026/TRZ}}",
+     "{{por_anio/2026/TRZ_CAUSAS}}",
+     "{{por_anio/2026/OCHO}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "T+R+Z ganó los siete años y conserva 66 % de lo que dejaba en DESC.",
+  "T original o con causas en la canasta: con causas suma 170 USD a la cuenta de 12 meses, pero pierde 44 % de las veces contra 33 %. Pasa el límite de 5 puntos escrito antes: original.",
+  "T sola: con causas deja 1.118 USD contra 605 y pierde casi igual (43 % contra 42 %).",
+  "Las ocho juntas ganaron los siete años y dejan casi el triple, pero caen 13.765 USD: en una cuenta de 50K pierden 94 % de las veces."
+ ],
+ "limites": [
+  "Todas las reglas ya se habían visto en estos meses por separado: dice que la canasta aguanta, no es un descubrimiento.",
+  "T+R+Z salió de 383 combinaciones: lo de DESC está inflado; lo de acá, menos.",
+  "Son dólares al precio de hoy del NQ. Las compras dejaron 774 USD por mes y las ventas 438.",
+  "Los micros no se parten: con menos ventaja no se puede bajar de uno por regla.",
+  "No se agrega a `config/conservacion.json`: no eran datos vírgenes."
+ ],
+ "frecuencia": "{{VERIFICACION.json#ops_mes}} operaciones por mes entre las tres; en 22 % de los días con operación coinciden dos o más.",
+ "diagnostico": "una canasta fija declarada; la elección se hizo antes y sólo en DESC (`EXPLORACION.md`).",
+ "k68": "excluye — la sesión de un empalme y la siguiente.",
+ "herramientas": [
+  "docs/research/canasta_intradia_t_20261228/leer.py",
+  "docs/research/canasta_intradia_t_20261228/verificar.py",
+  "docs/research/canasta_intradia_t_20261228/patas_trz.py",
+  "docs/research/canasta_intradia_t_20261228/tamanos.py"
+ ],
+ "factor": {
+  "id": "F-CANASTA-TRZ-REP-HOLDOUT-A-FAVOR",
+  "estado": "PALANCA_DE_DISENO",
+  "factor": "Canasta intradía T+R+Z en NQ, un micro cada una, para una cuenta prop de 50K",
+  "efecto": "REP y HOLDOUT desde 2020: {{NUEVOS/TRZ/usd_mes}} USD por mes, t {{NUEVOS/TRZ/t}}, Sharpe {{NUEVOS/TRZ/sharpe}} contra {{NUEVOS/T/sharpe}} de T sola; siete años de siete. T con causas en la canasta sube la pérdida de 33 % a 44 %; sola conviene. Las ocho reglas juntas funden la cuenta (94 %)",
+  "donde": "NQ, REP y HOLDOUT gastados para esta canasta desde 2020",
+  "siguiente": "Último holdout completo desde el 2026-10-01, cuando Nico lo diga. No cambiar patas ni tamaños mirando estos datos",
+  "evidencia": [
+   "docs/research/canasta_intradia_t_20261228/EXPLORACION.md"
+  ]
+ },
+ "medido": "T+R+Z en REP y HOLDOUT desde 2020: +1.214 USD por mes con un micro cada una, t 3,75; a favor.",
+ "no_medido": [
+  "Último holdout (desde el 2026-10-01): queda para después, por decisión de Nico.",
+  "Repartir las ocho reglas en varias cuentas."
+ ]
+}

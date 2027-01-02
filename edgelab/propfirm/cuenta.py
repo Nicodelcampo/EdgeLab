@@ -28,8 +28,8 @@ def planes(root: Path | None = None) -> dict[str, dict[str, Any]]:
 def _sim_cuenta(p, lo, N, H, B, obj1, obj2, dia, total, movil, min_dias, precio, devuelve, tope_dia, consist, plano,
                 r_min, r_max, r_cada, reparto, saldo, seed):
     """Una cuenta por vez durante H días; al romper se compra otra. Columnas: neto a la mitad, neto al final, evaluaciones, fondeadas,
-    retiros y día del primer retiro (-1 si no hubo)."""
-    np.random.seed(seed); L = len(p); out = np.zeros((N, 6))
+    retiros, día del primer retiro (-1 si no hubo) y evaluaciones compradas hasta ese retiro (0 si no hubo)."""
+    np.random.seed(seed); L = len(p); out = np.zeros((N, 7))
     for k in range(N):
         c = -precio; fase = 0; e = 0.0; cuenta = 0.0; alto = 0.0; mejor = 0.0; nd = 0; dr = 0; primero = True; j = 0
         out[k, 2] = 1; out[k, 5] = -1
@@ -52,7 +52,7 @@ def _sim_cuenta(p, lo, N, H, B, obj1, obj2, dia, total, movil, min_dias, precio,
                 elif e >= r_min + plano and dr >= r_cada and parejo:
                     c += reparto * min(e - plano, r_max) * saldo + (precio if (devuelve and primero) else 0.0); primero = False
                     out[k, 4] += 1; e = 0.0; alto = 0.0; mejor = 0.0; dr = 0
-                    if out[k, 5] < 0: out[k, 5] = d + 1
+                    if out[k, 5] < 0: out[k, 5] = d + 1; out[k, 6] = out[k, 2]
             if d == H // 2 - 1: out[k, 0] = c
         out[k, 1] = c
     return out
@@ -72,22 +72,30 @@ def correr(p, lo, plan: dict[str, Any], *, caminos: int = 6000, dias: int = 730,
 def resumir(x: np.ndarray, dias_anio: int) -> dict[str, Any]:
     c = x[:, 5] > 0
     return dict(neto12=round(float(x[:, 0].mean())), neto24=round(float(x[:, 1].mean())), p_retiro12=round(float((c & (x[:, 5] <= dias_anio)).mean()), 3),
+                p_una12=round(float((c & (x[:, 5] <= dias_anio) & (x[:, 6] == 1)).mean()), 3),
                 p_pos24=round(float((x[:, 1] > 0).mean()), 3), evals24=round(float(x[:, 2].mean()), 2), retiros24=round(float(x[:, 4].mean()), 2),
                 meses_primer_retiro=round(float(np.median(x[c, 5]) / dias_anio * 12), 1) if c.any() else None)
 
 
 def evaluar(neto, minimo, nombres: list[str], *, vols=(0.06, 0.08, 0.10, 0.12, 0.15, 0.20), dias_anio: int = 252, costo_plano_1x: float = 0.0,
-            caminos: int = 6000, root: Path | None = None) -> dict[str, Any]:
+            caminos: int = 6000, root: Path | None = None, bruto=None) -> dict[str, Any]:
     """Planes × volatilidad anual × media (contraída a la mitad, cero, medida), dos años. Regla fija, la de CRIPTO_PROP_HYRO: se elige por neto a
-    12 meses con la media contraída y es APTA si P(primer retiro en 12 meses) >= 0,5 y el neto supera a cero y a la misma cuenta sin ventaja."""
+    12 meses con la media contraída y es APTA si P(primer retiro en 12 meses) >= 0,5 y el neto supera a cero y a la misma cuenta sin ventaja.
+    «cero» es neto cero: supone una señal que justo paga sus costos. Con `bruto` (la serie antes de costos) se suma «bruto_cero», la señal que no
+    vale nada y pierde el costo. `p_retiro12` cuenta recompras sin límite; `p_una12`, una sola evaluación."""
     p = np.asarray(neto, float); lo = p if minimo is None else np.asarray(minimo, float)
     if not (np.isfinite(p).all() and np.isfinite(lo).all()): raise ValueError("la serie tiene huecos: completar o filtrar antes")
     if len(p) < 200: raise ValueError(f"muy pocos días ({len(p)}): mínimo 200")
     cat = planes(root); mu, sd = float(p.mean()), float(p.std(ddof=1) * np.sqrt(dias_anio)); T = {}
+    extra = ()
+    if bruto is not None:
+        g = np.asarray(bruto, float)
+        if len(g) != len(p) or not np.isfinite(g).all() or g.mean() < mu or mu == 0: raise ValueError("la serie bruta no corresponde a la neta")
+        extra = (("bruto_cero", (mu - float(g.mean())) / mu),)
     for n in nombres:
         for v in vols:
             k = v / sd
-            for medio, f in (("contraida", 0.5), ("cero", 0.0), ("medida", 1.0)):
+            for medio, f in (("contraida", 0.5), ("cero", 0.0), ("medida", 1.0)) + extra:
                 x = correr((p - (1 - f) * mu) * k, np.minimum(lo - (1 - f) * mu, 0.0) * k, cat[n], caminos=caminos, dias=2 * dias_anio, costo_plano=costo_plano_1x * k)
                 T[f"{n}|vol{round(v * 100)}|{medio}"] = resumir(x, dias_anio)
     el = max((k for k in T if k.endswith("|contraida")), key=lambda k: T[k]["neto12"]); e, z = T[el], T[el.replace("contraida", "cero")]

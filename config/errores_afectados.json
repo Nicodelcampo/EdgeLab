@@ -51,6 +51,7 @@
    "motor_timing_desmediado_v5_20261207": "cita la hipótesis de motor_v3 como motivación; corrió con código posterior al arreglo (queda afectada por K71)",
    "motor_v3c_20261208": "usa la cifra de motor_v3 ya corregida por K69 (0,452)",
    "motor_v4_primas_20261205": "regeneró la base de motor_v3 y usa la cifra corregida (0,452), no la publicada",
+   "primas_holdout_corregida_20261230": "calcula las cinco familias de cero con los precios diarios; no usa el caché ni las cifras del motor",
    "transferencia_generador_20261211": "carpeta del PR 205: corrió el 2026-12-11 con el código posterior al arreglo ea6de4ae6 (2026-12-01); llega a datos.py por roll_nt8, no por la fricción de 6J/USDJPY",
    "literatura_subasta_tesoro_20261211": "carpeta del PR 205: sólo cita transferencia_generador_20261211, que no está afectada",
    "evaluador_canasta_20261211": "carpeta del PR 213: corrió el 2026-12-12 con el código posterior al arreglo ea6de4ae6 (2026-12-01); llega a datos.py por transferir.canasta_que_suma, no por la fricción de 6J/USDJPY",
@@ -100,6 +101,7 @@
   "corregido_en": "befb8d617",
   "revisado_no_afecta": {
    "fabrica_frecuente_prop_v4_20261206": "intradía sin overnight; de fabrica_primas_prop sólo importa constantes de fricción, _sellar_a5 y aplicar_posiciones_y_costos_d1, no cargar_cme_d1_limpio",
+   "primas_holdout_corregida_20261230": "misma lectura, con el roll ajustado por razón (series_diarias(\"razon\"))",
    "primas_holdout_a6_20261209": "corrió después de befb8d617 con el roll ajustado (lo declara su pre-registro); cita fabrica_primas_prop como antecedente",
    "transferencia_generador_20261211": "carpeta del PR 205: corrió el 2026-12-11 con fabrica_primas_prop.py posterior al arreglo befb8d617 (2026-12-09)",
    "literatura_subasta_tesoro_20261211": "carpeta del PR 205: sólo cita transferencia_generador_20261211, que no está afectada"
@@ -149,5 +151,179 @@
    "las otras seis no se remidieron: sus cifras de FOMC no se citan sin remedirlas",
    "flujos_macro_20261119, option_alpha_20261118, roboquant_20261118 y filtros_masivos_20261212 usan is_fomc_day sólo como filtro de exclusión o etiqueta de día macro (5 días de más y 1 de menos): efecto esperable chico, no medido"
   ]
+ },
+ "K74": {
+  "fecha": "2026-12-28",
+  "que": "probar cambios sobre operaciones ya hechas con el minuto o la hora de salida mal puestos: ORB_NQ y RUPTURA_PREVIA con la entrada corrida un minuto (se salteaban pérdidas y una confirmación parecía ganar con t 4), Franklin, AFLOJA y TARDE con salida 15:55/15:59 aunque el stop hubiera saltado, SOM con velas de cinco minutos, C con un minuto de más; órdenes llenadas entre dos ticks; peor momento del día con el signo cambiado en la cuenta",
+  "afecta": [],
+  "familias": [
+   "MEJORAR_TODAS"
+  ],
+  "notas": [
+   "docs/research/mejorar_todas_20261227: los cambios de manejo G1 a G5 usaron esas horas en ORB_NQ, Franklin, AFLOJA y TARDE. El sesgo favorecía al cambio y aun así ninguno sumó: la conclusión «cambiar el manejo no agrega» se mantiene y se repitió con las horas corregidas en docs/research/optimizar_intradia_20261228. Los números por regla de G1 a G5 en esas cuatro no se citan",
+   "las operaciones base (hora de entrada, precio y resultado) estaban bien: no cambia ningún resultado neto publicado ni lo leído en REP u HOLDOUT"
+  ],
+  "resuelto": "2026-12-28: edgelab/sdk/variantes.py (preparar, ubicar_salida, prueba_neutra) y tests/test_variantes.py, que además exige pasar por ahí a todo estudio nuevo que recorra velas"
+ },
+ "K75": {
+  "fecha": "2026-12-28",
+  "que": "el cierre de 16:00 corrido por los cambios de contrato (S.c16) usado como precio en edgelab/sdk/senales.py: retornos divididos por un nivel inflado y huecos medidos contra él",
+  "afecta": [],
+  "familias": [
+   "IDEAS_MASIVAS_OPUS"
+  ],
+  "notas": [
+   "GAP_DOMINGO, DIA_EXTREMO, PRIMA_IV y REBALANCEO_60_40 operaban otros días: sus números anteriores al 2026-12-29 no se citan; los corregidos están en docs/incidents/CIERRE_CORRIDO_COMO_PRECIO_2026-12-28.md",
+   "CAIDA_FUERTE 0,67 (leyó REP) conserva el 99,7 % de los días y PANICO (leyó REP y HOLDOUT) el 100 %: sus lecturas quedan como están"
+  ],
+  "resuelto": "2026-12-29: cierre16_previo y retorno16 en edgelab/sdk/senales.py; `python -m edgelab revisar` rechaza cualquier señal que cambie al desplazar el ajuste; tests/test_traslado.py reproduce el error"
+ },
+ "K76": {
+  "fecha": "2026-12-29",
+  "que": "reloj corrido 672 minutos (11 h 12 min) en los futuros M1 de NT8, del 2020-10-18 10:48 al 2020-10-23 09:48 UTC: la madrugada figuraba como la rueda de Nueva York. Lo encontró Codex; se confirmó contra S&P 500 y Nikkei de Dukascopy",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Cinco ruedas de DESC. En T, ORB_NQ y RUPTURA_PREVIA son 6 operaciones de 4.844 (−0,19 rangos sobre 147): ninguna conclusión cambia y no se remide",
+   "Los scripts que leen el parquet sin leer_m1nt8 siguen con la semana corrida: usar leer_m1nt8 o sacar esas cinco ruedas"
+  ],
+  "resuelto": "2026-12-29: enderezar_reloj en edgelab/research/m1_intradia.py, que usa leer_m1nt8; tests/test_reloj_nt8.py lo reproduce y revisa las ruedas de los datos locales"
+ },
+ "K77": {
+  "fecha": "2026-12-30",
+  "que": "FAM_BONOS_METALES_MOM_ACTIVO medida con cinco fondos en vez de seis: el 2026-12-07 (c5a625622) su lector pasó a ser el de la tanda 2, que no trae DBC, y `if k in barras` lo salteaba sin avisar. El motor v5 usaba el mismo lector y tampoco recibía DBC ni IEI",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "primas_holdout_a6_20261209 (1,02) y primas_premuestra_20261209 (0,73) leyeron la canasta con esa familia en cinco fondos. En DESC la canasta pasa de 0,81 a 0,80 y los meses se parecen en 0,999: la conclusión no cambia, por eso no se invalida. La cifra de HOLDOUT se recalculó con permiso de Nico (primas_holdout_corregida_20261230): 1,013 en vez de 1,017. La premuestra queda sin recalcular",
+   "motor_timing_desmediado_v5_20261207 (NO_CONFIRMA) corrió 42 series en vez de 44; no se remidió",
+   "El forward (tools/forward_eproceso.py) arma su propia lista y sí tiene los seis"
+  ],
+  "resuelto": "2026-12-30: _cargar_yahoo_v2 recibe la lista de cada familia y exigir_activos corta si falta uno; test_k77_cada_familia_recibe_todos_sus_activos lo reproduce"
+ },
+ "K78": {
+  "fecha": "2026-12-30",
+  "que": "causa.p_causa partía por tamaño con rank(method='first'): con tamaños iguales el desempate era el orden de la tabla, casos y controles quedaban en mitades distintas y la p daba cerca de 0,5 hubiera o no causa",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Afectó las p de la causa de oro_vuelta_del_almuerzo_20261230, nq_ventanas_libres_20261230, atrapados_eligen_rupturas_20261229, papers_ssrn_obligados_20261229 y la primera corrida de oro_refugio_20261230. Vueltas a correr y corregidas: ninguna conclusión cambia, porque las descartadas no pagaban el costo"
+  ],
+  "resuelto": "2026-12-30: tamaños iguales van a la misma mitad; test_k78_p_causa_con_tamanos_iguales_ve_la_causa lo reproduce"
+ },
+ "K79": {
+  "fecha": "2026-12-30",
+  "que": "barrido.barrer, eligen_afuera y juzgar sorteaban corriendo filas aunque hubiera varios casos por día: con compras y ventas del mismo día eso rompe el parecido entre ellos, deja un azar demasiado angosto y la p sale chica de más",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "metodo_factores_20261230, parte C, vuelta a correr y corregida en su texto: NOCHE_ARRIBA pasaba con p 0,010 y queda en 0,070; ya no pasa ninguna",
+   "acuerdo_para_el_tamano_20261230 vuelta a correr: el pronóstico junto sigue con p 0,010; su conclusión (no sirve para el tamaño) no cambia",
+   "Los estudios del oro tienen un caso por día y mercado: no los alcanza"
+  ],
+  "resuelto": "2026-12-30: `dia` es obligatorio en las tres funciones y con varios casos por día se da vuelta el signo de días enteros; test_k79_varios_casos_por_dia_no_inventan lo reproduce"
+ },
+ "K80": {
+  "fecha": "2026-12-30",
+  "que": "lectura_ops.leer promediaba por fecha las operaciones del mismo mercado: un día con dos stops contaba como uno, y una regla de dos disparos no se reconocía a sí misma",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "La herramienta tenía un día: sólo se había usado con fichas, que traen una fila por mercado y día (cero repetidas en las 381.526 operaciones repasadas), así que ningún número publicado cambia",
+   "ORB_NQ leída con ella pasaba de +0,203 a +0,178 por día operado; su cifra publicada sale de otro código"
+  ],
+  "resuelto": "2026-12-30: ganado_por_dia suma dentro del mercado y promedia entre mercados; test_dos_operaciones_del_mismo_dia_se_suman_y_los_mercados_se_promedian lo reproduce"
+ },
+ "K81": {
+  "fecha": "2026-12-30",
+  "que": "m1_intradia.orb usaba la media de 2 minutos desde el comienzo de la vela: leía un minuto futuro; y motor_intradia.cargar_5m traía REP si no se le decía nada",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Medido en auditoria_descartes_20261225: corregida, ORB30 con EMA20 pasa de −0,199 a −0,201 R (stop opuesto) y de −0,395 a −0,338 R (mitad). Sigue perdiendo: ninguna conclusión cambia",
+   "Las tres campañas que leían REP por omisión lo tenían registrado y ahora lo piden por su nombre"
+  ],
+  "resuelto": "2026-12-30: ema_2min y bloques sólo DESC por omisión; tests/test_ema_2min_sin_futuro.py lo reproduce"
+ },
+ "K82": {
+  "fecha": "2026-12-30",
+  "que": "`leer ID` y el aviso de apuesta repetida calculaban el costo de las listas auditadas como costo en puntos dividido U; con stop, 1 R no es una U (RUPTURA_PREVIA: 0,15 U) y en el yen U se redondeaba a cero",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Ningún número publicado cambia: la auditoría y las fichas usan el costo de cada operación; el cálculo malo tenía un día y sólo lo mostraba `leer ID`",
+   "RUPTURA_PREVIA mostraba costo 0,007 contra 0,048; ORB_NQ 0,010 contra 0,019; IBS_SESION 0,038 contra 0,026; YEN_PAGO infinito",
+   "Al rehacer las listas aparecieron una a cuatro operaciones distintas en 15 reglas: eran anteriores a corregir la semana del 19 al 23 de octubre de 2020 (K76)"
+  ],
+  "resuelto": "2026-12-30: las listas traen `costo` y `R_puntos`; de_estrategia falla si faltan; tests/test_panorama.py compara el costo de cada lista con el de la auditoría"
+ },
+ "K83": {
+  "fecha": "2026-12-30",
+  "que": "YA_LEIDAS.csv.gz se guardó en docs/estrategias y la red de sinapsis lo leía como una estrategia: `explorar` medía bien y se cortaba al final, sin actualizar la red",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Ningún número cambia: el corte era después de guardar la medición"
+  ],
+  "resuelto": "2026-12-30: curadas saltea lo que no trae entrada y salida; tests/test_competencia.py la corre sobre la carpeta real y exige que estén todas las estrategias de un día"
+ },
+ "K84": {
+  "fecha": "2026-12-30",
+  "que": "Los M1 de 6J y NKD traen velas sueltas de sábado y domingo (unas 350 sesiones de una vela cada uno en DESC, 25 a 34 por año desde 2016): el lector armaba con ellas sesiones fantasma que achicaban el rango medio de 20 sesiones y eran el «ayer» del lunes. NKD trae además una vela con precio cero (2024-01-20)",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Rehechas en DESC las 18 fichas con operaciones en 6J o NKD: ninguna cambia de signo. YEN_PAGO baja de +0,184 a +0,161 R (t 3,8 a 3,7); la familia ID15 pierde fuerza en esos dos mercados (t 2,7 a 1,9) porque aparecen 43 días que antes faltaban",
+   "REP y HOLDOUT de YEN_PAGO, YEN_VOL y YEN_CHOQUE se leyeron con el dato viejo; no se releen"
+  ],
+  "resuelto": "2026-12-30: leer_m1nt8 descarta sesiones de fin de semana y precios en cero; `python -m edgelab datos --revisar` las busca; tests/test_salud_datos.py reproduce el error"
+ },
+ "K85": {
+  "fecha": "2026-12-30",
+  "que": "Promediar primero por día y después entre días, en una regla con varias entradas en el día a horas distintas: pesan más los días de pocas señales, y cuántas señales hubo se sabe recién al final. En un precio al azar inventa ventaja a favor de ir contra el movimiento",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Apareció en la moneda fuerte contra débil: +2,9 puntos básicos netos (t 4,2) que eran −1,9",
+   "Las fichas y las reglas de `docs/estrategias` entran una vez por sesión y mercado, a una hora fija o la primera señal: no les pasa"
+  ],
+  "resuelto": "2026-12-30: `edgelab.sdk.causa.por_operacion`; tests/test_salud_datos.py reproduce el error con un precio al azar"
+ },
+ "K86": {
+  "fecha": "2026-12-30",
+  "que": "`fichas.operaciones` devuelve también las sesiones sin aviso (clase NADA, la comparación). Un script propio que promedia todo mide casi siempre «estar comprado» y no la regla",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Apareció midiendo los avisos de miedo contra la canasta: el domingo daba 1.473 operaciones y −0,024 en vez de 158 y +0,225. Se vio por la cantidad, antes de publicar",
+   "Repasados los scripts que la usan: otro caso, la correlación mensual de la ruptura de BTC y ETH con IBS, 0,18 que es −0,02. No cambia su conclusión"
+  ],
+  "resuelto": "2026-12-30: `fichas.avisos` deja sólo los avisos; tests/test_avisos_solos.py reproduce el error y frena al script que use `operaciones` sin separarlos"
+ },
+ "K87": {
+  "fecha": "2027-01-02",
+  "que": "Redondear los pagos de funding a 8 horas y quedarse con el último (`groupby(...).last`) omite los demás en las monedas que cobran cada 1 o 4 horas",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Apareció en `altcoins_holdout.py` (rama de Antigravity, todavía sin unir): faltaban 30.137 de 77.742 pagos y 41 de 60 archivos; la confirmación publicada no vale",
+   "Repasados los scripts de esta rama con funding: ninguno lo repite. Los archivos diarios de CRIPTO_COMBO ya traen la suma de los pagos del día"
+  ],
+  "resuelto": "2027-01-02: `edgelab.sdk.funding` suma todos los pagos y falla si falta alguno; tests/test_funding_sin_perder_pagos.py reproduce el error y frena al script que lo repita"
+ },
+ "K88": {
+  "fecha": "2027-01-02",
+  "que": "En cripto, borrar los días de otros bloques antes de calcular un promedio móvil: cada tramo DESC pierde sus primeras sesiones y esas operaciones no se cuentan. Es el error corregido en futuros el 2026-12-26 (HISTORIAL_CORTADO_SOLO_DESC), que nunca se buscó en cripto",
+  "afecta": [],
+  "familias": [],
+  "notas": [
+   "Apareció en `opus_nuevo_cripto_20261222/base.py`: la ruptura de Nueva York perdía 144 de 514 operaciones de DESC, que dan −10,7 pb. DESC completo es +22,9 pb y no +36,0",
+   "Las demás variantes de esa carpeta (EXP1 a EXP5) usan la misma base: sus cifras con media de 14 días están recortadas igual. Todas quedaron descartadas o cerradas, así que no se rehacen",
+   "Las simulaciones de HyroTrader con COMBO más ruptura (hyro_dos_patas_20261222 y CUENTAS_Y_ROTACION) usan la cifra inflada: no usarlas",
+   "Revisión del 2027-01-02: CRIPTO_COMBO no está afectada (calcula con toda la historia y filtra al final; 942 días DESC con posición)",
+   "FC84 sí: Sharpe 2,10 pasa a 1,13 con la historia entera. Ver camino_mas_rendidor_20270102",
+   "También recortan opus_cripto_20261222, s2i_cripto_20261224, cripto_tercera_fuente_20261225, criptos_en_juego_intradia_20261225 y los barridos kaggle_cripto_intradia e interdia: todo descartado, no se rehace"
+  ],
+  "resuelto": "2027-01-02: `edgelab.sdk.pasado.con_pasado` da la historia entera con la máscara de lo que se opera y `exigir_pasado` corta si al indicador le faltan días; tests/test_pasado_completo.py reproduce el error; desde el 2027-01-03 la misma prueba frena a cualquier estudio que recorte bloques por su cuenta y calcule medias"
  }
 }

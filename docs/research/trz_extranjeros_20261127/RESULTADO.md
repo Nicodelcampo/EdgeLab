@@ -64,3 +64,5 @@ Ejecutable sin bajar datos con `python tools/trz_extranjeros.py auditar_friccion
   - **Neto proporcional (~`1,0 pb` RT):** **`t = −1,37` (`Sh −0,34`)** (con `1/sd`: **`t = −1,11`**; `T`: `−1,35`; `R`: `−0,36`) — frente al **`t = −4,57`** del titular.
   - **Periodo `2020–2026` (`med_px ~ 15.500`, sin distorsión de escala):** el `R_bruto` por operación sigue en `~0` en Europa (`T DAX −0,0012`, `T CAC +0,0104`, `T FTSE −0,0069`) frente a `+0,164 R` bruto de `T` y `+0,215 R` de `R` en `NQ`.
 - **Conclusión:** la magnitud estaba exagerada ~3,3x por el bug de fricción fija en `2010–2019`, pero **el veredicto cualitativo (`T+R` no transfiere a Europa y `NO_REPETIR`) se sostiene**. Queda pendiente aislar por qué `T_EuroStoxx` produjo `0` operaciones en `2010–2019`.
+
+> **Nota de datos (2026-12-26).** El archivo GRXEUR de HistData trae el Euro Stoxx 50, no el DAX, entre el 15/6/2020 y el 1/12/2023 (`docs/research/volumen_extremo_externo_20261226/EXPLORACION.md`). La fila del DAX mezcla los dos. No se rehízo; el veredicto se apoya también en FTSE y CAC, que dan el mismo signo por su cuenta.

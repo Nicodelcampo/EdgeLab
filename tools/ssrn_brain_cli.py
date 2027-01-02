@@ -63,6 +63,8 @@ def main() -> int:
         return 0
     if args.command == "papers":
         hits = cortex.find_papers(args.query, limit=args.limit, prefer_useful=not args.relevance_only)
+        medidos = json.loads((ROOT / "config" / "papers_medidos.json").read_text(encoding="utf-8"))["papers"]
+        hits = [{**h, "ya_medido_en_edgelab": medidos.get(str(int(h["doc_id"])), "no")} for h in hits]
         print(json.dumps({"query": args.query, "claims_are_evidence": False, "papers": hits},
                          indent=2, ensure_ascii=False, sort_keys=True))
         return 0

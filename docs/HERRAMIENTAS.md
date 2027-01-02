@@ -4,7 +4,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 
 **Antes de escribir un script, módulo o función:** `python tools/existente.py buscar "qué querés hacer"`. Si algo de acá o de `docs/MODULES.md` ya lo hace, se reutiliza (importándolo o reemplazando su lector, como `tools/barrido_horario_etapa_c_parquet.py` hace con `one`). Si se construye igual, el commit dice qué se encontró y por qué no sirve. `tests/test_existente.py` falla si un script nuevo no está acá o si aparece una función copiada.
 
-1125 scripts.
+1132 scripts.
 
 | script | qué hace (primera línea del docstring) |
 |---|---|
@@ -140,6 +140,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/blind_espejo_eventos.py` | Eventos de espejo para la calibración A CIEGAS «¿hay picos acumulados antes de A?» (idea de Nico, 30/09). |
 | `tools/blind_espejo_outcomes.py` | Exploración pedida por Nico (30/09): ¿los espejos que juzgó «con picos» antes de A tienen ventaja sobre los «sin picos»? |
 | `tools/boleta_diaria_nucleo3p.py` | §3.4 — Emisor diario de boleta operativa para el Núcleo 3P (`IBKR + SGOV + Lighter/Binance`). |
+| `tools/boleta_t.py` | Boleta de la canasta intradía T+R+Z en NQ, un micro cada una; o de T sola, con uno o dos micros según las diez causas. Nunca manda órdenes. |
 | `tools/bonos_masella_grabar.py` | Graba cada día la planilla pública «Arbitraje Ratios» de Martín Masella (Google Sheets), que guarda SÓLO la rueda en curso. |
 | `tools/bonos_ratios.py` | BONOS-RATIOS (pre-registro docs/research/bonos_ratios_20261127/PREREGISTRO.md): ¿el ratio ley NY / ley local de bonos argentinos con |
 | `tools/bonos_rotacion.py` | BONOS-ROTACION (pre-registro docs/research/bonos_rotacion_20261127/PREREGISTRO.md): la versión swing de la técnica de Gus Lucioni |
@@ -263,6 +264,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/contraccion_empirica.py` | Paso 2 de docs/research/urgencia_vs_evidencia_20261117/PROPUESTA.md: contracción empírica por selección (edgelab/research/contraccion.py) |
 | `tools/contraste_iv_05.py` | Una sola lectura DESC. No accede a REP. Ver PREREGISTRO. |
 | `tools/convert_l2_to_parquet.py` | Batch conversion script for CME Level 2 depth CSV files to compressed Parquets. |
+| `tools/copia_completa.py` | Frena la escritura de un índice si a la copia le faltan archivos: con una copia parcial de git el índice sale recortado y borra entradas ajenas (pasó dos veces el 2026-12-29). |
 | `tools/correlacion_nominadas.py` | Correlación entre las 12 nominadas al holdout + U1-CRUZADO, con su P&L CAUSAL de DESC + réplica (nunca el holdout). |
 | `tools/correlaciones_vias_20261129.py` | Correlaciones mensuales entre las patas de las vías de rentabilidad (sólo días DESC+REP de A5; nada del HOLDOUT, EMBARGO ni TERMINAL). |
 | `tools/correr_gates.py` | Corre los gates de paridad de todos los oráculos y clasifica los FAIL. |
@@ -350,6 +352,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/embudo_sistema.py` | Tablero ejecutable del Sistema de 4 Compuertas (EdgeLab 2026-12-03). |
 | `tools/emisor_senales_nt8.py` | Emisor de Señales y Validador de Paridad para NinjaTrader 8 (`EdgeLabSpiralBasketExecutor.cs`, 2026-10-29). |
 | `tools/empaquetar_dukascopy_jforex.py` | Empaqueta una descarga JForex de Dukascopy (<SIM>/ticks/YYYY-MM-DD.bin, 32 B big-endian) en parquet para Kaggle, día por día |
+| `tools/enfoque.py` | El enfoque de trabajo de Nico, para que llegue al agente en cada mensaje. Lo llaman los ganchos por mensaje de Claude (`.claude/settings.json`), Codex (`.codex/hooks.json`) y Gemini CLI (`.gemini/settings.json`); |
 | `tools/eod_momentum_m1.py` | EOD_MOM_M1 (2026-12-05): momentum de la última media hora (Gao, Han, Li y Zhou 2018) re-medido sobre M1 largo de NT8 con el motor |
 | `tools/equity_pistas.py` | Curvas de equity IS + OOS de las celdas congeladas (pistas/candidatas) de campañas del embudo (2026-11-01, pedido de Nico: «de las |
 | `tools/equivalence_check.py` | Mide qué tan buen sustituto es una serie de ticks de otra fuente (p. ej. spot XAU/USD de Dukascopy) para la EMA 200/500/2000 de barras de 25 ticks de MGC. |
@@ -440,6 +443,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/finalize_release.py` | Ensambla la release a partir de las partes por activo: manifiesto global, metadatos y README para agentes. |
 | `tools/firma_regimen_generador.py` | Firma de régimen del generador sobre un pool as-of (Pool B): ¿lo elegido rinde más que lo elegido al azar, y cómo decae? |
 | `tools/fixture_p0.py` | fixture_p0.py — Fase A del puente NT8 → EdgeLab: selección de fixture + gate P0. |
+| `tools/flujo_por_minuto.py` | Resume ticks de NT8 (parquet `*_ticks*.parquet`) en velas de un minuto con compras y ventas agresivas. No publica ticks y no lee nada desde el 2026-10-01. |
 | `tools/flujos_inst_20y_20261128.py` | FLUJOS-INST-20Y: Rebalanceo Pension 60/40, Ciclo OpEx/VIX-Expiry, Oro Overnight vs BH y eVRP CBOE Neutral (2006 -> 2026-09). |
 | `tools/forward_diario_sellado.py` | FORWARD-DIARIO: cierres diarios de ETF, FX G10 y tasas cortas al MISMO espejo sellado que los ticks de NT8 y Dukascopy. |
 | `tools/forward_eproceso.py` | FORWARD-EPROCESO: vigilancia con e-proceso (edge y futilidad, válida en todo momento) de las piezas diarias de ETF en el forward. |
@@ -680,6 +684,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/kaggle_subastas_tesoro_20261211.py` | Arma el script de Kaggle de SUBASTAS-TESORO (pre-registro docs/research/subastas_tesoro_20261211/PREREGISTRO.md). |
 | `tools/kaggle_transferencia_20261211.py` | Arma el script autocontenido que corre la medición pre-registrada del generador por transferencia dentro de un notebook de Kaggle. |
 | `tools/kaggle_volumen_reversion_20261211.py` | Arma el script de Kaggle de VOLUMEN-REVERSION (pre-registro docs/research/volumen_reversion_20261211/PREREGISTRO.md). |
+| `tools/kalshi_operaciones.py` | Arma las operaciones reales de Kalshi de las series que se pidan, sólo de días DESC, desde el archivo público TrevorJS/kalshi-trades (2021 a enero de 2026). |
 | `tools/kernels_todos_los_activos.py` | ¿Corren los 6 kernels en TODOS los activos, o sólo en 6E? |
 | `tools/l2_absorption_geometry_check.py` | Chequeo de construcción de SUG-ABS-BARRIER antes de gastar la partición reservada (2026-09-24). |
 | `tools/l2_asof_features.py` | Causal, instrument-neutral MBP-10 observables; no forecast or price outcomes. |
@@ -836,6 +841,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/ortogonalidad_mesetas.py` | Ortogonalidad de las mesetas amplias: ¿la misma regla con otros parámetros es una estrategia descorrelacionada? |
 | `tools/ou1_study.py` | OU-1 — diagnóstico de reversión (Ornstein-Uhlenbeck) por activo × escala, y chequeo de mecanismo en las celdas de GC. |
 | `tools/ou2_mid.py` | OU-2 — ¿la reversión de ZB a 5-15 min sobrevive con el precio medio bid/ask? (descarta el rebote bid-ask). SOLO información. |
+| `tools/panorama.py` | Genera docs/PANORAMA.md: estrategias con su valor y su puesto, datos y recetas, para el contexto del agente. Sin --write, lo muestra. |
 | `tools/papel_m1.py` | Reglas de papel (config/cartera/altas.json) CONGELADAS, re-medidas sobre M1 de Dukascopy 2012–2026 (fuente M1DK, 2026-11-15). |
 | `tools/paridad_atrphase_nt8.py` | Paridad del algoritmo de nt8/strategies/EdgeLabAtrPhaseStop.cs contra el simulador de EdgeLab (run_r): reimplementación línea a línea de la |
 | `tools/paridad_avolzonepoi2.py` | Paridad aVolZonePOI2 NT8 <-> Python: bloques (score, nivel, franja), zonas y clasificación orderblock. |
@@ -1067,6 +1073,7 @@ Estado: VIGENTE. Generado por `python tools/existente.py catalogo --write`; no e
 | `tools/test_js_match.py` | (sin docstring) |
 | `tools/tickbar_diag.py` | TICKBAR-001 B2b — comparador que CLASIFICA la causa del mismatch en tick bars. |
 | `tools/tickbar_diag_v2.py` | TICKBAR-001 classifier v2: separates bar cuts from event attribution. |
+| `tools/ticks_forex.py` | Ticks de Forex y oro al contado listos para la nube: un archivo por mes de sesión y su versión de un segundo. |
 | `tools/toxic_es_estabilidad.py` | TOXIC-ES-1 (docs/research/PREREG_TOXIC_ES_ESTABILIDAD_20260929.md) y CLIMA-NQ-EST-1 |
 | `tools/trace_avzvol_postexpiry_identities.py` | Trace bounded post-expiry source identities; never decode prices or outcomes. |
 | `tools/transfer_rty_emd.py` | TRANSFER-RTY-EMD (pre-registro docs/research/transfer_rty_emd_20261119/PREREGISTRO.md): Z (FundedSync, stop 0,25 × ATR20) y VZ (compresión de |

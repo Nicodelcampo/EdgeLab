@@ -1,0 +1,225 @@
+{
+ "titulo": "Ruptura previa del Nasdaq: en REP suma, pero no concluye",
+ "fecha": "2026-12-26",
+ "campania": "RUPTURA_PREVIA_NQ_REP_20261226",
+ "familia": "RUPTURA_PREVIA_NQ",
+ "veredicto": "NO_CONCLUYE según el criterio fijado: neto {{REP/neto}} R en REP (p {{REP/p}}), cerca de la mitad que en DESC. LORD++ no rechaza (nivel {{lord/nivel :.4f}}). Fuera de DESC, REP y HOLDOUT juntos dan {{FUERA_DE_DESC/neto}} R (p {{FUERA_DE_DESC/p}}, descriptivo).",
+ "gana": "En REP no se puede afirmar: intervalo del neto de {{REP/ic90_neto/0}} a {{REP/ic90_neto/1}}. Fuera de DESC el neto es positivo, de {{FUERA_DE_DESC/ic90_neto/0}} a {{FUERA_DE_DESC/ic90_neto/1}}, pero se sostiene en HOLDOUT, que ya se conocía al abrir REP.",
+ "de_donde": "En REP el contexto no se distingue: sin él la ruptura también suma, {{REP/placebo_neto}} R (p placebo {{REP/p_placebo}}). En DESC y en HOLDOUT perdía.",
+ "tablas": [
+  {
+   "titulo": "La regla entera, desde 2020",
+   "encabezado": [
+    "Corte",
+    "Ops",
+    "Neto R",
+    "Desde",
+    "Hasta",
+    "Total R",
+    "Sharpe",
+    "p",
+    "Sin contexto",
+    "Total sin las 3 mejores"
+   ],
+   "filas": [
+    [
+     "DESC",
+     "{{DESC/ops}}",
+     "{{DESC/neto}}",
+     "{{DESC/ic90_neto/0}}",
+     "{{DESC/ic90_neto/1}}",
+     "{{DESC/total}}",
+     "{{DESC/sharpe}}",
+     "{{DESC/p}}",
+     "{{DESC/placebo_neto}}",
+     "{{DESC/sin_3_mejores}}"
+    ],
+    [
+     "REP",
+     "{{REP/ops}}",
+     "{{REP/neto}}",
+     "{{REP/ic90_neto/0}}",
+     "{{REP/ic90_neto/1}}",
+     "{{REP/total}}",
+     "{{REP/sharpe}}",
+     "{{REP/p}}",
+     "{{REP/placebo_neto}}",
+     "{{REP/sin_3_mejores}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/ops}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/ic90_neto/0}}",
+     "{{HOLDOUT/ic90_neto/1}}",
+     "{{HOLDOUT/total}}",
+     "{{HOLDOUT/sharpe}}",
+     "{{HOLDOUT/p}}",
+     "{{HOLDOUT/placebo_neto}}",
+     "{{HOLDOUT/sin_3_mejores}}"
+    ],
+    [
+     "Todo",
+     "{{TOTAL/ops}}",
+     "{{TOTAL/neto}}",
+     "{{TOTAL/ic90_neto/0}}",
+     "{{TOTAL/ic90_neto/1}}",
+     "{{TOTAL/total}}",
+     "{{TOTAL/sharpe}}",
+     "{{TOTAL/p}}",
+     "{{TOTAL/placebo_neto}}",
+     "{{TOTAL/sin_3_mejores}}"
+    ],
+    [
+     "Fuera de DESC",
+     "{{FUERA_DE_DESC/ops}}",
+     "{{FUERA_DE_DESC/neto}}",
+     "{{FUERA_DE_DESC/ic90_neto/0}}",
+     "{{FUERA_DE_DESC/ic90_neto/1}}",
+     "{{FUERA_DE_DESC/total}}",
+     "{{FUERA_DE_DESC/sharpe}}",
+     "{{FUERA_DE_DESC/p}}",
+     "{{FUERA_DE_DESC/placebo_neto}}",
+     "{{FUERA_DE_DESC/sin_3_mejores}}"
+    ],
+    [
+     "2020-2024",
+     "{{D2020_2024/ops}}",
+     "{{D2020_2024/neto}}",
+     "{{D2020_2024/ic90_neto/0}}",
+     "{{D2020_2024/ic90_neto/1}}",
+     "{{D2020_2024/total}}",
+     "{{D2020_2024/sharpe}}",
+     "{{D2020_2024/p}}",
+     "{{D2020_2024/placebo_neto}}",
+     "{{D2020_2024/sin_3_mejores}}"
+    ],
+    [
+     "2025-2026",
+     "{{D2025_2026/ops}}",
+     "{{D2025_2026/neto}}",
+     "{{D2025_2026/ic90_neto/0}}",
+     "{{D2025_2026/ic90_neto/1}}",
+     "{{D2025_2026/total}}",
+     "{{D2025_2026/sharpe}}",
+     "{{D2025_2026/p}}",
+     "{{D2025_2026/placebo_neto}}",
+     "{{D2025_2026/sin_3_mejores}}"
+    ],
+    [
+     "2025-2026 fuera de DESC",
+     "{{FUERA_2025_2026/ops}}",
+     "{{FUERA_2025_2026/neto}}",
+     "{{FUERA_2025_2026/ic90_neto/0}}",
+     "{{FUERA_2025_2026/ic90_neto/1}}",
+     "{{FUERA_2025_2026/total}}",
+     "{{FUERA_2025_2026/sharpe}}",
+     "{{FUERA_2025_2026/p}}",
+     "{{FUERA_2025_2026/placebo_neto}}",
+     "{{FUERA_2025_2026/sin_3_mejores}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "Total por año, en R",
+   "encabezado": [
+    "Año",
+    "DESC",
+    "REP",
+    "HOLDOUT",
+    "Todo"
+   ],
+   "filas": [
+    [
+     "2020",
+     "{{DESC/por_anio/2020}}",
+     "{{REP/por_anio/2020}}",
+     "{{HOLDOUT/por_anio/2020}}",
+     "{{TOTAL/por_anio/2020}}"
+    ],
+    [
+     "2021",
+     "{{DESC/por_anio/2021}}",
+     "{{REP/por_anio/2021}}",
+     "{{HOLDOUT/por_anio/2021}}",
+     "{{TOTAL/por_anio/2021}}"
+    ],
+    [
+     "2022",
+     "{{DESC/por_anio/2022}}",
+     "{{REP/por_anio/2022}}",
+     "{{HOLDOUT/por_anio/2022}}",
+     "{{TOTAL/por_anio/2022}}"
+    ],
+    [
+     "2023",
+     "{{DESC/por_anio/2023}}",
+     "{{REP/por_anio/2023}}",
+     "{{HOLDOUT/por_anio/2023}}",
+     "{{TOTAL/por_anio/2023}}"
+    ],
+    [
+     "2024",
+     "{{DESC/por_anio/2024}}",
+     "{{REP/por_anio/2024}}",
+     "{{HOLDOUT/por_anio/2024}}",
+     "{{TOTAL/por_anio/2024}}"
+    ],
+    [
+     "2025",
+     "{{DESC/por_anio/2025}}",
+     "{{REP/por_anio/2025}}",
+     "{{HOLDOUT/por_anio/2025}}",
+     "{{TOTAL/por_anio/2025}}"
+    ],
+    [
+     "2026",
+     "{{DESC/por_anio/2026}}",
+     "{{REP/por_anio/2026}}",
+     "{{HOLDOUT/por_anio/2026}}",
+     "{{TOTAL/por_anio/2026}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "La regla entera suma {{TOTAL/total}} R en {{TOTAL/ops}} operaciones y ningún año pierde. Incluye DESC, donde se eligió: está inflada.",
+  "2025 y 2026 siguen flojos: {{D2025_2026/neto}} R por operación contra {{D2020_2024/neto}} antes. Fuera de DESC quedan {{FUERA_2025_2026/neto}} R en {{FUERA_2025_2026/ops}} operaciones: casi nada.",
+  "Gana pocas veces y mucho: acierta {{TOTAL/aciertos}}, con hasta {{TOTAL/racha}} pérdidas seguidas y una caída de {{TOTAL/peor_caida}} R.",
+  "Reescrita día por día desde las velas: {{VERIFICACION.json#dias_comunes}} de {{VERIFICACION.json#publicadas}} días y lados iguales; {{VERIFICACION.json#dif_mayor_a_un_centesimo}} difiere en más de un centésimo de R."
+ ],
+ "limites": [
+  "REP se abrió sabiendo que HOLDOUT había salido a favor.",
+  "Potencia declarada: 0,62 con el efecto medido y 0,27 con la mitad.",
+  "REP no es del todo virgen: el ORB con contexto, pariente cercana, ya se había leído en estos meses.",
+  "La caída de los cortes sueltos salta entre meses separados: la que vale es la de la regla entera.",
+  "Los días de embargo entre bloques no están calculados.",
+  "El deslizamiento de la apertura no está medido, y el stop es corto."
+ ],
+ "frecuencia": "{{REP/ops_mes}} operaciones por mes en REP y {{TOTAL/ops_mes}} en la regla entera.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "excluye — sesión con empalme, la siguiente y las que siguen a un hueco.",
+ "herramientas": [
+  "docs/research/ruptura_previa_nq_rep_20261226/leer.py",
+  "docs/research/ruptura_previa_nq_holdout_20261226/regla.py",
+  "docs/research/ruptura_previa_nq_holdout_20261226/verificar.py",
+  "edgelab/sdk/regla_fija.py"
+ ],
+ "factor": {
+  "id": "F-RUPTURA-PREVIA-REP-NO-CONCLUYE",
+  "estado": "EN_SEGUIMIENTO",
+  "factor": "Ruptura del rango 09:00-09:15 del NQ con 2 de 3 contextos",
+  "efecto": "REP {{REP/neto}} R, HOLDOUT {{HOLDOUT/neto}}, juntos {{FUERA_DE_DESC/neto}}; 2025-26 {{D2025_2026/neto}}",
+  "donde": "NQ M1 desde 2020",
+  "siguiente": "Papel; no queda dato sin leer ni se ajusta",
+  "reemplaza": "F-RUPTURA-PREVIA-HOLDOUT-A-FAVOR",
+  "evidencia": [
+   "docs/research/ruptura_previa_nq_holdout_20261226/RESULTADO.md"
+  ]
+ },
+ "medido": "Ruptura previa del Nasdaq en REP: positiva sin concluir; la regla entera quedó leída hasta septiembre de 2026.",
+ "no_medido": [
+  "Operación en papel o en vivo.",
+  "Deslizamiento real en la apertura."
+ ]
+}

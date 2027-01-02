@@ -1,5 +1,5 @@
 {
- "_doc": "Reglas de cuentas prop por saldo (cripto y CFD), como fracción del saldo inicial. Las lee edgelab/propfirm/cuenta.py. Las cuentas de futuros con contratos (Lucid, Topstep) siguen en los catalogo_*.json y edgelab/propfirm/rules.py. Al cambiar una regla: actualizar `leido` y `fuente`. `retiro_max` null = sin tope; `tope_dia_objetivo` = fracción del objetivo que cuenta como mucho un día; `consistencia` = peso máximo del mejor día en la ganancia total.",
+ "_doc": "Reglas de cuentas prop por saldo (cripto y CFD), como fracción del saldo inicial. Las lee edgelab/propfirm/cuenta.py. Las cuentas de futuros con contratos (Lucid, Topstep) siguen en los catalogo_*.json y edgelab/propfirm/rules.py. Al cambiar una regla: actualizar `leido` y `fuente`. `retiro_max` null = sin tope; `tope_dia_objetivo` = fracción del objetivo que cuenta como mucho un día; `consistencia` = peso máximo del mejor día en la ganancia total. Precios, tamaños y topes por persona al día: canon_cuentas.json.",
  "planes": {
   "HYRO_DOS_PASOS": {
    "firma": "HyroTrader",
@@ -21,7 +21,8 @@
    "retiro_cada_dias": 0,
    "reparto": 0.8,
    "leido": "2026-12-15",
-   "fuente": "https://www.hyrotrader.com/trading-rules/"
+   "fuente": "https://www.hyrotrader.com/trading-rules/",
+   "nota": "Leído el 2026-12-25: se puede retirar desde 25 USD; 5 % es el tope de cada retiro y lo que lo pasa se pierde. retiro_min 0,05 es elección nuestra (se deja por los resultados publicados); retirar con 1 % rinde 13 a 30 % más. Prohíbe repetir operaciones entre cuentas propias"
   },
   "HYRO_UN_PASO": {
    "firma": "HyroTrader",
@@ -42,7 +43,8 @@
    "retiro_cada_dias": 0,
    "reparto": 0.8,
    "leido": "2026-12-15",
-   "fuente": "https://www.hyrotrader.com/trading-rules/"
+   "fuente": "https://www.hyrotrader.com/trading-rules/",
+   "nota": "Leído el 2026-12-25: se puede retirar desde 25 USD; 5 % es el tope de cada retiro y lo que lo pasa se pierde. retiro_min 0,05 es elección nuestra (se deja por los resultados publicados); retirar con 1 % rinde 13 a 30 % más. Prohíbe repetir operaciones entre cuentas propias"
   },
   "HYRO_CORE": {
    "firma": "HyroTrader",
@@ -63,7 +65,8 @@
    "retiro_cada_dias": 0,
    "reparto": 0.8,
    "leido": "2026-12-15",
-   "fuente": "https://www.hyrotrader.com/trading-rules/"
+   "fuente": "https://www.hyrotrader.com/trading-rules/",
+   "nota": "Leído el 2026-12-25: se puede retirar desde 25 USD; 5 % es el tope de cada retiro y lo que lo pasa se pierde. retiro_min 0,05 es elección nuestra (se deja por los resultados publicados); retirar con 1 % rinde 13 a 30 % más. Prohíbe repetir operaciones entre cuentas propias"
   },
   "FTMO_DOS_PASOS": {
    "firma": "FTMO (Swing)",
@@ -131,7 +134,7 @@
    "reparto": 0.9,
    "leido": "2026-12-23",
    "fuente": "https://ftmo.com/en/trading-objectives/",
-   "nota": "precio supuesto igual al de dos pasos: sin verificar; el piso móvil se toma sin tope (conservador)"
+   "nota": "100K: 499 EUR (oferta 399) leído el 2026-12-25, cerca de los 580 USD usados con EUR/USD supuesto 1,17; el piso móvil se toma sin tope (conservador)"
   },
   "PHIDIAS_PREMIUM_100K": {
    "firma": "Phidias (Premium, swing futuros)",
@@ -176,6 +179,98 @@
    "leido": "2026-12-19",
    "fuente": "https://phidiaspropfirm.com/swing-allowed",
    "nota": "50K: objetivo 3.000, piso EOD trailing 2.500 USD; precio 180 supuesto igual al de 100K (sin verificar)"
+  },
+  "TTP_FLEX_DIA_100K": {
+   "dia": 1.0,
+   "min_dias": 3,
+   "devuelve": false,
+   "tope_dia_objetivo": null,
+   "retiro_max": null,
+   "retiro_cada_dias": 10,
+   "reparto": 0.7,
+   "leido": "2026-12-27",
+   "firma": "Trade The Pool (acciones)",
+   "saldo": 100000,
+   "objetivos": [
+    0.06
+   ],
+   "pausa": 0.02,
+   "total": 0.04,
+   "movil": false,
+   "precio": 545,
+   "consistencia": 0.5,
+   "retiro_min": 0.003,
+   "fuente": "https://tradethepool.com/program-terms/",
+   "nota": "La pausa diaria cierra las posiciones y no quema la cuenta: quien arma la serie la corta en ese valor (`pausa`). Simulada; comisión 0,005 USD por acción y mínimo 0,75 por orden; cierra 15:50; no cuenta ganancias de menos de 10 centavos por acción; entra sólo con 200.000 acciones operadas y hasta 5 % del minuto previo. Consistencia es por posición; acá se aplica al día (más dura). Total fijo, pasa al saldo inicial al llegar a 3 pausas (no modelado)"
+  },
+  "TTP_FLEX_DIA_25K": {
+   "dia": 1.0,
+   "min_dias": 3,
+   "devuelve": false,
+   "tope_dia_objetivo": null,
+   "retiro_max": null,
+   "retiro_cada_dias": 10,
+   "reparto": 0.7,
+   "leido": "2026-12-27",
+   "firma": "Trade The Pool (acciones)",
+   "saldo": 25000,
+   "objetivos": [
+    0.06
+   ],
+   "pausa": 0.02,
+   "total": 0.04,
+   "movil": false,
+   "precio": 120,
+   "consistencia": 0.5,
+   "retiro_min": 0.012,
+   "fuente": "https://tradethepool.com/program-terms/",
+   "nota": "La pausa diaria cierra las posiciones y no quema la cuenta: quien arma la serie la corta en ese valor (`pausa`). Simulada; comisión 0,005 USD por acción y mínimo 0,75 por orden; cierra 15:50; no cuenta ganancias de menos de 10 centavos por acción; entra sólo con 200.000 acciones operadas y hasta 5 % del minuto previo. Consistencia es por posición; acá se aplica al día (más dura). Total fijo, pasa al saldo inicial al llegar a 3 pausas (no modelado)"
+  },
+  "TRADING_PIT_ACCIONES_50K": {
+   "dia": 1.0,
+   "min_dias": 3,
+   "devuelve": false,
+   "tope_dia_objetivo": null,
+   "retiro_max": null,
+   "retiro_cada_dias": 10,
+   "reparto": 0.7,
+   "leido": "2026-12-27",
+   "firma": "The Trading Pit (acciones)",
+   "saldo": 50000,
+   "objetivos": [
+    0.06
+   ],
+   "pausa": 0.02,
+   "total": 0.04,
+   "movil": true,
+   "precio": 265,
+   "consistencia": 0.4,
+   "retiro_min": 0.004,
+   "fuente": "https://traderssecondbrain.com/guides/prop-firms-for-stock-traders",
+   "nota": "Leído en una comparación de terceros, no en el contrato. 225 EUR ≈ 265 USD (supuesto). El piso móvil deja de subir en el saldo inicial (no modelado: más duro). Sin posiciones de noche"
+  },
+  "FUNDEDNEXT_DOS_PASOS": {
+   "firma": "FundedNext (Stellar 2-Step)",
+   "saldo": 25000,
+   "objetivos": [
+    0.08,
+    0.05
+   ],
+   "dia": 0.05,
+   "total": 0.1,
+   "movil": false,
+   "min_dias": 5,
+   "precio": 199.99,
+   "devuelve": true,
+   "tope_dia_objetivo": null,
+   "consistencia": null,
+   "retiro_min": 0.01,
+   "retiro_max": null,
+   "retiro_cada_dias": 15,
+   "reparto": 0.8,
+   "leido": "2026-12-28",
+   "fuente": "https://help.fundednext.com/en/articles/17255124-stellar-2-step-challenge",
+   "nota": "primer retiro a los 21 días corridos y después cada 14: se usan 15 ruedas para todos, prudente. Descontar hasta 3,5 % por retiro. Fondeada: riesgo abierto máximo 3 %, noticias cuentan 40 % de lo ganado y prohibido copiar"
   }
  }
 }

@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python tools/enfoque.py BeforeAgent",
+            "timeout": 10000
+          }
+        ]
+      }
+    ]
+  }
+}

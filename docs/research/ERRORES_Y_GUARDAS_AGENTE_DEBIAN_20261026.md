@@ -319,6 +319,11 @@ Fuente: `docs/research/m1_largo_20261117/AUDITORIA_Y_VIEJAS.md`. Índice de lect
     cuando un lector se revisa) y `preflight.errores_k68_preregistro`, que hace fallar `validar_preregistro` (y por lo tanto
     `registro_global.py preregistrado`) si el pre-registro nombra un lector sin revisar. Los 55 pre-registros anteriores quedan en la lista
     cerrada `config/preregistros_sin_k68.json`.
+- **K74, cambios medidos sobre operaciones con el minuto corrido o la salida mal fechada (2026-12-28, pedido de Nico: «asegurate que la corrección de los errores que cometés se estandarice para que no se puedan volver a cometer»).**
+  Una confirmación de entrada en RUPTURA_PREVIA parecía ganar con t 4,4 en años independientes; era un minuto corrido que salteaba las pérdidas del primer minuto. Con el minuto bien, en el año que no eligió resta 5 rangos.
+  Guarda (código): `edgelab.sdk.variantes.preparar` rechaza la tabla si la vela de entrada no abre en el precio de entrada, si el precio de salida no existe en su vela o si hay años sellados; `ubicar_salida` encuentra el minuto real;
+  `prueba_neutra` corre el cambio en doce mercados al azar, donde nadie puede ganar: si gana, mira el futuro. `tests/test_variantes.py` reproduce los errores y no deja entrar estudios nuevos que recorran velas por su cuenta.
+  Regla: un resultado que sorprende para bien pasa por la prueba neutra antes de contarse.
 
 - **Ranking móvil con huecos (2026-11-18).** `rolling(250).apply` devolvía NaN las 250 sesiones siguientes a cada sesión sin barras
   nocturnas: la mitad de algunos años quedaba sin estado. **Arreglo:** el ranking se calcula sobre las sesiones con dato.

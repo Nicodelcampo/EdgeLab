@@ -1,0 +1,96 @@
+{
+ "meseta": {
+  "variantes": 48,
+  "a_favor": 47,
+  "correlacion_mensual_mediana_con_la_elegida": 0.81
+ },
+ "sin_ventaja": {
+  "la_mejor_con_t_2_o_mas": 0.133,
+  "variantes_a_favor_en_esos_casos": 0.96
+ },
+ "mercados": {
+  "DESC": {
+   "a_favor": 12,
+   "de": 13,
+   "por_mercado": {
+    "6B": 0.071,
+    "6E": 0.148,
+    "6J": 0.047,
+    "CL": 0.082,
+    "EMD": 0.238,
+    "ES": 0.18,
+    "GC": 0.092,
+    "HG": 0.059,
+    "NG": 0.099,
+    "NQ": 0.19,
+    "RTY": 0.038,
+    "SI": 0.003,
+    "YM": -0.013
+   }
+  },
+  "REP": {
+   "a_favor": 9,
+   "de": 13,
+   "por_mercado": {
+    "6B": 0.259,
+    "6E": -0.091,
+    "6J": 0.215,
+    "CL": 0.007,
+    "EMD": 0.505,
+    "ES": 0.117,
+    "GC": 0.058,
+    "HG": -0.136,
+    "NG": -0.083,
+    "NQ": 0.019,
+    "RTY": -0.02,
+    "SI": 0.065,
+    "YM": 0.295
+   }
+  },
+  "HOLDOUT": {
+   "a_favor": 6,
+   "de": 13,
+   "por_mercado": {
+    "6B": -0.01,
+    "6E": -0.067,
+    "6J": -0.065,
+    "CL": -0.039,
+    "EMD": 0.004,
+    "ES": 0.051,
+    "GC": -0.105,
+    "HG": 0.204,
+    "NG": -0.053,
+    "NQ": -0.057,
+    "RTY": 0.207,
+    "SI": 0.017,
+    "YM": 0.062
+   }
+  }
+ },
+ "mismo_dia": {
+  "ops": 3042,
+  "dias": 1214,
+  "dias_por_mes": 10.0,
+  "correlacion_entre_operaciones_del_dia": 0.4
+ },
+ "mensual": {
+  "DESC": {
+   "meses": 121,
+   "R": 1.62,
+   "error": 0.46
+  },
+  "REP": {
+   "meses": 34,
+   "R": 1.14,
+   "error": 0.84
+  },
+  "HOLDOUT": {
+   "meses": 52,
+   "R": 0.03,
+   "error": 0.64
+  }
+ },
+ "DESC menos REP, en errores": 0.5,
+ "DESC menos HOLDOUT, en errores": 2.01,
+ "REP menos HOLDOUT, en errores": 1.04
+}

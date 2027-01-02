@@ -3836,13 +3836,389 @@
   "ORB_CONTEXTO": {
    "alfa": 0.05,
    "w0": 0.025,
-   "t": 1,
-   "rechazos": [],
+   "t": 2,
+   "rechazos": [
+    2
+   ],
    "historia": [
     {
      "t": 1,
      "etiqueta": "orb_contexto_nq_rep_20261223",
      "p": 0.1083,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 2,
+     "etiqueta": "orb_contexto_nq_holdout_20261226",
+     "p": 0.0,
+     "nivel": 0.003607974489558189,
+     "rechazo": true,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "RUPTURA_PREVIA_NQ": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 2,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "ruptura_previa_nq_holdout_20261226",
+     "p": 0.0136,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 2,
+     "etiqueta": "ruptura_previa_nq_rep_20261226",
+     "p": 0.1718,
+     "nivel": 0.003607974489558189,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "PANICO_INDICES": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "panico_rep_holdout_20261226",
+     "p": 0.3156,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "CANASTA_TOTAL": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "canasta_total_rep_holdout_20261226",
+     "p": 0.0745,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "YEN_PAGO_JAPON": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 2,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "yen_pago_rep_20261226",
+     "p": 0.1205,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 2,
+     "etiqueta": "yen_pago_holdout_20261227",
+     "p": 0.2966,
+     "nivel": 0.003607974489558189,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "NOCHE_ARRIBA_MIEDO_INDICES": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "noche_arriba_con_miedo_rep_holdout_20261226",
+     "p": 0.1156,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "RUPTURAS_INDICE_DEBIL": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "rupturas_indice_debil_rep_holdout_20261226",
+     "p": 0.6501,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "ACCIONES_CON_BALANCE": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 3,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "acciones_balance_rep_20261227",
+     "p": 0.0361,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 2,
+     "etiqueta": "salto_vela_rep_holdout_20261227",
+     "p": 0.2324,
+     "nivel": 0.003607974489558189,
+     "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 3,
+     "etiqueta": "ruptura_balance_holdout_20261227",
+     "p": 0.8363,
+     "nivel": 0.0018858947159882456,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "TRABADO_CON_AMPLITUD": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 2,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "trabado_amplitud_rep_20261227",
+     "p": 0.0861,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    },
+    {
+     "t": 2,
+     "etiqueta": "trabado_amplitud_holdout_20261227",
+     "p": 0.479,
+     "nivel": 0.003607974489558189,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "DOBLE_PICO_METALES": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "doble_pico_rep_holdout_20261227",
+     "p": 0.6112,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "AVISOS_NOCTURNOS_INDICES": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "avisos_nocturnos_rep_holdout_20261227",
+     "p": 0.5427,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "MIEDO_GIGANTES_EN_CORTO": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "miedo_gigantes_rep_holdout_20261227",
+     "p": 0.0796,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "T_SIETE_CAUSAS": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "t_siete_causas_20261228",
+     "p": 0.062,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "CANASTA_TRZ": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [
+    1
+   ],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "canasta_intradia_t_20261228",
+     "p": 0.0002,
+     "nivel": 0.010937333410740489,
+     "rechazo": true,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "BONOS_MANDAN_CON_MIEDO": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "bonos_miedo_rep_holdout_20261228",
+     "p": 0.8582,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "RUPTURAS_ACOMPANADAS": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "acompanadas_rep_holdout_20261228",
+     "p": 0.059,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "CIERRE_NQ_CON_TENSION": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "cierre_nq_rep_holdout_20261229",
+     "p": 0.152,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "ORO_REFUGIO_0301": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "oro_0301_rep_holdout_20261230",
+     "p": 0.7568,
+     "nivel": 0.010937333410740489,
+     "rechazo": false,
+     "reservada": true
+    }
+   ],
+   "gamma": "finita",
+   "metodo": "LORD++"
+  },
+  "RUPTURA_NY_CRIPTO": {
+   "alfa": 0.05,
+   "w0": 0.025,
+   "t": 1,
+   "rechazos": [],
+   "historia": [
+    {
+     "t": 1,
+     "etiqueta": "ruptura_ny_cripto_rep_holdout_20270102",
+     "p": 0.2437,
      "nivel": 0.010937333410740489,
      "rechazo": false,
      "reservada": true
@@ -7222,6 +7598,282 @@
    "familia": "ORB_CONTEXTO",
    "run_id": "orb_contexto_nq_rep_20261223",
    "reservada": true
+  },
+  "RUPTURA_PREVIA_NQ::ruptura_previa_nq_holdout_20261226": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0136,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "RUPTURA_PREVIA_NQ",
+   "run_id": "ruptura_previa_nq_holdout_20261226",
+   "reservada": true
+  },
+  "RUPTURA_PREVIA_NQ::ruptura_previa_nq_rep_20261226": {
+   "nivel": 0.003607974489558189,
+   "p_simes": 0.1718,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 2,
+   "familia": "RUPTURA_PREVIA_NQ",
+   "run_id": "ruptura_previa_nq_rep_20261226",
+   "reservada": true
+  },
+  "ORB_CONTEXTO::orb_contexto_nq_holdout_20261226": {
+   "nivel": 0.003607974489558189,
+   "p_simes": 0.0,
+   "rechazo": true,
+   "confirmadas": [
+    {
+     "test": "ORB_NQ",
+     "p": 0.0,
+     "nivel": 0.003607974489558189
+    }
+   ],
+   "m": 1,
+   "t": 2,
+   "familia": "ORB_CONTEXTO",
+   "run_id": "orb_contexto_nq_holdout_20261226",
+   "reservada": true
+  },
+  "PANICO_INDICES::panico_rep_holdout_20261226": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.3156,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "PANICO_INDICES",
+   "run_id": "panico_rep_holdout_20261226",
+   "reservada": true
+  },
+  "CANASTA_TOTAL::canasta_total_rep_holdout_20261226": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0745,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "CANASTA_TOTAL",
+   "run_id": "canasta_total_rep_holdout_20261226",
+   "reservada": true
+  },
+  "YEN_PAGO_JAPON::yen_pago_rep_20261226": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.1205,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "YEN_PAGO_JAPON",
+   "run_id": "yen_pago_rep_20261226",
+   "reservada": true
+  },
+  "NOCHE_ARRIBA_MIEDO_INDICES::noche_arriba_con_miedo_rep_holdout_20261226": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.1156,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "NOCHE_ARRIBA_MIEDO_INDICES",
+   "run_id": "noche_arriba_con_miedo_rep_holdout_20261226",
+   "reservada": true
+  },
+  "RUPTURAS_INDICE_DEBIL::rupturas_indice_debil_rep_holdout_20261226": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.6501,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "RUPTURAS_INDICE_DEBIL",
+   "run_id": "rupturas_indice_debil_rep_holdout_20261226",
+   "reservada": true
+  },
+  "ACCIONES_CON_BALANCE::acciones_balance_rep_20261227": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0361,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "ACCIONES_CON_BALANCE",
+   "run_id": "acciones_balance_rep_20261227",
+   "reservada": true
+  },
+  "TRABADO_CON_AMPLITUD::trabado_amplitud_rep_20261227": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0861,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "TRABADO_CON_AMPLITUD",
+   "run_id": "trabado_amplitud_rep_20261227",
+   "reservada": true
+  },
+  "TRABADO_CON_AMPLITUD::trabado_amplitud_holdout_20261227": {
+   "nivel": 0.003607974489558189,
+   "p_simes": 0.479,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 2,
+   "familia": "TRABADO_CON_AMPLITUD",
+   "run_id": "trabado_amplitud_holdout_20261227",
+   "reservada": true
+  },
+  "DOBLE_PICO_METALES::doble_pico_rep_holdout_20261227": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.6112,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "DOBLE_PICO_METALES",
+   "run_id": "doble_pico_rep_holdout_20261227",
+   "reservada": true
+  },
+  "ACCIONES_CON_BALANCE::salto_vela_rep_holdout_20261227": {
+   "nivel": 0.003607974489558189,
+   "p_simes": 0.2324,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 2,
+   "familia": "ACCIONES_CON_BALANCE",
+   "run_id": "salto_vela_rep_holdout_20261227",
+   "reservada": true
+  },
+  "ACCIONES_CON_BALANCE::ruptura_balance_holdout_20261227": {
+   "nivel": 0.0018858947159882456,
+   "p_simes": 0.8363,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 3,
+   "familia": "ACCIONES_CON_BALANCE",
+   "run_id": "ruptura_balance_holdout_20261227",
+   "reservada": true
+  },
+  "YEN_PAGO_JAPON::yen_pago_holdout_20261227": {
+   "nivel": 0.003607974489558189,
+   "p_simes": 0.2966,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 2,
+   "familia": "YEN_PAGO_JAPON",
+   "run_id": "yen_pago_holdout_20261227",
+   "reservada": true
+  },
+  "AVISOS_NOCTURNOS_INDICES::avisos_nocturnos_rep_holdout_20261227": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.5427,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "AVISOS_NOCTURNOS_INDICES",
+   "run_id": "avisos_nocturnos_rep_holdout_20261227",
+   "reservada": true
+  },
+  "MIEDO_GIGANTES_EN_CORTO::miedo_gigantes_rep_holdout_20261227": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0796,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "MIEDO_GIGANTES_EN_CORTO",
+   "run_id": "miedo_gigantes_rep_holdout_20261227",
+   "reservada": true
+  },
+  "T_SIETE_CAUSAS::t_siete_causas_20261228": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.062,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "T_SIETE_CAUSAS",
+   "run_id": "t_siete_causas_20261228",
+   "reservada": true
+  },
+  "CANASTA_TRZ::canasta_intradia_t_20261228": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.0002,
+   "rechazo": true,
+   "confirmadas": [
+    {
+     "test": "NETO_POR_DIA",
+     "p": 0.0002,
+     "nivel": 0.010937333410740489
+    }
+   ],
+   "m": 1,
+   "t": 1,
+   "familia": "CANASTA_TRZ",
+   "run_id": "canasta_intradia_t_20261228",
+   "reservada": true
+  },
+  "BONOS_MANDAN_CON_MIEDO::bonos_miedo_rep_holdout_20261228": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.8582,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "BONOS_MANDAN_CON_MIEDO",
+   "run_id": "bonos_miedo_rep_holdout_20261228",
+   "reservada": true
+  },
+  "RUPTURAS_ACOMPANADAS::acompanadas_rep_holdout_20261228": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.059,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "RUPTURAS_ACOMPANADAS",
+   "run_id": "acompanadas_rep_holdout_20261228",
+   "reservada": true
+  },
+  "CIERRE_NQ_CON_TENSION::cierre_nq_rep_holdout_20261229": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.152,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "CIERRE_NQ_CON_TENSION",
+   "run_id": "cierre_nq_rep_holdout_20261229",
+   "reservada": true
+  },
+  "ORO_REFUGIO_0301::oro_0301_rep_holdout_20261230": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.7568,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "ORO_REFUGIO_0301",
+   "run_id": "oro_0301_rep_holdout_20261230",
+   "reservada": true
+  },
+  "RUPTURA_NY_CRIPTO::ruptura_ny_cripto_rep_holdout_20270102": {
+   "nivel": 0.010937333410740489,
+   "p_simes": 0.2437,
+   "rechazo": false,
+   "confirmadas": [],
+   "m": 1,
+   "t": 1,
+   "familia": "RUPTURA_NY_CRIPTO",
+   "run_id": "ruptura_ny_cripto_rep_holdout_20270102",
+   "reservada": true
   }
  },
  "reservas": {
@@ -7853,6 +8505,450 @@
     "t": 1,
     "familia": "ORB_CONTEXTO",
     "run_id": "orb_contexto_nq_rep_20261223",
+    "reservada": true
+   }
+  },
+  "RUPTURA_PREVIA_NQ::ruptura_previa_nq_holdout_20261226": {
+   "familia": "RUPTURA_PREVIA_NQ",
+   "reserva_id": "ruptura_previa_nq_holdout_20261226",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0136,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "RUPTURA_PREVIA_NQ",
+    "run_id": "ruptura_previa_nq_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "RUPTURA_PREVIA_NQ::ruptura_previa_nq_rep_20261226": {
+   "familia": "RUPTURA_PREVIA_NQ",
+   "reserva_id": "ruptura_previa_nq_rep_20261226",
+   "t": 2,
+   "nivel": 0.003607974489558189,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.003607974489558189,
+    "p_simes": 0.1718,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 2,
+    "familia": "RUPTURA_PREVIA_NQ",
+    "run_id": "ruptura_previa_nq_rep_20261226",
+    "reservada": true
+   }
+  },
+  "ORB_CONTEXTO::orb_contexto_nq_holdout_20261226": {
+   "familia": "ORB_CONTEXTO",
+   "reserva_id": "orb_contexto_nq_holdout_20261226",
+   "t": 2,
+   "nivel": 0.003607974489558189,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.003607974489558189,
+    "p_simes": 0.0,
+    "rechazo": true,
+    "confirmadas": [
+     {
+      "test": "ORB_NQ",
+      "p": 0.0,
+      "nivel": 0.003607974489558189
+     }
+    ],
+    "m": 1,
+    "t": 2,
+    "familia": "ORB_CONTEXTO",
+    "run_id": "orb_contexto_nq_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "PANICO_INDICES::panico_rep_holdout_20261226": {
+   "familia": "PANICO_INDICES",
+   "reserva_id": "panico_rep_holdout_20261226",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.3156,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "PANICO_INDICES",
+    "run_id": "panico_rep_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "CANASTA_TOTAL::canasta_total_rep_holdout_20261226": {
+   "familia": "CANASTA_TOTAL",
+   "reserva_id": "canasta_total_rep_holdout_20261226",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0745,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "CANASTA_TOTAL",
+    "run_id": "canasta_total_rep_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "YEN_PAGO_JAPON::yen_pago_rep_20261226": {
+   "familia": "YEN_PAGO_JAPON",
+   "reserva_id": "yen_pago_rep_20261226",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.1205,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "YEN_PAGO_JAPON",
+    "run_id": "yen_pago_rep_20261226",
+    "reservada": true
+   }
+  },
+  "NOCHE_ARRIBA_MIEDO_INDICES::noche_arriba_con_miedo_rep_holdout_20261226": {
+   "familia": "NOCHE_ARRIBA_MIEDO_INDICES",
+   "reserva_id": "noche_arriba_con_miedo_rep_holdout_20261226",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.1156,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "NOCHE_ARRIBA_MIEDO_INDICES",
+    "run_id": "noche_arriba_con_miedo_rep_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "RUPTURAS_INDICE_DEBIL::rupturas_indice_debil_rep_holdout_20261226": {
+   "familia": "RUPTURAS_INDICE_DEBIL",
+   "reserva_id": "rupturas_indice_debil_rep_holdout_20261226",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.6501,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "RUPTURAS_INDICE_DEBIL",
+    "run_id": "rupturas_indice_debil_rep_holdout_20261226",
+    "reservada": true
+   }
+  },
+  "ACCIONES_CON_BALANCE::acciones_balance_rep_20261227": {
+   "familia": "ACCIONES_CON_BALANCE",
+   "reserva_id": "acciones_balance_rep_20261227",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0361,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "ACCIONES_CON_BALANCE",
+    "run_id": "acciones_balance_rep_20261227",
+    "reservada": true
+   }
+  },
+  "TRABADO_CON_AMPLITUD::trabado_amplitud_rep_20261227": {
+   "familia": "TRABADO_CON_AMPLITUD",
+   "reserva_id": "trabado_amplitud_rep_20261227",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0861,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "TRABADO_CON_AMPLITUD",
+    "run_id": "trabado_amplitud_rep_20261227",
+    "reservada": true
+   }
+  },
+  "TRABADO_CON_AMPLITUD::trabado_amplitud_holdout_20261227": {
+   "familia": "TRABADO_CON_AMPLITUD",
+   "reserva_id": "trabado_amplitud_holdout_20261227",
+   "t": 2,
+   "nivel": 0.003607974489558189,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.003607974489558189,
+    "p_simes": 0.479,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 2,
+    "familia": "TRABADO_CON_AMPLITUD",
+    "run_id": "trabado_amplitud_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "DOBLE_PICO_METALES::doble_pico_rep_holdout_20261227": {
+   "familia": "DOBLE_PICO_METALES",
+   "reserva_id": "doble_pico_rep_holdout_20261227",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.6112,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "DOBLE_PICO_METALES",
+    "run_id": "doble_pico_rep_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "ACCIONES_CON_BALANCE::salto_vela_rep_holdout_20261227": {
+   "familia": "ACCIONES_CON_BALANCE",
+   "reserva_id": "salto_vela_rep_holdout_20261227",
+   "t": 2,
+   "nivel": 0.003607974489558189,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.003607974489558189,
+    "p_simes": 0.2324,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 2,
+    "familia": "ACCIONES_CON_BALANCE",
+    "run_id": "salto_vela_rep_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "ACCIONES_CON_BALANCE::ruptura_balance_holdout_20261227": {
+   "familia": "ACCIONES_CON_BALANCE",
+   "reserva_id": "ruptura_balance_holdout_20261227",
+   "t": 3,
+   "nivel": 0.0018858947159882456,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.0018858947159882456,
+    "p_simes": 0.8363,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 3,
+    "familia": "ACCIONES_CON_BALANCE",
+    "run_id": "ruptura_balance_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "YEN_PAGO_JAPON::yen_pago_holdout_20261227": {
+   "familia": "YEN_PAGO_JAPON",
+   "reserva_id": "yen_pago_holdout_20261227",
+   "t": 2,
+   "nivel": 0.003607974489558189,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.003607974489558189,
+    "p_simes": 0.2966,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 2,
+    "familia": "YEN_PAGO_JAPON",
+    "run_id": "yen_pago_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "AVISOS_NOCTURNOS_INDICES::avisos_nocturnos_rep_holdout_20261227": {
+   "familia": "AVISOS_NOCTURNOS_INDICES",
+   "reserva_id": "avisos_nocturnos_rep_holdout_20261227",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.5427,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "AVISOS_NOCTURNOS_INDICES",
+    "run_id": "avisos_nocturnos_rep_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "MIEDO_GIGANTES_EN_CORTO::miedo_gigantes_rep_holdout_20261227": {
+   "familia": "MIEDO_GIGANTES_EN_CORTO",
+   "reserva_id": "miedo_gigantes_rep_holdout_20261227",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0796,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "MIEDO_GIGANTES_EN_CORTO",
+    "run_id": "miedo_gigantes_rep_holdout_20261227",
+    "reservada": true
+   }
+  },
+  "T_SIETE_CAUSAS::t_siete_causas_20261228": {
+   "familia": "T_SIETE_CAUSAS",
+   "reserva_id": "t_siete_causas_20261228",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.062,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "T_SIETE_CAUSAS",
+    "run_id": "t_siete_causas_20261228",
+    "reservada": true
+   }
+  },
+  "CANASTA_TRZ::canasta_intradia_t_20261228": {
+   "familia": "CANASTA_TRZ",
+   "reserva_id": "canasta_intradia_t_20261228",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.0002,
+    "rechazo": true,
+    "confirmadas": [
+     {
+      "test": "NETO_POR_DIA",
+      "p": 0.0002,
+      "nivel": 0.010937333410740489
+     }
+    ],
+    "m": 1,
+    "t": 1,
+    "familia": "CANASTA_TRZ",
+    "run_id": "canasta_intradia_t_20261228",
+    "reservada": true
+   }
+  },
+  "BONOS_MANDAN_CON_MIEDO::bonos_miedo_rep_holdout_20261228": {
+   "familia": "BONOS_MANDAN_CON_MIEDO",
+   "reserva_id": "bonos_miedo_rep_holdout_20261228",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.8582,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "BONOS_MANDAN_CON_MIEDO",
+    "run_id": "bonos_miedo_rep_holdout_20261228",
+    "reservada": true
+   }
+  },
+  "RUPTURAS_ACOMPANADAS::acompanadas_rep_holdout_20261228": {
+   "familia": "RUPTURAS_ACOMPANADAS",
+   "reserva_id": "acompanadas_rep_holdout_20261228",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.059,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "RUPTURAS_ACOMPANADAS",
+    "run_id": "acompanadas_rep_holdout_20261228",
+    "reservada": true
+   }
+  },
+  "CIERRE_NQ_CON_TENSION::cierre_nq_rep_holdout_20261229": {
+   "familia": "CIERRE_NQ_CON_TENSION",
+   "reserva_id": "cierre_nq_rep_holdout_20261229",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.152,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "CIERRE_NQ_CON_TENSION",
+    "run_id": "cierre_nq_rep_holdout_20261229",
+    "reservada": true
+   }
+  },
+  "ORO_REFUGIO_0301::oro_0301_rep_holdout_20261230": {
+   "familia": "ORO_REFUGIO_0301",
+   "reserva_id": "oro_0301_rep_holdout_20261230",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.7568,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "ORO_REFUGIO_0301",
+    "run_id": "oro_0301_rep_holdout_20261230",
+    "reservada": true
+   }
+  },
+  "RUPTURA_NY_CRIPTO::ruptura_ny_cripto_rep_holdout_20270102": {
+   "familia": "RUPTURA_NY_CRIPTO",
+   "reserva_id": "ruptura_ny_cripto_rep_holdout_20270102",
+   "t": 1,
+   "nivel": 0.010937333410740489,
+   "resuelta": true,
+   "decision": {
+    "nivel": 0.010937333410740489,
+    "p_simes": 0.2437,
+    "rechazo": false,
+    "confirmadas": [],
+    "m": 1,
+    "t": 1,
+    "familia": "RUPTURA_NY_CRIPTO",
+    "run_id": "ruptura_ny_cripto_rep_holdout_20270102",
     "reservada": true
    }
   }

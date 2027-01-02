@@ -1,0 +1,274 @@
+{
+ "PANICO": {
+  "ops": 618,
+  "dias": 222,
+  "neto": 0.185,
+  "t": 3.12,
+  "sharpe": 0.86
+ },
+ "IBS_US2": {
+  "neto_dia": 0.0043,
+  "t": 1.5,
+  "sharpe": 0.43
+ },
+ "DEVUELVE": {
+  "total": {
+   "ops": 1602,
+   "dias": 679,
+   "neto": 0.072,
+   "t": 1.28,
+   "sharpe": 0.76
+  },
+  "dias_compartidos_pct": 17.4,
+  "con_panico": {
+   "ops": 278,
+   "dias": 113,
+   "neto": 0.202,
+   "t": 2.39
+  },
+  "sin_panico": {
+   "ops": 1324,
+   "dias": 589,
+   "neto": 0.045,
+   "t": 0.42
+  },
+  "con_ibs": {
+   "ops": 326,
+   "dias": 157,
+   "neto": 0.078,
+   "t": 1.6
+  },
+  "sin_ninguna": {
+   "ops": 1144,
+   "dias": 541,
+   "neto": 0.042,
+   "t": 0.16
+  },
+  "sin_ninguna_compras": {
+   "ops": 500,
+   "dias": 249,
+   "neto": 0.072,
+   "t": 0.41
+  },
+  "sin_ninguna_ventas": {
+   "ops": 644,
+   "dias": 293,
+   "neto": 0.018,
+   "t": -0.14
+  },
+  "sin_ninguna_2018": {
+   "ops": 482,
+   "dias": 208,
+   "neto": 0.091,
+   "t": 1.12
+  },
+  "por_indice_sin_ninguna": {
+   "ES": {
+    "ops": 376,
+    "dias": 376,
+    "neto": 0.019,
+    "t": 0.55
+   },
+   "NQ": {
+    "ops": 287,
+    "dias": 287,
+    "neto": 0.068,
+    "t": 1.78
+   },
+   "RTY": {
+    "ops": 102,
+    "dias": 102,
+    "neto": 0.069,
+    "t": 1.07
+   },
+   "YM": {
+    "ops": 379,
+    "dias": 379,
+    "neto": 0.036,
+    "t": 1.24
+   }
+  },
+  "correlacion": {
+   "panico": 0.28,
+   "ibs": 0.15
+  },
+  "regresion": {
+   "alfa_conservada_pct": 67.0,
+   "t_alfa": 1.87,
+   "beta_panico": 0.3,
+   "beta_ibs": 0.06
+  },
+  "azar_sin_ninguna": {
+   "bruto": 0.071,
+   "azar": -0.001,
+   "p": 0.0005,
+   "dias_control": 671
+  },
+  "azar_con_panico": {
+   "bruto": 0.225,
+   "azar": 0.017,
+   "p": 0.001,
+   "dias_control": 45
+  },
+  "t_suma_diaria": {
+   "total": 2.64,
+   "con_panico": 2.27,
+   "sin_ninguna": 1.44
+  },
+  "panico_solo_de_dia_sin_senal": {
+   "ops": 355,
+   "dias": 152,
+   "neto": 0.028,
+   "t": 0.42
+  },
+  "con_panico_por_lado": {
+   "-1": {
+    "ops": 66,
+    "dias": 31,
+    "neto": 0.07,
+    "t": 0.78
+   },
+   "1": {
+    "ops": 212,
+    "dias": 82,
+    "neto": 0.243,
+    "t": 2.3
+   }
+  },
+  "cartera": {
+   "dos": 0.77,
+   "tres": 0.95,
+   "p_no_mejora": 0.062
+  }
+ },
+ "SUAVE": {
+  "total": {
+   "ops": 1598,
+   "dias": 663,
+   "neto": 0.071,
+   "t": 2.66,
+   "sharpe": 0.74
+  },
+  "dias_compartidos_pct": 18.5,
+  "con_panico": {
+   "ops": 295,
+   "dias": 114,
+   "neto": 0.189,
+   "t": 2.7
+  },
+  "sin_panico": {
+   "ops": 1303,
+   "dias": 577,
+   "neto": 0.044,
+   "t": 1.72
+  },
+  "con_ibs": {
+   "ops": 365,
+   "dias": 174,
+   "neto": 0.082,
+   "t": 2.25
+  },
+  "sin_ninguna": {
+   "ops": 1110,
+   "dias": 517,
+   "neto": 0.039,
+   "t": 1.23
+  },
+  "sin_ninguna_compras": {
+   "ops": 446,
+   "dias": 219,
+   "neto": 0.051,
+   "t": 0.73
+  },
+  "sin_ninguna_ventas": {
+   "ops": 664,
+   "dias": 298,
+   "neto": 0.03,
+   "t": 0.99
+  },
+  "sin_ninguna_2018": {
+   "ops": 462,
+   "dias": 204,
+   "neto": 0.081,
+   "t": 1.44
+  },
+  "por_indice_sin_ninguna": {
+   "ES": {
+    "ops": 362,
+    "dias": 362,
+    "neto": 0.022,
+    "t": 0.64
+   },
+   "NQ": {
+    "ops": 281,
+    "dias": 281,
+    "neto": 0.037,
+    "t": 0.87
+   },
+   "RTY": {
+    "ops": 93,
+    "dias": 93,
+    "neto": 0.071,
+    "t": 1.01
+   },
+   "YM": {
+    "ops": 374,
+    "dias": 374,
+    "neto": 0.048,
+    "t": 1.58
+   }
+  },
+  "correlacion": {
+   "panico": 0.3,
+   "ibs": 0.18
+  },
+  "regresion": {
+   "alfa_conservada_pct": 64.0,
+   "t_alfa": 1.72,
+   "beta_panico": 0.32,
+   "beta_ibs": 0.09
+  },
+  "azar_sin_ninguna": {
+   "bruto": 0.068,
+   "azar": -0.003,
+   "p": 0.0,
+   "dias_control": 679
+  },
+  "azar_con_panico": {
+   "bruto": 0.212,
+   "azar": -0.015,
+   "p": 0.0,
+   "dias_control": 44
+  },
+  "t_suma_diaria": {
+   "total": 2.55,
+   "con_panico": 2.29,
+   "sin_ninguna": 1.28
+  },
+  "panico_solo_de_dia_sin_senal": {
+   "ops": 338,
+   "dias": 136,
+   "neto": 0.017,
+   "t": 0.24
+  },
+  "con_panico_por_lado": {
+   "-1": {
+    "ops": 58,
+    "dias": 24,
+    "neto": 0.047,
+    "t": 0.28
+   },
+   "1": {
+    "ops": 237,
+    "dias": 90,
+    "neto": 0.224,
+    "t": 2.84
+   }
+  },
+  "cartera": {
+   "dos": 0.77,
+   "tres": 0.93,
+   "p_no_mejora": 0.098
+  }
+ }
+}

@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
+from edgelab import fabrica_frecuente_prop_v4 as V4
 from edgelab.fabrica_frecuente_prop_v4 import (
     BONOS_METALES_ETFS,
     M1_V4_INSTS,
@@ -14,6 +16,7 @@ from edgelab.fabrica_frecuente_prop_v4 import (
     generar_intra_on_fade_rrneg,
 )
 from edgelab.fabrica_primas_prop import FX_PARES
+from edgelab.fabrica_primas_prop_v2 import generar_global_dual_mom
 
 
 def _synth_daily(idx: pd.DatetimeIndex, seed: int, drift: float = 0.0004) -> pd.DataFrame:
@@ -114,3 +117,12 @@ def test_alta_frecuencia_y_costos_2x() -> None:
         act_pct = float(res["dias_activos"].iloc[80:].mean())
         assert act_pct > 0.80
         assert bool((res["net_2x"] <= res["net_1x"] + 1e-12).all())
+
+
+def test_k77_cada_familia_recibe_todos_sus_activos(tmp_path) -> None:
+    """Al unir dos lectores «iguales», la tanda 4 pasó a leer la lista de la tanda 2 y perdió DBC; `if k in barras` lo tapó."""
+    idx_d = pd.bdate_range("2018-01-01", periods=120)
+    for i, sym in enumerate(V4.TODOS_YAHOO_V4): _synth_daily(idx_d, seed=900 + i).to_parquet(tmp_path / f"{sym}.parquet")
+    barras = V4._cargar_yahoo_v4(primas_dir=tmp_path); assert set(barras) == set(V4.TODOS_YAHOO_V4) and "DBC" in barras
+    with pytest.raises(ValueError, match="DBC"): generar_bonos_metales_mom_activo({k: v for k, v in barras.items() if k != "DBC"})
+    with pytest.raises(ValueError, match="EFA"): generar_global_dual_mom({k: barras["SHY"] for k in ("SHY", "SPY", "QQQ", "EEM", "GLD", "TLT")})

@@ -1,0 +1,303 @@
+{
+ "titulo": "Con miedo, los bonos no mandan: la regla pierde en REP y HOLDOUT",
+ "fecha": "2026-12-28",
+ "campania": "BONOS_MIEDO_REP_HOLDOUT_20261228",
+ "familia": "BONOS_MANDAN_CON_MIEDO",
+ "veredicto": "EN_CONTRA: en REP y HOLDOUT juntos deja {{NUEVOS/neto}} ATR netos por operación (t {{NUEVOS/t}}), contra {{DESC/neto}} en DESC. Ni el bruto es positivo ({{NUEVOS/bruto}}). Pierde en los dos bloques y en los cuatro índices. LORD++ no rechaza.",
+ "gana": "No: {{NUEVOS/neto}} ATR por operación, de {{NUEVOS/neto_90/0}} a {{NUEVOS/neto_90/1}} (p {{NUEVOS/p}}). El intervalo deja afuera lo medido en DESC.",
+ "de_donde": "El par no potencia: con miedo, ir contra los bonos cuando ayer no acompañó da {{NUEVOS/otros}}, casi lo mismo (diferencia {{NUEVOS/diferencia}}, p {{NUEVOS/p_diferencia}}). En DESC la diferencia era {{DESC/diferencia}}.",
+ "tablas": [
+  {
+   "titulo": "Neto por operación, en ATR",
+   "encabezado": [
+    "Corte",
+    "Operaciones",
+    "Días",
+    "Bruto",
+    "Neto",
+    "t",
+    "Sin los 5 mejores",
+    "Sólo bonos",
+    "Diferencia",
+    "Total",
+    "Peor caída"
+   ],
+   "filas": [
+    [
+     "REP y HOLDOUT (decide)",
+     "{{NUEVOS/ops}}",
+     "{{NUEVOS/dias}}",
+     "{{NUEVOS/bruto}}",
+     "{{NUEVOS/neto}}",
+     "{{NUEVOS/t}}",
+     "{{NUEVOS/sin_5_mejores}}",
+     "{{NUEVOS/otros}}",
+     "{{NUEVOS/diferencia}}",
+     "{{NUEVOS/total}}",
+     "{{NUEVOS/caida}}"
+    ],
+    [
+     "REP",
+     "{{REP/ops}}",
+     "{{REP/dias}}",
+     "{{REP/bruto}}",
+     "{{REP/neto}}",
+     "{{REP/t}}",
+     "{{REP/sin_5_mejores}}",
+     "{{REP/otros}}",
+     "{{REP/diferencia}}",
+     "{{REP/total}}",
+     "{{REP/caida}}"
+    ],
+    [
+     "HOLDOUT",
+     "{{HOLDOUT/ops}}",
+     "{{HOLDOUT/dias}}",
+     "{{HOLDOUT/bruto}}",
+     "{{HOLDOUT/neto}}",
+     "{{HOLDOUT/t}}",
+     "{{HOLDOUT/sin_5_mejores}}",
+     "{{HOLDOUT/otros}}",
+     "{{HOLDOUT/diferencia}}",
+     "{{HOLDOUT/total}}",
+     "{{HOLDOUT/caida}}"
+    ],
+    [
+     "DESC (donde se eligió)",
+     "{{DESC/ops}}",
+     "{{DESC/dias}}",
+     "{{DESC/bruto}}",
+     "{{DESC/neto}}",
+     "{{DESC/t}}",
+     "{{DESC/sin_5_mejores}}",
+     "{{DESC/otros}}",
+     "{{DESC/diferencia}}",
+     "{{DESC/total}}",
+     "{{DESC/caida}}"
+    ],
+    [
+     "Todo junto (no decide)",
+     "{{TODO/ops}}",
+     "{{TODO/dias}}",
+     "{{TODO/bruto}}",
+     "{{TODO/neto}}",
+     "{{TODO/t}}",
+     "{{TODO/sin_5_mejores}}",
+     "{{TODO/otros}}",
+     "{{TODO/diferencia}}",
+     "{{TODO/total}}",
+     "{{TODO/caida}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "REP y HOLDOUT, por índice y por tramo",
+   "encabezado": [
+    "Corte",
+    "Operaciones",
+    "Neto",
+    "Total"
+   ],
+   "filas": [
+    [
+     "ES",
+     "{{por_indice/ES/ops}}",
+     "{{por_indice/ES/neto}}",
+     "{{por_indice/ES/total}}"
+    ],
+    [
+     "NQ",
+     "{{por_indice/NQ/ops}}",
+     "{{por_indice/NQ/neto}}",
+     "{{por_indice/NQ/total}}"
+    ],
+    [
+     "YM",
+     "{{por_indice/YM/ops}}",
+     "{{por_indice/YM/neto}}",
+     "{{por_indice/YM/total}}"
+    ],
+    [
+     "RTY",
+     "{{por_indice/RTY/ops}}",
+     "{{por_indice/RTY/neto}}",
+     "{{por_indice/RTY/total}}"
+    ],
+    [
+     "Hasta 2019",
+     "{{por_tramo/hasta_2019/ops}}",
+     "{{por_tramo/hasta_2019/neto}}",
+     "{{por_tramo/hasta_2019/total}}"
+    ],
+    [
+     "Desde 2020",
+     "{{por_tramo/desde_2020/ops}}",
+     "{{por_tramo/desde_2020/neto}}",
+     "{{por_tramo/desde_2020/total}}"
+    ]
+   ]
+  },
+  {
+   "titulo": "REP y HOLDOUT, por año",
+   "encabezado": [
+    "Año",
+    "Operaciones",
+    "Neto",
+    "Total"
+   ],
+   "filas": [
+    [
+     "2006",
+     "{{por_anio/2006/ops}}",
+     "{{por_anio/2006/neto}}",
+     "{{por_anio/2006/total}}"
+    ],
+    [
+     "2007",
+     "{{por_anio/2007/ops}}",
+     "{{por_anio/2007/neto}}",
+     "{{por_anio/2007/total}}"
+    ],
+    [
+     "2008",
+     "{{por_anio/2008/ops}}",
+     "{{por_anio/2008/neto}}",
+     "{{por_anio/2008/total}}"
+    ],
+    [
+     "2009",
+     "{{por_anio/2009/ops}}",
+     "{{por_anio/2009/neto}}",
+     "{{por_anio/2009/total}}"
+    ],
+    [
+     "2010",
+     "{{por_anio/2010/ops}}",
+     "{{por_anio/2010/neto}}",
+     "{{por_anio/2010/total}}"
+    ],
+    [
+     "2011",
+     "{{por_anio/2011/ops}}",
+     "{{por_anio/2011/neto}}",
+     "{{por_anio/2011/total}}"
+    ],
+    [
+     "2013",
+     "{{por_anio/2013/ops}}",
+     "{{por_anio/2013/neto}}",
+     "{{por_anio/2013/total}}"
+    ],
+    [
+     "2014",
+     "{{por_anio/2014/ops}}",
+     "{{por_anio/2014/neto}}",
+     "{{por_anio/2014/total}}"
+    ],
+    [
+     "2015",
+     "{{por_anio/2015/ops}}",
+     "{{por_anio/2015/neto}}",
+     "{{por_anio/2015/total}}"
+    ],
+    [
+     "2016",
+     "{{por_anio/2016/ops}}",
+     "{{por_anio/2016/neto}}",
+     "{{por_anio/2016/total}}"
+    ],
+    [
+     "2017",
+     "{{por_anio/2017/ops}}",
+     "{{por_anio/2017/neto}}",
+     "{{por_anio/2017/total}}"
+    ],
+    [
+     "2018",
+     "{{por_anio/2018/ops}}",
+     "{{por_anio/2018/neto}}",
+     "{{por_anio/2018/total}}"
+    ],
+    [
+     "2019",
+     "{{por_anio/2019/ops}}",
+     "{{por_anio/2019/neto}}",
+     "{{por_anio/2019/total}}"
+    ],
+    [
+     "2020",
+     "{{por_anio/2020/ops}}",
+     "{{por_anio/2020/neto}}",
+     "{{por_anio/2020/total}}"
+    ],
+    [
+     "2021",
+     "{{por_anio/2021/ops}}",
+     "{{por_anio/2021/neto}}",
+     "{{por_anio/2021/total}}"
+    ],
+    [
+     "2022",
+     "{{por_anio/2022/ops}}",
+     "{{por_anio/2022/neto}}",
+     "{{por_anio/2022/total}}"
+    ],
+    [
+     "2024",
+     "{{por_anio/2024/ops}}",
+     "{{por_anio/2024/neto}}",
+     "{{por_anio/2024/total}}"
+    ],
+    [
+     "2025",
+     "{{por_anio/2025/ops}}",
+     "{{por_anio/2025/neto}}",
+     "{{por_anio/2025/total}}"
+    ],
+    [
+     "2026",
+     "{{por_anio/2026/ops}}",
+     "{{por_anio/2026/neto}}",
+     "{{por_anio/2026/total}}"
+    ]
+   ]
+  }
+ ],
+ "hallazgos": [
+  "En DESC tenía las siete horas vecinas a favor, más ganancia con más miedo, los cuatro índices, las dos mitades de años y 15 de 21 años. Nada de eso anticipó el resultado, igual que en las reglas genéricas de `factores_que_se_potencian_20261228`.",
+  "La advertencia que sí valía era otra: no le ganaba al mejor de 390 pares armados al azar (p 0,095).",
+  "El motivo se escribió después de ver el número. Un motivo así no sube la chance: la regla debía descontarse como genérica (5 %), no como regla con motivo (30 %).",
+  "Más de la mitad de lo perdido está en 2018; desde 2020 queda cerca de cero.",
+  "Las {{VERIFICACION.json#operaciones}} operaciones rehechas desde las velas crudas dan lo mismo."
+ ],
+ "limites": [
+  "Los precios de estos meses ya se habían usado en otras reglas; esta combinación, no.",
+  "La potencia era 0,67 con el efecto entero y 0,30 con la mitad: descarta lo medido en DESC, no un efecto muy chico.",
+  "La suma de todo da positivo sólo por DESC, donde se eligió: no es una medida de la ventaja."
+ ],
+ "frecuencia": "188 días en 105 meses de REP y HOLDOUT: 1,8 por mes, 5,1 operaciones por mes entre los cuatro índices.",
+ "diagnostico": "una regla fija declarada; sin elección de parámetros en esta campaña.",
+ "k68": "ajusta — precios sin el salto de contrato; la sesión del empalme y la siguiente no operan.",
+ "herramientas": [
+  "docs/research/bonos_miedo_rep_holdout_20261228/leer.py",
+  "docs/research/bonos_miedo_rep_holdout_20261228/verificar.py",
+  "docs/research/bonos_miedo_rep_holdout_20261228/curva.py"
+ ],
+ "factor": {
+  "id": "F-BONOS-CON-MIEDO-REP-HOLDOUT-NO",
+  "reemplaza": "F-BONOS-MANDAN-CON-MIEDO",
+  "estado": "NO_REPETIR",
+  "factor": "Con el VIX en su tercio alto, operar el índice contra los bonos de la mañana cuando van para el lado que fue el índice ayer",
+  "efecto": "REP y HOLDOUT: {{NUEVOS/neto}} ATR netos por operación (t {{NUEVOS/t}}, {{NUEVOS/dias}} días) contra {{DESC/neto}} en DESC; pierde en los dos bloques y en los cuatro índices. El par no agrega sobre los bonos solos ({{NUEVOS/diferencia}})",
+  "donde": "ES, NQ, YM y RTY; REP y HOLDOUT gastados",
+  "siguiente": "No releer ni ajustar. Escribir el motivo antes de medir: puesto después, la regla vale como genérica",
+  "evidencia": [
+   "docs/research/factores_que_se_potencian_20261228/EXPLORACION.md"
+  ]
+ },
+ "medido": "Bonos con miedo en REP y HOLDOUT: −0,036 ATR por operación, en contra.",
+ "no_medido": [
+  "TERMINAL (desde 2026-10-01).",
+  "Otras horas, otros cortes de VIX y ZB: no se miden sobre estos datos."
+ ]
+}

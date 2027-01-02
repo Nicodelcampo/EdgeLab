@@ -1,0 +1,42 @@
+{
+ "pregunta": "¿Quién paga apuro en horas de apertura y de fijación de precio?",
+ "fichas": [
+  {
+   "id": "VENCE_VIX",
+   "senal": "CALENDARIO_FLUJO",
+   "parametros": {
+    "tipo": "vix_expiry",
+    "lado": 1
+   },
+   "ventana": [
+    "09:31",
+    "15:55"
+   ],
+   "stop_atr": null,
+   "motivo": "La mañana en que vencen los futuros del VIX los creadores deshacen la cobertura en opciones del S&P cargada para la subasta de las 09:30: dejan de vender futuros.",
+   "mercados": [
+    "NQ"
+   ]
+  },
+  {
+   "id": "EUROPA_0300",
+   "senal": "SIEMPRE",
+   "ventana": [
+    "03:00",
+    "09:25"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "entrada": {
+    "disparador": "golpe_contra_apertura",
+    "parametros": {
+     "atr": 0.15,
+     "hasta": 60
+    }
+   },
+   "stop_atr": null,
+   "motivo": "Los fondos europeos ejecutan en la apertura de su bolsa los pedidos juntados desde la víspera, con el libro de los futuros de EE. UU. todavía fino: el golpe es pago por apuro y debería devolverse cuando entra liquidez."
+  }
+ ]
+}

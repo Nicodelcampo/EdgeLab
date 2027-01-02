@@ -45,6 +45,7 @@ def construir() -> pd.DataFrame:
         for t in pf.iter_batches(batch_size=500_000, columns=COLUMNAS):
             t = t.to_pandas(); d = (pd.to_datetime(t.expiration) - pd.to_datetime(t.date)).dt.days; T.append(t[d.between(2, 70)])
         L.append(_por_vencimiento(pd.concat(T, ignore_index=True)))
+    if not L: raise FileNotFoundError(2, "faltan las opciones de QQQ", str(carpeta()))
     V = pd.concat(L, ignore_index=True)
     s = pd.DataFrame({k: dict(iv7=_a_plazo(g, 7), iv30=_a_plazo(g, 30), p25=_a_plazo(g, 30, "p25"), c25=_a_plazo(g, 30, "c25")) for k, g in V.groupby("date")}).T
     s.index = pd.to_datetime(s.index); u = pq.read_table(carpeta() / "underlying_prices.parquet", columns=["date", "close"]).to_pandas(); u = pd.Series(u.close.to_numpy(float), index=pd.to_datetime(u.date)).sort_index()

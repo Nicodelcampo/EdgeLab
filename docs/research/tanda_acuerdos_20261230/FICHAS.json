@@ -1,0 +1,106 @@
+{
+ "pregunta": "¿El acuerdo entre mercados dice a quién le falta ajustar?",
+ "fichas": [
+  {
+   "id": "DOLAR_A_NASDAQ",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "6E",
+    "desde": "03:00",
+    "hasta": "09:30",
+    "acompanan": {
+     "6B": 1
+    }
+   },
+   "ventana": [
+    "09:31",
+    "15:55"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "motivo": "Las grandes del Nasdaq cobran la mitad afuera: euro y libra subiendo juntos es un dólar débil de verdad, y mejora sus ganancias."
+  },
+  {
+   "id": "BONO_AYER_NASDAQ",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "ZN",
+    "desde": "11:30",
+    "hasta": "15:00",
+    "ayer": true
+   },
+   "ventana": [
+    "03:01",
+    "13:00"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "motivo": "Los fondos europeos que replican acciones y bonos ven el cierre del bono de EE. UU. con su bolsa cerrada: ajustan a la mañana siguiente."
+  },
+  {
+   "id": "ASIA_A_EUROPA",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "NKD",
+    "desde": "18:05",
+    "hasta": "02:00"
+   },
+   "ventana": [
+    "03:01",
+    "14:28"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "motivo": "El Nikkei cierra a las 02:00 de Nueva York; los fondos europeos leen esa sesión y ajustan acciones globales al abrir."
+  },
+  {
+   "id": "INFLACION_VENDE_NASDAQ",
+   "senal": "MOVIO",
+   "parametros": {
+    "de": "CL",
+    "desde": "08:20",
+    "hasta": "10:00",
+    "acompanan": {
+     "ZN": -1
+    },
+    "lado": -1
+   },
+   "ventana": [
+    "10:01",
+    "15:55"
+   ],
+   "mercados": [
+    "NQ"
+   ],
+   "stop_atr": null,
+   "motivo": "Crudo para un lado y bono para el otro es un susto de inflación: sube la tasa que descuenta ganancias lejanas y los fondos ajustan durante el día."
+  },
+  {
+   "id": "CRECIMIENTO_SIGUE",
+   "senal": "MOVIO",
+   "parametros": {
+    "desde": "09:31",
+    "hasta": "10:30",
+    "acompanan": {
+     "ZN": -1
+    }
+   },
+   "ventana": [
+    "10:31",
+    "15:55"
+   ],
+   "mercados": [
+    "YM",
+    "ES"
+   ],
+   "stop_atr": null,
+   "motivo": "Acciones y bono opuestos en la primera hora es noticia de crecimiento: dura, porque obliga a cambiar la mezcla de cartera."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "cid": "RUPTURA_PREVIA_NQ::holdout_a5_20261226",
+ "plan": {
+  "tipo": "fijo",
+  "efecto": 0.1637,
+  "sd_op": 2.313,
+  "alfa": 0.05,
+  "fuente_efecto": "mitad del neto por operación de DESC con historia continua",
+  "problemas": [
+   "potencia 0.26 < 0.8 con N 197 (hacen falta 1235): no se gasta la única apertura (E8); esperar más datos o ir directo al forward secuencial"
+  ],
+  "n_necesarias": 1235,
+  "n": 197,
+  "potencia": 0.257
+ },
+ "HOLDOUT": {
+  "ops": 197,
+  "meses": 21,
+  "ops_mes": 9.38,
+  "bruto": 0.4446,
+  "costo": 0.0453,
+  "neto": 0.3994,
+  "neto_adverso": 0.3879,
+  "R_mes": 3.7465,
+  "t_ops": 2.44,
+  "t_mes": 2.26,
+  "p": 0.0136,
+  "sharpe": 1.71,
+  "ic90": [
+   0.69,
+   2.77
+  ],
+  "aciertos": 0.34,
+  "stops": 0.533,
+  "placebo_neto": -0.2178,
+  "p_placebo": 0.0025,
+  "por_anio": {
+   "2020": -5.127,
+   "2021": 10.701,
+   "2022": 27.994,
+   "2023": 11.73,
+   "2024": 30.806,
+   "2025": 1.801,
+   "2026": 0.771
+  },
+  "total": 78.68,
+  "sin_10_mejores": 9.07,
+  "peor_caida": -15.44,
+  "epoca": {
+   "2020-2022": {
+    "ops": 76,
+    "bruto": 0.4907,
+    "neto": 0.4417,
+    "t": 1.75
+   },
+   "2023-2026": {
+    "ops": 121,
+    "bruto": 0.4157,
+    "neto": 0.3728,
+    "t": 1.73
+   }
+  },
+  "lectura": "A_FAVOR"
+ },
+ "DESC": {
+  "ops": 429,
+  "meses": 46,
+  "ops_mes": 9.33,
+  "bruto": 0.3754,
+  "costo": 0.048,
+  "neto": 0.3274,
+  "neto_adverso": 0.3152,
+  "R_mes": 3.053,
+  "t_ops": 2.93,
+  "t_mes": 3.5,
+  "p": 0.0002,
+  "sharpe": 1.79,
+  "ic90": [
+   1.12,
+   2.59
+  ],
+  "aciertos": 0.319,
+  "stops": 0.552,
+  "placebo_neto": -0.0558,
+  "p_placebo": 0.0025,
+  "por_anio": {
+   "2020": 30.667,
+   "2021": 9.803,
+   "2022": 20.908,
+   "2023": 24.078,
+   "2024": 27.185,
+   "2025": 11.007,
+   "2026": 16.79
+  }
+ },
+ "lord": {
+  "nivel": 0.010937333410740489,
+  "p_simes": 0.0136,
+  "rechazo": false,
+  "confirmadas": [],
+  "m": 1,
+  "t": 1,
+  "familia": "RUPTURA_PREVIA_NQ",
+  "run_id": "ruptura_previa_nq_holdout_20261226",
+  "reservada": true
+ }
+}
