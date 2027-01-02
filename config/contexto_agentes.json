@@ -106,9 +106,9 @@
  "en_curso": {
   "fecha": "2027-01-02",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Municipales cerrados con alquiler real: la pista sobrevive pero chica (3,4 % anual, Sharpe 1,01 en DESC). Sigue elegido T+R+Z en Lucid más CRIPTO_COMBO en HyroTrader.",
-  "sigue": "Puntas de los municipales con el mercado abierto; REP y HOLDOUT sólo si Nico lo pide (potencia 44 % si conserva la mitad).",
-  "tras_factor": "F-MUNICIPALES-CERRADOS-CON-ALQUILER-REAL"
+  "que": "Kalshi cerrado: esperar en la punta pierde y vender el SÍ de «¿dirá tal palabra?» no se repitió en 2026. Sigue elegido T+R+Z en Lucid más CRIPTO_COMBO en HyroTrader.",
+  "sigue": "Buscar otro mercado poco arbitrado donde el dato propio valga más que el precio; los municipales quedan como pista chica.",
+  "tras_factor": "F-KALSHI-DICHOS-VENDER-SI-NO-SE-REPITE"
  },
  "mejoras": [
   {
@@ -274,6 +274,10 @@
   {
    "fecha": "2027-01-02",
    "que": "Alquiler real de cualquier acción o fondo de EE. UU. en un comando (lado_barato_20270102/costo_real.py salida.csv FONDO...): toda regla que venda acciones se mide con la tasa de cada una, no con una pareja."
+  },
+  {
+   "fecha": "2027-01-02",
+   "que": "Toda idea de orden que espera se mide con llenado propio y exigente (me_llenan.py, 11 segundos) y las operaciones de Kalshi de todas las categorías quedan en Kaggle: antes cada idea costaba una bajada."
   }
  ],
  "carpetas_de_lectura": [

@@ -2260,7 +2260,7 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (424)
+## NO_REPETIR (426)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
@@ -2329,6 +2329,16 @@ _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igua
   - Dónde: Acciones, bonos y ADR de Argentina y Brasil, DESC diario
   - Siguiente: Cerrado con costos de minorista
   - Evidencia: `docs/research/lado_barato_20270102/EXPLORACION.md`
+- **Kalshi, todas las categorías: dejar una oferta un centavo (o 2, 3 y 5) arriba del último precio y esperar el resultado, vendiendo SÍ o NO** (`F-KALSHI-ESPERAR-EN-LA-PUNTA-NO`, 2027-01-02, kalshi_quien_espera_20270102)
+  - Efecto: Sumando todas las operaciones el que espera gana +1,05 centavos (t 9,3), pero con orden propia que se llena sólo si alguien paga más pierde: clima −2,21 (t −8,9), deportes −3,37, cripto −6,17, índices −6,68, política −7,81. Te llenan cuando el precio se va en contra
+  - Dónde: DESC, 31,3 millones de operaciones, 2021 a noviembre de 2025
+  - Siguiente: No volver a medir ganancia del que espera sin exigir llenado propio; usar me_llenan.py
+  - Evidencia: `docs/research/kalshi_quien_espera_20270102/EXPLORACION.md`
+- **Kalshi «¿dirá tal palabra?»: comprar NO a las seis horas de abierto, o esperar vendiendo el SÍ, sin Trump ni deportes** (`F-KALSHI-DICHOS-VENDER-SI-NO-SE-REPITE`, 2027-01-02, kalshi_quien_espera_20270102)
+  - Efecto: 2025: +6,14 centavos con comisión (t 4,1, 105 eventos). Réplica congelada de 2026: +2,17 (t 1,8) en marzo y julio, con marzo −0,24 y julio +4,22; +0,72 (t 0,5) en febrero y mayo. Dos centavos peor de precio se llevan todo; el regulador frenó parte de estos mercados
+  - Dónde: DESC, 2025 y cuatro meses de 2026
+  - Siguiente: No abrir REP. Sólo reabrir con un dato propio sobre qué palabras se dicen
+  - Evidencia: `docs/research/kalshi_quien_espera_20270102/EXPLORACION.md`
 - **Caja que saca o devuelve el Tesoro en cada liquidación, tarde de los días de subasta larga, y toneladas y prima del ETF GLD conocidas la noche anterior** (`F-CAJA-TESORO-Y-GLD-INTRADIA-NO-PAGAN`, 2026-12-30, exploración 2026-12-30)
   - Efecto: DESC: seis ideas, ninguna cubre el costo. Russell: liquidación -0,036 rangos brutos (357 ops), después de la subasta -0,020 (431). Oro: seguir las toneladas -0,012 (1.204), con la noche a favor +0,011 contra 0,036 de costo, prima -0,001 (1.688). Doce réplicas en ES, NQ, YM y SI pierden neto
   - Dónde: RTY, GC; réplicas en ES, NQ, YM, SI; DESC

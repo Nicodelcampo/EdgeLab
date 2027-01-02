@@ -526,7 +526,7 @@
       ],
       "corte_temporal": "2021-06 a 2026-01; el programa guarda sólo DESC",
       "acceso_agente": "PERMITIDO_DEV_A5",
-      "notas": "Operaciones reales de Kalshi con precio y lado que cruzó: python tools/kalshi_operaciones.py /dev/shm/kal SERIE …, dos minutos. La API rechaza la mitad de los pedidos desde la nube."
+      "notas": "Operaciones reales de Kalshi con precio y lado que cruzó: python tools/kalshi_operaciones.py /dev/shm/kal SERIE …, dos minutos. Todas las categorías ya compactas (33 millones de operaciones, sólo DESC) en Kaggle, privado: edgelab-kalshi-operaciones-desc-20270102. La API rechaza la mitad de los pedidos: reintentar despacio (kalshi_quien_espera_20270102/bajar_2026.py)."
     }
   ]
 }

@@ -21,7 +21,7 @@
   "vix_minuto_dukascopy": "VIX minuto a minuto, desde octubre de 2022. Anota sólo cuando cambia: arrastrar hasta 30 minutos.",
   "vixy_5min_twelvedata": "Reemplazo del VIX por minuto para 2020-2022 (mismo signo diario 81 %).",
   "calendario_eventos_us": "Fed, vencimientos y datos. Nunca el archivo crudo: las fechas de la Fed están mal (K73).",
-  "kalshi_operaciones": "Operaciones reales de Kalshi (2021 a enero de 2026) con precio y lado que cruzó. Se arman en dos minutos con `tools/kalshi_operaciones.py`, sólo días DESC. En S&P, Nasdaq y petróleo los precios están bien puestos: no hay ventaja.",
+  "kalshi_operaciones": "Operaciones reales de Kalshi (2021 a enero de 2026) con precio y lado que cruzó. Se arman en dos minutos con `tools/kalshi_operaciones.py`, sólo días DESC; todas las categorías juntas ya están en Kaggle (edgelab-kalshi-operaciones-desc-20270102). Sin ventaja en índices, petróleo, esperando en la punta de cualquier categoría ni vendiendo el SÍ de los dichos.",
   "ticks_spot_dukascopy": "Ticks al contado con compra y venta en Kaggle: EURUSD y USDJPY desde 2023, USDJPY 2016-2022, oro desde 2022-07 y GBPUSD (fechas a confirmar). Desde la nube el conector niega el listado. Son cotizaciones, no operaciones: no hay comprador ni vendedor. Pedido abierto para completarlos.",
   "ticks_crudos": "Ticks con comprador y vendedor, DESC desde 2025-08: acá están NQ y ES; 6E, 6B, 6J, GC, YM, RTY y ZB se bajan del dataset de Kaggle. Ticks de Forex al contado: ver ticks_spot_dukascopy. El contrato se decide la víspera; sin la sesión del cambio de contrato.",
   "flujo_60s": "Volumen comprador y vendedor por minuto en 14 futuros.",

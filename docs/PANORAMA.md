@@ -88,7 +88,7 @@ Sanidad (2026-12-30): 16 futuros revisados (velas, reloj, cambio de contrato mar
 - **flujo_60s** — Volumen comprador y vendedor por minuto en 14 futuros.
 - **nt8_m1_6j_nkd** — Yen y Nikkei, mismo lector. Hay semanas de 2020 flojas.
 - **sqx_m1** — CFD largos exportados de StrategyQuant; para réplicas en años viejos. Kaggle: edgelab-sqx-m1.
-- **kalshi_operaciones** — Operaciones reales de Kalshi (2021 a enero de 2026) con precio y lado que cruzó. Se arman en dos minutos con `tools/kalshi_operaciones.py`, sólo días DESC. En S&P, Nasdaq y petróleo los precios están bien puestos: no hay ventaja.
+- **kalshi_operaciones** — Operaciones reales de Kalshi (2021 a enero de 2026) con precio y lado que cruzó. Se arman en dos minutos con `tools/kalshi_operaciones.py`, sólo días DESC; todas las categorías juntas ya están en Kaggle (edgelab-kalshi-operaciones-desc-20270102). Sin ventaja en índices, petróleo, esperando en la punta de cualquier categoría ni vendiendo el SÍ de los dichos.
 
 ## Cómo se prueba, se cruza y se lee
 
@@ -106,7 +106,7 @@ Los comandos van con `python -m edgelab` adelante; los módulos son de `edgelab.
 
 ## Ya probado: no volver a proponerlo
 
-Resumen de 424 notas cerradas. Antes de proponer o recomendar algo parecido: `buscar "<idea>"` y `nota <id>`. Sólo se reabre con un dato o un motivo nuevo, dicho con todas las letras.
+Resumen de 426 notas cerradas. Antes de proponer o recomendar algo parecido: `buscar "<idea>"` y `nota <id>`. Sólo se reabre con un dato o un motivo nuevo, dicho con todas las letras.
 
 - **Nasdaq, ORB y rupturas:** Mejorar ORB_NQ o RUPTURA_PREVIA con otra salida, stop, tamaño, giro, segunda entrada, límite, filtros, gamma, ticks, VIX por minuto o días con compañía; rupturas de la tarde, del mediodía, de madrugada, de volatilidad o de 10:00. (`F-ORB-CONTEXTO-GESTION-NO-MEJORA`)
 - **Llevar lo del Nasdaq a otro lado:** T, R, Z, V, ORB y los demás módulos en ES, YM, RTY, EMD, oro, Europa o materias primas; aperturas de Londres, Europa y COMEX. (`F-TRASLADO-LO-QUE-FALLA-EN-NQ-FALLA-AFUERA`)
@@ -142,6 +142,8 @@ Resumen de 424 notas cerradas. Antes de proponer o recomendar algo parecido: `bu
 - Pares de ADR brasileños: entrar a 2 desvíos y salir al volver (`F-PARES-BRASIL-SE-APAGO`)
 - Rotar bonos argentinos por ley o por curva sólo con el cociente a 1,5 o 2 desvíos (`F-BONOS-AR-CON-BANDA-MUERTA-NO`)
 - Comprar en la apertura la local muy atrasada o tras un feriado, el dólar implícito de cada bono, y estar en Ar (`F-ARGENTINA-LADO-BARATO-RESTO-NO`)
+- Kalshi, todas las categorías: dejar una oferta un centavo (o 2, 3 y 5) arriba del último precio y esperar el r (`F-KALSHI-ESPERAR-EN-LA-PUNTA-NO`)
+- Kalshi «¿dirá tal palabra?»: comprar NO a las seis horas de abierto, o esperar vendiendo el SÍ, sin Trump ni d (`F-KALSHI-DICHOS-VENDER-SI-NO-SE-REPITE`)
 
 ## Planes y pasos ya estudiados
 
