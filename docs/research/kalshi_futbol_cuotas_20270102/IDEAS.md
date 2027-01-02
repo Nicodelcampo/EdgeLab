@@ -33,3 +33,11 @@ Primera parte: 15 casos en 430 partidos con 2 centavos de diferencia; no alcanza
 **La segunda parte no llegó a su vara:** B a 2 centavos dio +0,37 contra el cierre (t 1,8; 215 órdenes, 143 partidos) y +1,94 contra el resultado (t 0,6). Según lo escrito no seguía. Se hace igual **una** repetición porque la muestra era de 243 partidos y 2026 tiene unos 1.900: se declara como excepción.
 **Sin tocar nada:** `esperar.py` y `medir.py` tal como están, sobre febrero, marzo, mayo y julio de 2026 (DESC no mirado). Decide B a 2 centavos, todas las ligas.
 **Pasa** con 0,5 centavos o más y t 3 contra el cierre, y sin perder contra el resultado. Si no, se cierra con cuota previa; sólo quedaría probar con cuotas minuto a minuto.
+
+---
+## Cuarta parte: la cuota en vivo (escrita antes de medirla y antes de ver la repetición de 2026)
+Dato nuevo: muestra gratuita (licencia MIT) con cada cambio de cuota de Pinnacle y otras tres casas en la Champions 2025-26, hora UTC al minuto. Sólo partidos en días DESC.
+- **C, decide:** en las 24 horas previas, oferta de SÍ y de NO a la cuota viva de Pinnacle más 2 centavos, actualizada cada minuto **con la cuota del minuto anterior**. Llena si alguien paga más que mi precio. Como máximo una por contrato, lado y hora.
+- **D:** comprar cruzando la punta cuando el precio ajeno queda por debajo de la cuota viva menos comisión menos 1 centavo; se ejecuta en la operación siguiente del mismo lado, no en la que avisa.
+- Se mide contra el cierre y contra el resultado, error por partido. Variantes: 1, 3 y 4 centavos.
+**Alcance:** son unos 70 partidos de la liga más líquida: sirve para saber si la cuota viva arregla lo que la cuota vieja no, no para confirmar. **Sigue** con 1 centavo o más contra el cierre y t 3.
