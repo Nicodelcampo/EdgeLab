@@ -2570,10 +2570,15 @@ _Regla congelada que se sigue hacia adelante (papel)._
   - Siguiente: Decisión pendiente de Nico: seguirla congelada en papel con seguimiento secuencial hasta tener potencia. Indagar QUÉ tienen en común las 10 reglas (zona U1 como origen, horario, lado, tamaño de stop frente a la fricción) antes de buscar más reglas: si el común es sólo «stop grande», es la palanca de diseño y no una señal.
   - Evidencia: `docs/research/canasta_global_20261108/RESULTADO.md`, `docs/research/canasta_global_20261108/RESULTADO_HOLDOUT.md`, `docs/research/gex_u1_20261108/RESULTADO.md`
 
-## NO_REPETIR (446)
+## NO_REPETIR (447)
 
 _Refutado con potencia o explicado por un artefacto: no volver a proponerlo igual._
 
+- **ALL demorada taker en ambas bolsas con una foto de libro** (`F-HL-BN-ALL-TAKER-54`, 2027-01-02, codex)
+  - Efecto: 352 DESC, bruto 24,56 bp, -8,12 neto a 100 USD por pata. Profundidad puntual.
+  - Dónde: HL Binance 58 monedas
+  - Siguiente: Sólo reabrir con libros longitudinales o ejecución pasiva medida
+  - Evidencia: `docs/research/prediccion_53/AUDITORIA54.md`, `docs/research/prediccion_53/balance.csv`
 - **CL primera ruptura M1 del rango 09:30 a 09:59 NY en inicio de mes** (`F-CL47`, 2027-01-01, codex)
   - Efecto: 61 pares recientes −3,01 USD netos a 120 min. Ninguna salida cubre costos en 56 fechas comunes.
   - Dónde: DESC tanda 47

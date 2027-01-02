@@ -184,3 +184,9 @@ def taker_kxbtc15m_centavos(precio: float) -> int:
     p = Decimal(str(precio)) / 100
     fee = Decimal(str(cfg["taker"])) * cfg["multiplicador"] * 100 * p * (1 - p)
     return int(fee.to_integral_value(rounding=ROUND_CEILING))
+
+
+def costo_all_bp(hl_ratio, bn_ratio, hl_libro, bn_libro, x0, y0):
+    """Escenario taker por nocional inicial común, ratios por bolsa."""
+    cfg = tabla()["all_escenario_bp"]
+    return x0 * (cfg["hl"] + hl_libro / 2) * (1 + hl_ratio) + y0 * (cfg["bn"] + bn_libro / 2) * (1 + bn_ratio)

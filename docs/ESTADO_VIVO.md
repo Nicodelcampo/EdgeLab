@@ -33,7 +33,8 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - Papel/forward, nivel PROBABLE (`docs/cartera/EDGES_PROBABLES.md`): CRIPTO_COMBO, TEMPORADA_INTL4, CARRIL2, PRIMAS_CANASTA, IBS_US2, OFI, CM4, MOTOR_V2, PRE_FOMC, MACRO_RP
 - Retiradas por refutadas: carteras v2, v3 y B (`docs/cartera/CANASTAS_VIGENTES.md`)
 
-## 4. Bloqueado / NO_REPETIR (446 vigentes en FACTORES.jsonl)
+## 4. Bloqueado / NO_REPETIR (447 vigentes en FACTORES.jsonl)
+- `F-HL-BN-ALL-TAKER-54` (2027-01-02): ALL demorada taker en ambas bolsas con una foto de libro
 - `F-TOKIO47` (2027-01-01): Filtros de subida, spread y últimos 60 controles para Tokio
 - `F-LDN50` (2027-01-01): Reversión primera descarga GBPJPY EURGBP 08:01 Londres
 - `F-HORAS52` (2027-01-01): Reversión de cierre internacional y continuidad confirmada GBPJPY
@@ -62,8 +63,7 @@ Fuente: generado por `python tools/contexto_vivo.py --write` (no editar a mano).
 - `F-BINARIAS-ALTO-PAYOUT-DESC` (2026-12-31): Cuatro familias nuevas de binarias 5m/15m en ventana de alto payout 08:00-17:…
 - `F-Z-RTY-SE-CIERRA` (2026-12-30): Z en Russell (RTY) con sus parámetros de fábrica
 - `F-VXN-MINUS-VIX-REL-B` (2026-12-30): VXN - VIX relativo (NQ-ES h=5d/10d) y VIX/VIX3M < 0,85 largo NQ: tras descont…
-- `F-VOL-TARGET-TENDENCIA-NO` (2026-12-30): Tendencia diaria multiactivo (EMA 16/64 o 32/128, SIGN/TANH, FIXED o VOL_TARG…
-- Ver lista completa `NO_REPETIR` (446) en `docs/research/FACTORES.jsonl`
+- Ver lista completa `NO_REPETIR` (447) en `docs/research/FACTORES.jsonl`
 
 ## 5. Holdout Consumido y Aperturas
 - Familias con sesiones miradas: `AREAS_EXP_1_CRUZADO`<=20261022, `LUXIMB_FADE_VISOR`<=20261021, `M2_WMR_DAILY_PREFIX`<=20260930

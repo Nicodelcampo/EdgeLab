@@ -110,9 +110,9 @@
  "en_curso": {
   "fecha": "2027-01-02",
   "rama": "codex/evidencia-unificada",
-  "que": "Auditoría HL Binance 53. Suspender confirmación S1 y ALL por round/last.",
-  "sigue": "ALL con flujos causales y libro sincronizado. BTC15 contrario sólo pista.",
-  "tras_factor": "F-BTC15-53"
+  "que": "ALL taker pierde con profundidad puntual, ver AUDITORIA54.",
+  "sigue": "Libros longitudinales y cola maker antes de reabrir ALL",
+  "tras_factor": "F-HL-BN-ALL-TAKER-54"
  },
  "mejoras": [
   {
@@ -350,6 +350,10 @@
   {
    "fecha": "2027-01-02",
    "que": "Control de cronología de funding y tarifas KXBTC15M"
+  },
+  {
+   "fecha": "2027-01-02",
+   "que": "Flujos por nocional y barrido por tamaño"
   }
  ],
  "carpetas_de_lectura": [

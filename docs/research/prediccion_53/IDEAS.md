@@ -5,3 +5,9 @@ Presupuesto_friccion: ask de cierre del minuto 6, taker redondeado por contrato 
 E0_previo: relevo y brief Kalshi Polymarket WTI, auditoría Gemini de spreads, sin prueba equivalente BTC.
 
 Auditoría a0b57119. Reproducir ALL y S1 en DESC, sustituir round/last Binance por suma de pagos del intervalo vencido, normalizar demora de publicación menor a un minuto en ambas bolsas y contrastar con una vela de retraso. Sin optimización. M12 heredado únicamente para paridad.
+
+## Tanda 54. ALL congelada, con demora 8h
+Mecanismo: carry persistente por desequilibrio de financiación. Cantidad común fija y cada flujo valorado al mark BN o proxy HL de cierre de bloque.
+Placebo: dirección inversa con idénticos tiempos y fricción.
+Presupuesto_friccion: 4,5 y 5 bp por lado como supuestos taker HL y BN más barrido observado en ambos libros para 100, 1000 y 5000 USD. Sólo calibración puntual de costo, sin señales actuales. No imputar faltantes.
+E0_previo: brief funding Hyperliquid Binance. Nuevo sensor de profundidad y nocional variable sobre ALL congelada, sin reoptimización.
