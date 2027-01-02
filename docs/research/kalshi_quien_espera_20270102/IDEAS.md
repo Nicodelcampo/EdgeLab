@@ -18,3 +18,12 @@ Fecha: 2027-01-02. Carril EXPLORAR, sólo DESC. Capital propio. Pedido de Nico: 
 **Qué se tendría que ver si es verdad:** gana en varias categorías de aficionados a la vez y no en índices; más en SÍ que en NO; sobrevive a la versión dura. Se descarta si la versión dura da neto cero o si vive de un solo mes o evento.
 
 **Cuenta de lo mirado:** unas 9 categorías, 6 tramos de precio y 2 lados; una regla principal.
+
+---
+## Medición 2, regla exacta (escrita antes de correrla; ya vista la medición 1)
+Medición 1: el que esperaba ganó +1,05 centavos por contrato (t 9,3) con SÍ baratos; el NO a la misma altura +0,91: se cobra la punta, no «las ganas de que pase».
+- **Regla:** en cada hora en punto, mirar el último precio del contrato (de las últimas 24 horas) y dejar una oferta de SÍ un centavo arriba durante esa hora. Un contrato, hasta el resultado. Espejo: oferta de NO un centavo arriba.
+- **Llena dura:** en esa hora alguien compró a **más** que mi precio. **Llena blanda:** a mi precio o más.
+- **Categorías:** las que en meses impares dieron t 2 o más vendiendo SÍ de 16 a 99: cripto, clima, espectáculos, dichos, combinadas; y deportes de 1 a 15. Se leen los meses pares aparte.
+- **Variantes:** a dos y tres centavos; por tramo de precio; por horas que faltan. Error agrupado por día, no por evento.
+- **Pasa** si la versión dura da más de 0,5 centavos con t 3 y a favor en las dos mitades. Comisión del que espera: cero, salvo series con comisión propia.
