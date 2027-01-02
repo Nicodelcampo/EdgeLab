@@ -11,3 +11,9 @@ Mecanismo: carry persistente por desequilibrio de financiación. Cantidad común
 Placebo: dirección inversa con idénticos tiempos y fricción.
 Presupuesto_friccion: 4,5 y 5 bp por lado como supuestos taker HL y BN más barrido observado en ambos libros para 100, 1000 y 5000 USD. Sólo calibración puntual de costo, sin señales actuales. No imputar faltantes.
 E0_previo: brief funding Hyperliquid Binance. Nuevo sensor de profundidad y nocional variable sobre ALL congelada, sin reoptimización.
+
+## Tanda 55. ALL congelada con límite en HL y cobertura en Binance
+Mecanismo: capturar medio spread HL en cada extremo. Sensor nuevo de cola y barrido. 100 USD por pata, ambas direcciones, 3 rondas sobre las 58 monedas sin selección posterior. Calibración de ejecución sin señales actuales.
+Placebo: doble taker sobre las mismas capturas. Medir deterioro del precio de cobertura y selección por ejecución.
+Presupuesto_friccion: HL maker 1,5 bp, taker 4,5 y BN 5 por lado supuestos. Agresiones observadas durante 30 s desde la foto más 1 s. Contrastar extremos pasivos con salida forzada.
+E0_previo: brief funding Hyperliquid maker. El negativo 54 se reabre sólo como experimento de microestructura con sensor de llenado nuevo. Sin REP ni HOLDOUT.

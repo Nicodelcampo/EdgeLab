@@ -15,3 +15,11 @@ def test_friccion_all():
 
     assert costo_all_bp(1, 1, 0, 0, 1, 1) == 19
     assert costo_all_bp(1, 1, 3, 4, 1, 1) == 26
+
+
+def test_extremos_all():
+    from edgelab.costos import costo_all_bp, extremo_all_bp
+
+    assert extremo_all_bp(1, 1, 2, 1, True) == 5.5
+    assert extremo_all_bp(1, 1, 2, 1) == 12.5
+    assert 2 * extremo_all_bp(1, 1, 2, 1) == costo_all_bp(1, 1, 4, 2, 1, 1)

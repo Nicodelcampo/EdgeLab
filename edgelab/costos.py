@@ -190,3 +190,10 @@ def costo_all_bp(hl_ratio, bn_ratio, hl_libro, bn_libro, x0, y0):
     """Escenario taker por nocional inicial común, ratios por bolsa."""
     cfg = tabla()["all_escenario_bp"]
     return x0 * (cfg["hl"] + hl_libro / 2) * (1 + hl_ratio) + y0 * (cfg["bn"] + bn_libro / 2) * (1 + bn_ratio)
+
+
+def extremo_all_bp(x, y, hl, bn, maker=False):
+    """Costo de un extremo. HL es medio spread capturado o barrido unilateral pagado."""
+    cfg = tabla()["all_escenario_bp"]
+    local = cfg["hl_maker"] - hl if maker else cfg["hl"] + hl
+    return x * local + y * (cfg["bn"] + bn)
