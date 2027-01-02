@@ -5,7 +5,7 @@ Estado: PISTA (municipales) y PISTA SIN EJECUCIÓN PROBADA (ADR); las otras tres
 Frecuencia: municipales, 1.992 operaciones en 150 meses DESC (13 por mes), 27 ruedas cada una. ADR, unas 30 por mes DESC, de una rueda.
 Lectura en dos preguntas: Pregunta 1, municipales ganan neto (+1,03 % por operación, t 4,5) y como cartera dan 7,6 % anual con Sharpe 1,28 ya pagados costo y alquiler. Pregunta 2, sale de la vuelta al grupo: las mismas posiciones corridas en el tiempo no la igualan ninguna de 200 veces.
 
-**Cuánto se miró:** unas 60 variantes entre la primera medición (27), la réplica (15) y la cartera (20).
+**Cuánto se miró:** unas 68 variantes entre la primera medición (27), la réplica (15), la cartera (20) y el costo real (6 nuevas).
 
 ## 1. Las cinco ideas
 | Idea, regla principal | Operaciones | Bruto % | Costo % | Neto % | t | Queda |
@@ -40,9 +40,24 @@ Regla: relación de cada fondo con el promedio de los municipales; a 2 desvíos 
 - Sólo serviría con orden al cierre de Nueva York, calculando con la acción local minutos antes. Parte de lo ganado es ruido del propio cierre, que esa orden cobraría sólo si el precio límite se cumple.
 - Se está apagando: bruto 0,72 % (2020), 0,26 (2023), 0,14 (2024), 0,10 (2025).
 
+## 5. El costo verdadero de los municipales
+**Alquiler** (Interactive Brokers, 47 fondos vivos, fines de diciembre de 2026; `ALQUILER.json`, se rehace con `costo_real.py`): mediana 3,5 %, promedio 7 %. Seis cobran más de 15 % (MHF 64, NIM 30, VPV 29, IQI 21). Con 3 % o menos y 50.000 acciones disponibles hay **19**. Los que la regla manda vender no son más caros de alquilar que el resto (3,4 contra 3,5 %). La tasa salta: NMZ pasó de 15 a 0,25 y a 14 % en tres días.
+**Puntas:** no las conseguí; el mercado estaba cerrado. Cuenta de piso: en un fondo de 10 USD, un centavo de punta es 0,1 % por vuelta y la comisión de 0,005 USD por acción, otro 0,1 %. El 0,2 % supuesto vale sólo para los muy operados; con tres o cuatro centavos se va a 0,4 o 0,5.
+
+| Versión (escrita antes) | Anual %, costo 0,2 | Sharpe | Anual %, costo 0,4 | Sharpe | Plata por lado |
+|---|---:|---:|---:|---:|---:|
+| A. Alquiler parejo 3 % | 7,6 | 1,28 | 4,2 | 0,75 | 60 % |
+| B. Cada fondo con su tasa | 5,0 | 0,86 | 1,6 | 0,29 | 60 % |
+| **C. Vender sólo los 19 prestables (principal)** | **3,4** | **1,01** | **1,7** | **0,54 (t 1,9)** | 28 % |
+| D. C con fondos de 1 millón por día | 2,1 | 1,32 | 1,0 | 0,66 | 18 % |
+
+- **Pasa la vara escrita** (Sharpe 0,8 y, al doble de costo, t 1,5), pero la ganancia es chica: 3,4 % anual, y salvo 2020 y 2022 desde 2014 ronda 0,3 % por año. Es una regla de momentos de miedo en bonos.
+- **Una lectura resuelve poco:** REP y HOLDOUT suman 105 meses. Si conserva todo, hay 91 % de chance de verlo; si conserva la mitad, 44 %; si 30 %, 23 %.
+- **Límite:** la tasa de hoy aplicada a veinte años atrás, y los prestables elegidos con datos de hoy. Dice si hoy se puede operar; no prueba la ventaja. Los fondos que ya no existen no se pueden vender en C.
+
 ## Límites
-Costos puestos a mano: la fuente no tenía puntas (mercado cerrado). Alquiler supuesto. El anual es sobre días DESC llevados a un año, con 60 % de la plata puesta de cada lado en promedio. Algunos fondos repartieron ganancias extraordinarias que la fuente puede no haber ajustado.
+Costos puestos a mano: la fuente no tenía puntas (mercado cerrado). Alquiler supuesto en las secciones 3 y 4, real en la 5. El anual es sobre días DESC llevados a un año, con 60 % de la plata puesta de cada lado en promedio. Algunos fondos repartieron ganancias extraordinarias que la fuente puede no haber ajustado.
 
 Datos: copia privada de Kaggle `edgelab-cierres-diarios-ar-eeuu-20270102`; las cifras de la réplica y de la cartera salen de ella. Una serie (HYB) llegó vacía de la fuente y se descarta. Programas: `medir.py`, `bajar_fondos.py`, `replica.py`, `municipales.py`. Cifras: `MEDIDA.json`.
 
-Aporte al referente: comprar el municipal cerrado barato contra el caro es la primera pista fuera del Nasdaq con réplica en fondos no vistos; falta abrir REP y HOLDOUT, con permiso de Nico, y conocer el alquiler real.
+Aporte al referente: comprar el municipal cerrado barato contra el caro es la primera pista fuera del Nasdaq con réplica en fondos no vistos; con el alquiler real queda en 3,4 % anual y Sharpe 1,01.

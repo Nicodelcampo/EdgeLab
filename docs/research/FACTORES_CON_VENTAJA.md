@@ -9,15 +9,15 @@ no se vuelve a proponer igual. Un factor ordena la investigación, no es evidenc
 
 _Mostró algo y no está confirmado ni refutado: es lo primero a indagar._
 
-- **Fondos cerrados municipales de EE. UU.: comprar el que quedó a 2 desvíos por debajo del promedio de sus pares y vender el que quedó por arriba, hasta que vuelven** (`F-MUNICIPALES-CERRADOS-BARATO-CONTRA-CARO`, 2027-01-02, sesion)
-  - Efecto: 1.992 operaciones, neto +1,03 % (t 4,5). Cartera 7,6 % anual, Sharpe 1,28 con 0,2 de costo y 3 % de alquiler; 0,44 al doble de costo. Se repite en 61 fondos no vistos (t 4,7) y en los 19 primeros (t 5,0). En fondos de renta fija y acciones no funciona; desde 2023 casi nada
-  - Dónde: 80 fondos cerrados municipales, 2005-2026, DESC diario, swing con capital propio
-  - Siguiente: Averiguar alquiler y puntas reales; REP y HOLDOUT sólo con permiso de Nico
-  - Evidencia: `docs/research/lado_barato_20270102/EXPLORACION.md`
 - **ADR argentino 2 % más caro o más barato que su acción local: ir en contra en el cierre de Nueva York y salir al cierre siguiente** (`F-ADR-SE-APARTA-DE-BUENOS-AIRES-CIERRE-NY`, 2027-01-02, sesion)
   - Efecto: 2016-2026 neto +0,26 % (t 3,95); réplica 2005-2015 +0,34 (t 5,4). Si la local acompañó el movimiento, no vuelve nada. Sólo con el mismo cierre que avisa: esperando una rueda da cero. Bruto 0,72 en 2020 y 0,10 en 2025
   - Dónde: 13 ADR argentinos, 2005-2026, DESC diario
   - Siguiente: Necesita precios por minuto de los ADR en los últimos 15 minutos; sin eso no se puede operar ni pedir lectura
+  - Evidencia: `docs/research/lado_barato_20270102/EXPLORACION.md`
+- **Fondos cerrados municipales: comprar el barato y vender el caro, vendiendo sólo los que hoy se consiguen prestados a 3 % o menos** (`F-MUNICIPALES-CERRADOS-CON-ALQUILER-REAL`, 2027-01-02, sesion)
+  - Efecto: Con alquiler real: 3,4 % anual, Sharpe 1,01 (t 3,6); al doble de costo 1,7 % y 0,54. 19 de 47 fondos vivos son prestables; con la tasa de cada uno y todos los fondos, 5,0 % y 0,86. Gana con miedo en bonos (2008-13, 2020, 2022), casi nada en el resto. Nota base: 1.992 operaciones, neto +1,03 % (t 4,5) con alquiler supuesto de 3 %, repetido en 61 fondos no vistos
+  - Dónde: Fondos cerrados municipales de EE. UU., 2005-2026, DESC diario, swing con capital propio
+  - Siguiente: Ver puntas con el mercado abierto; una lectura tiene 44 % de potencia si conserva la mitad. No es prioridad frente a CRIPTO_COMBO o IBS en sectores
   - Evidencia: `docs/research/lado_barato_20270102/EXPLORACION.md`
 - **PRIMAS_CANASTA en HOLDOUT con la regla completa, los seis fondos de bonos y metales (K77)** (`F-PRIMAS-CANASTA-HOLDOUT-CORREGIDO`, 2026-12-30, primas_holdout_corregida_20261230)
   - Efecto: Sharpe 1,013 en 48 meses (antes 1,017); bonos y metales 0,129 (antes 0,175); sin 2020, 2025 y 2026, 0,19. Ningún veredicto cambia

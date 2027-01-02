@@ -1,4 +1,4 @@
-"""Fondos cerrados municipales: la regla de 2 desvíos como cartera operable. Sólo DESC. Uso: python municipales.py <copia de Kaggle> <rep.pkl> <salida.json>. K68: sin futuros."""
+"""Fondos cerrados municipales: la regla de 2 desvíos como cartera operable. Sólo DESC. Uso: python municipales.py <copia de Kaggle> <rep.pkl> <salida.json>. La última parte usa ALQUILER.json (`costo_real.py`). K68: sin futuros."""
 import json
 import sys
 from pathlib import Path
@@ -43,5 +43,19 @@ u = f >= 20080901; L = largo * hay; w = np.minimum(L / np.maximum(L.sum(1, keepd
 q["sólo comprar los baratos, rinde"] = resumen((w * X).sum(1) - c); q["  lo mismo en MUB"] = resumen(p * m); q["  lo mismo en el promedio de municipales"] = resumen(p * prom)
 g = pd.Series((w * X).sum(1) / np.maximum(p, 1e-9), index=R.index).where(p > 0); be = (R.mean(axis=1).rolling(252).cov(mub) / mub.rolling(252).var()).shift(2).to_numpy(); q["  cubierto con MUB"] = resumen(np.nan_to_num((w * X).sum(1) - c - p * be * m)); q["beta contra MUB"] = round(float(np.nanmean(be)), 2); q["baratos a la vez"] = round(float(L.sum(1)[k & u].mean()), 1)
 u = f > 0; q["vecinas, neto y t"] = {f"{n} ruedas, {th} desvíos": [(r := medir(posiciones(zeta(R, n)[1], th, .5, 60), e, .002, f))["neto"], r["t"], r["ops"]] for n in (126, 252, 504) for th in (1.5, 2., 2.5)}
+# C. con el alquiler de hoy de cada fondo (Interactive Brokers, fines de diciembre de 2026) aplicado hacia atrás
+al = pd.read_json(Path(__file__).with_name("ALQUILER.json"), orient="index").reindex(R.columns); tasa = al.tasa.fillna(al.tasa.mean()).to_numpy() / 100; presta = ((al.tasa <= 3) & (al.acciones >= 50000)).to_numpy(); usd = {s: x.Close.mul(x.Volume).tail(250).median() for d in (V0, V) for s, x in d.items()}; grande = np.array([usd.get(s, 0) >= 1e6 for s in R.columns])
+
+
+def libro(H, costo, tasa):
+    """Mismo armado que A: partes iguales, 10 % por fondo, los dos lados con la misma plata."""
+    a, b = (np.minimum(x / np.maximum(x.sum(1, keepdims=True), 1), .1) for x in (np.maximum(H, 0), np.maximum(-H, 0))); lado = np.minimum(a.sum(1), b.sum(1))[:, None]; W = (a / np.maximum(a.sum(1, keepdims=True), 1e-9) - b / np.maximum(b.sum(1, keepdims=True), 1e-9)) * lado
+    return {**resumen((W * X).sum(1) - np.abs(np.diff(W, axis=0, prepend=0)).sum(1) * costo / 2 - (np.maximum(-W, 0) * tasa).sum(1) / 252), "por lado": round(float(lado[k].mean()), 2), "alquiler pagado %": round(float((np.maximum(-W, 0) * tasa)[k].sum() / max(np.maximum(-W, 0)[k].sum(), 1e-9) * 100), 1)}
+
+
+HC = np.where((H < 0) & ~presta, 0, H); HD = np.where((H > 0) & ~grande, 0, HC); q["se pueden vender hoy a 3 % o menos"] = f"{int(presta.sum())} de {int(al.tasa.notna().sum())} vivos"
+for costo in (.002, .004):
+    for n, h, t in (("A parejo 3 %", H, .03), ("B tasa de cada uno", H, tasa), ("C sólo prestables", HC, tasa), ("D prestables y líquidos", HD, tasa)): q[f"{n}, costo {costo * 100:.1f} %"] = libro(h, costo, t)
+cortas = np.diff(-np.minimum(H, 0), axis=0, prepend=0) > 0; q["tasa mediana de lo que hay que vender hoy contra todos %"] = [round(float(np.median(np.concatenate([np.repeat(tasa[j], int(cortas[k][:, j].sum())) for j in range(len(tasa)) if al.tasa.notna().iloc[j]]))) * 100, 1), round(float(al.tasa.median()), 1)]
 Path(sys.argv[3]).write_text(json.dumps(q, indent=1, ensure_ascii=False, default=float))
 for a, b in q.items(): print(a, json.dumps(b, ensure_ascii=False, default=float))

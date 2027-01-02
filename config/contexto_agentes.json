@@ -106,9 +106,9 @@
  "en_curso": {
   "fecha": "2027-01-02",
   "rama": "claude/vibrant-clarke-s9z6e2",
-  "que": "Primera pista fuera del Nasdaq: fondos cerrados municipales, comprar el barato contra el caro (Sharpe 1,28 en DESC, repetido en fondos no vistos). Sigue elegido T+R+Z en Lucid más CRIPTO_COMBO en HyroTrader.",
-  "sigue": "Alquiler y puntas reales de los municipales; con permiso de Nico, una lectura de REP y HOLDOUT. ADR contra Buenos Aires: faltan minutos del cierre.",
-  "tras_factor": "F-ARGENTINA-LADO-BARATO-RESTO-NO"
+  "que": "Municipales cerrados con alquiler real: la pista sobrevive pero chica (3,4 % anual, Sharpe 1,01 en DESC). Sigue elegido T+R+Z en Lucid más CRIPTO_COMBO en HyroTrader.",
+  "sigue": "Puntas de los municipales con el mercado abierto; REP y HOLDOUT sólo si Nico lo pide (potencia 44 % si conserva la mitad).",
+  "tras_factor": "F-MUNICIPALES-CERRADOS-CON-ALQUILER-REAL"
  },
  "mejoras": [
   {
@@ -270,6 +270,10 @@
   {
    "fecha": "2027-01-02",
    "que": "Toda pista nueva se repite sin tocar números en nombres o años no vistos dentro de DESC antes de pedir REP; los 242 fondos cerrados y los ADR con apertura quedan en la copia de Kaggle."
+  },
+  {
+   "fecha": "2027-01-02",
+   "que": "Alquiler real de cualquier acción o fondo de EE. UU. en un comando (lado_barato_20270102/costo_real.py salida.csv FONDO...): toda regla que venda acciones se mide con la tasa de cada una, no con una pareja."
   }
  ],
  "carpetas_de_lectura": [
